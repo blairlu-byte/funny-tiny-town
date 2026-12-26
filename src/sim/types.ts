@@ -54,8 +54,9 @@ export interface TownEvent {
   weight: number
 }
 
-export interface Grudge { from: string; to: string; event: number; heat: number; day: number; moves: number }
-export interface Law { id: number; text: string; breach: string; event: number; by: string; breaches: number; day: number }
+export interface Grudge { from: string; to: string; event: number; heat: number; day: number }
+/** `limit` is how many breaches the town will stand before repealing it. */
+export interface Law { id: number; text: string; breach: string; event: number; by: string; breaches: number; limit: number; day: number }
 export interface Motion { law: string; breach: string; by: string; cause: number }
 export interface Story { section: Section; headline: string; body: string; background?: string; event: number }
 export interface Letter { text: string; from: string; signed: string; event?: number }

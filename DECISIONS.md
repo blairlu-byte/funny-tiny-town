@@ -12,4 +12,6 @@ Newest at the bottom. Each entry: what, and why.
 - **The paper comes out in the evening of the same day,** so what you just watched is what you read.
 - **British small-town setting,** Nether Wickling, with a better-equipped rival, Upper Wickling. The deadpan local-paper voice suits it.
 - **Servers listen on localhost only,** set in `vite.config.ts` for both `dev` and `preview`, at the owner's request.
+- **At most four feuds run at once, and a finished pair rests for 45 days (90 after making peace).** Feuds were a quarter of all news; the cap leaves room for everything else.
+- **Headline similarity is measured with names and job titles removed,** by shared words (Jaccard, 0.6 or more counts as similar). Needs no package, and catches the same joke told about different people.
 - **Day 1 is Monday 1 March.** No year is given.

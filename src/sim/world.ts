@@ -122,7 +122,7 @@ export class World {
     this.warm(a, b, -heat * 0.7, false)
     const g = this.grudge(a, b)
     if (g) { g.heat = Math.min(100, g.heat + heat * 0.6); if (e.id !== g.event) g.event = e.id; g.day = this.day }
-    else this.grudges.push({ from: a.id, to: b.id, event: e.id, heat, day: this.day, moves: 0 })
+    else this.grudges.push({ from: a.id, to: b.id, event: e.id, heat, day: this.day })
   }
   forgive(a: Resident, b: Resident): void {
     this.grudges = this.grudges.filter(g => !((g.from === a.id && g.to === b.id) || (g.from === b.id && g.to === a.id)))
@@ -156,7 +156,7 @@ export class World {
     const actors = [...new Set(Object.values(who).map(r => r.id))]
     const e: TownEvent = {
       id: this.events.length, day: this.day, hour: this.hour, kind: x.kind, section: x.section ?? 'Town', place: x.place, actors,
-      headline: titleCase(say(x.head, vars, 'head', this.day)), body: say(x.body, vars, 'body', this.day, x.fame), gist: say(x.gist, vars, 'gist', this.day), gistShort: say(x.gist, vars, 'short', this.day),
+      headline: titleCase(say(x.head, vars, 'head', this.day)), body: say(x.body, vars, 'body', this.day, x.fame), gist: say(x.gist, vars, 'gist', this.day), gistShort: say(x.gist, vars, 'clause', this.day),
       causes: [...new Set(causes)], effects: [], weight: x.weight ?? 3,
     }
     this.events.push(e)

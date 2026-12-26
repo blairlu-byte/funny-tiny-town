@@ -237,7 +237,7 @@ export function startIdea(w: World, a?: Resident, cause?: number): void {
       const e3 = w.emit({ kind: 'ideaEnd', section, place: idea.place, who: people, head: idea.end.h, body: idea.end.b, gist: idea.end.g, cause: e2, weight: 7, fame: idea.what })
       w.resent(b, who, e3, 28)
       if (idea.ad) w.classified(idea.ad, people)
-      if (idea.law) {
+      if (idea.law && w.rng.chance(0.65)) {
         const by = w.has(b, 'kind') ? w.someone(w.like('pedantic', 'anxious'), [who]) : b
         w.motions.push({ law: idea.law[0], breach: idea.law[1], by: by.id, cause: e3.id })
       }

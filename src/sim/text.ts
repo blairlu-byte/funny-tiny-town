@@ -1,7 +1,8 @@
 import type { Resident } from './types.ts'
 
 export type Vars = Record<string, Resident | string | number | undefined>
-export type Mode = 'head' | 'body' | 'gist' | 'short'
+/** 'short' and 'clause' use "Mr. Pell" throughout; 'gist' and 'clause' leave the first letter alone, for use mid-sentence. */
+export type Mode = 'head' | 'body' | 'gist' | 'short' | 'clause'
 
 const PRO = {
   he: { they: 'he', them: 'him', their: 'his', theirs: 'his', themself: 'himself', is: 'is', was: 'was', has: 'has', s: 's' },
@@ -40,21 +41,21 @@ export function say(template: string, vars: Vars, mode: Mode, day: number, topic
     if (!field) {
       if (mode === 'head') return v.last + tail
       if (mode === 'gist') return fullName(v) + tail
-      if (mode === 'short' || seen.has(v.id)) return shortName(v) + tail
+      if (mode === 'short' || mode === 'clause' || seen.has(v.id)) return shortName(v) + tail
       seen.add(v.id)
       return poss ? fullName(v) + tail : intro(v, day, topic)
     }
     if (field === 'full') { seen.add(v.id); return fullName(v) + tail }
     if (field === 'short') { seen.add(v.id); return shortName(v) + tail }
     if (field === 'intro') { seen.add(v.id); return intro(v, day, topic) + tail }
-    if (field === 'first' || field === 'last' || field === 'job' || field === 'role') return v[field] + tail
+    if (field === 'first' || field === 'last' || field === 'job' || field === 'role' || field === 'age') return v[field] + tail
     const p = PRO[v.pro] as Record<string, string>
     const word = p[field.toLowerCase()]
     if (word === undefined) throw new Error(`Unknown field ${whole}`)
     return (field[0] === field[0]!.toUpperCase() ? cap(word) : word) + tail
   })
   const tidy = out.replace(/,(”?)([,.;:?!])/g, '$1$2').replace(/,\)/g, ')').replace(/\s+/g, ' ').trim()
-  return mode === 'gist' ? tidy : tidy.replace(/(^|[.!?]”? )(\p{Ll})/gu, (_, p: string, c: string, i: number) =>
+  return mode === 'gist' || mode === 'clause' ? tidy : tidy.replace(/(^|[.!?]”? )(\p{Ll})/gu, (_, p: string, c: string, i: number) =>
     // Abbreviations such as "Mr." and "a.m." do not start sentences.
     p && /(?:Mr|Mrs|Ms|Mx|Dr|Rev|St|a\.m|p\.m)$/.test(tidy.slice(0, i)) ? p + c : p + c.toUpperCase())
 }

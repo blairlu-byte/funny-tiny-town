@@ -17,8 +17,9 @@
 - `src/sim/` is pure and deterministic: no DOM, dates or `Math.random`.
   - `town.ts` hour/day loop; picks which storylines start. `world.ts` state and verbs (`emit`, `later`, `resent`, `pick`, `someone`).
   - `text.ts` template language (`{a}`, `{a.their}`; see `say`). `paper.ts` the newspaper. `residents.ts` the fifty and their history.
-  - `stories/*.ts` one file per storyline, registered in `stories/index.ts`.
+  - `stories/*.ts` one file per storyline (`signatures.ts` is each resident's own act of revenge), registered in `stories/index.ts`.
 - `src/ui/` `main.ts` (state, clock, clicks), `map.ts` (SVG town), `panel.ts` (paper, life stories, events), `figures.ts` (people).
+- `src/sim/repetition.ts` scores how alike headlines are, for the simulator and tests.
 - `scripts/simulate.ts` prints papers and repetition statistics.
 
 ## Conventions
@@ -31,6 +32,7 @@
 ## Done
 <!-- done -->
 Core loop, paper, map and life stories; storylines: ideas, feuds, court, council, small talk.
+Feuds have stages (petty, open hostilities, court or peace), a cap of four at once and a truce period per pair (`feuds.ts`).
 <!-- /done -->
 
 ## In progress / next
@@ -40,5 +42,5 @@ More storylines: romance, secrets, lending, mysteries, rumours, clubs, contests,
 
 ## Known problems
 <!-- known -->
-Feud text repeats too often over 100 days until other storylines share the load.
+Days are thin on real stories until more storylines exist, so small talk fills in.
 <!-- /known -->

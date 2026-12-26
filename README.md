@@ -30,7 +30,7 @@ Your town is remembered between visits. To visit a specific one, add `?seed=42&d
 
 <!-- features -->
 - Bad ideas (canals, bench subscriptions, turnip currency) that go wrong in stages and annoy a neighbour
-- Feuds that escalate, draw in bystanders, and end in court or in peace
+- Feuds that begin over something small, escalate, draw in bystanders, and end in court or in peace. Every resident has their own way of getting even
 - A town council that turns grievances into bylaws, which people then break, resent and repeal
 - Small daily incidents that quietly change who likes whom
 <!-- /features -->

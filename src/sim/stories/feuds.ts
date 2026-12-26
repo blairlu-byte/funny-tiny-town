@@ -1,6 +1,7 @@
 import type { Grudge, Resident } from '../types.ts'
 import type { Starter, World } from '../world.ts'
 import { goToCourt } from './court.ts'
+import { SIGNATURES } from './signatures.ts'
 
 interface Act { h: string; b: string; g: string; at?: string; heat?: number; ad?: string }
 
@@ -44,43 +45,90 @@ const PEACE: Act[] = [
   { h: 'Hug Reported', b: '{a} and {b} are reported to have hugged outside the bank at about four o’clock. It lasted two seconds, and both have asked us to say that it was windy.', g: '{a} and {b} hugged outside the bank and blamed the wind', at: 'bank' },
   { h: 'Peace Talks Succeed After Mediator Leaves', b: 'Talks between {a} and {b}, chaired by {c}, broke down at noon. {c} then went home, at which point both sides relaxed and agreed that {c} had been the difficult one. All matters are now settled.', g: '{a} and {b} made peace the moment their mediator, {c}, went home', at: 'hall' },
   { h: 'Old Enemies Share Bench', b: '{a} and {b} sat on the same bench for an hour this afternoon, after each refused to be the one to get up. At about the fifty-minute mark, one of them laughed. It has not been established which.', g: '{a} and {b} outsat each other on a bench until one of them laughed', at: 'square' },
+  { h: 'Feud Suspended for Football', b: 'Hostilities between {a} and {b} were suspended for a kickabout in the square and have not resumed, as nobody can find where they were left. {c}, in goal, let in nineteen and is now blamed by both.', g: '{a} and {b} suspended their feud for football and could not find it afterwards', at: 'square' },
+  { h: '{a} Saves {b} From Swan', b: '{a} has pulled {b} out of the pond, where {b.they} had been cornered by a swan. {b} thanked {a.them}. {a} said that {a.they} had been hoping to do it to {b.them} personally, and then found that {a.they} had not.', g: '{a} rescued {b} from a swan, and the feud did not survive it', at: 'pond' },
+  { h: 'Two Residents Discover Same Hobby, Same Shame', b: '{a} and {b} have each been found to collect other towns’ bus tickets, in secret. They were introduced by a dealer. All previous remarks have been withdrawn, and a swap is planned.', g: '{a} and {b} ended their feud over a shared collection of bus tickets', at: 'busstop' },
+  { h: 'Grievance Expires', b: 'The grievance between {a} and {b} has lapsed under a rule, found by the clerk, that they must be renewed yearly. Neither had the form. They shook hands at the counter and were told to move along.', g: 'the grievance between {a} and {b} expired because neither renewed it', at: 'hall' },
+  { h: '{b} Wins Feud by Being Nice', b: '{b} has ended a dispute with {a} by agreeing with everything {a.they} said. {a} kept it up until about four o’clock. {a.They} {a.was} last seen carrying {b}’s shopping and looking back at the day for where it turned.', g: '{b} defeated {a} by agreeing with {a.them}' },
+  { h: 'Rivals Accidentally Send Each Other Same Card', b: '{a} and {b} have each received a card from the other showing a badger and the words “Let’s say no more”. The shop had only the one design. Both consider it a sign, and the shop considers it two sales.', g: '{a} and {b} sent each other the same badger card and called it off', at: 'post' },
+  { h: 'Long Dispute Settled by Child', b: 'A child asked {a} and {b} why they were not friends. Each explained it, in full, and heard how it sounded. They have agreed never to speak of it again and to avoid the child.', g: 'a child asked {a} and {b} why they were not friends, and they had no answer', at: 'school' },
 ]
 
 const SIDES = [
   { h: '{c} Takes Side; Regrets Side', b: '{c} has come out in support of {a} in the dispute with {b}, saying that right was right. {c.They} {c.was} then told what it was about, and has asked whether it is too late to be on the bench.', g: '{c} took {a}’s side against {b} before asking what it was about' },
   { h: 'Dispute Spreads to {c}', b: '{b} has stopped speaking to {c}, who was seen laughing near {a}. {c} said that it was about something else. {b} has asked {c.them} to prove it by not laughing for a fortnight.', g: '{b} stopped speaking to {c} for laughing near {a}' },
   { h: 'Seating Plan Redrawn at the Swan', b: 'The Reasonable Swan has been divided down the middle to keep {a} and {b} apart. {c} finds that {c.their} usual stool is on the border and has to be stamped on the way to the lavatory.', g: 'the pub was partitioned between {a} and {b}, with {c}’s stool on the border' },
+  { h: 'Go-Between Goes Off Script', b: '{c}, who has been carrying messages between {a} and {b}, admits to having improved some of them. Neither had in fact called the other a turnip. {c} said that the originals had lacked drive.', g: '{c} was found to have been improving the insults sent between {a} and {b}' },
+  { h: '{c} Sells Badges for Both Sides', b: '{c} is selling badges in support of {a}, and other badges in support of {b}, from the same tray. Sales are level. {b} has bought one of each, in case it goes on.', g: '{c} sold badges supporting both {a} and {b}' },
+  { h: 'Dinner Party Seats Enemies Together', b: '{c} gave a dinner last night and put {a} next to {b}, having thought that “it was all a bit of fun”. Soup was taken in silence. The pudding was not taken, but was used.', g: '{c} seated {a} beside {b} at dinner, and the pudding was thrown' },
+  { h: 'Letter for {a} Opened by {c}', b: 'A furious letter from {b} to {a} was delivered in error to {c}, who has been in bed since. {c.They} had thought that they were getting on well. {b} has written to apologise and it has gone to {a}.', g: '{b}’s furious letter to {a} was delivered to {c}, who took it personally' },
+  { h: 'Bystander Stands By Wrong One', b: '{c} went round to comfort {a} after the latest remarks by {b}, and comforted {b} instead, having the wrong house. {b} found it very helpful. {a} saw the casserole go past the window.', g: '{c} took a casserole to comfort {a} and gave it to {b} by mistake' },
 ]
 
-/** One petty act against somebody, because of the grudge. */
-export function retaliate(w: World, g: Grudge): void {
+/** Open hostilities: used once a feud has already been through the petty stage. */
+const ESCALATIONS: Act[] = [
+  { h: 'Dispute Between {a} and {b} Acquires Map', b: '{a} has put up a map in the window showing the town as divided between {a.themself} and {b}. {b} has been given the pond and “anything beyond the launderette”. People living on the line have been asked to pick a front door.', g: '{a} published a map dividing the town between {a.themself} and {b}', at: 'square', heat: 32 },
+  { h: 'Duel Fought With Marrows', b: '{a} challenged {b} to a duel at dawn. Pistols could not be found, and marrows were used. Both missed. {b} was held to have won on grounds of being further away, and {a} has asked for the distance to be measured.', g: '{a} challenged {b} to a duel with marrows, and both missed', at: 'allotments', heat: 34 },
+  { h: 'Rival Statue Unveiled in Lard', b: '{a} has unveiled a life-size statue of {b} in lard, on the warmest day of the week. By teatime it had come round to being quite a good likeness of somebody else. {b} stood beside it until the end.', g: '{a} put up a statue of {b} in lard and let it melt', at: 'square', heat: 34 },
+  { h: 'Brass Band Hired to Follow {b}', b: 'A brass band has been following {b} around the town playing something slow. It was hired by {a}, by the hour, and is due to continue until Friday or until {b} sits down. {b.They} {b.has} now walked eleven miles.', g: '{a} hired a brass band to follow {b} until {b.they} sat down', at: 'square', heat: 36 },
+  { h: 'Exhibition Opens: “{b.first}: The Evidence”', b: '{a} has hired the library for an exhibition entitled “{b.first}: The Evidence”. It includes a chipped cup, a timeline and an audio guide. {b} attended the opening and corrected two of the dates.', g: '{a} opened an exhibition of evidence against {b}, who corrected the dates', at: 'library', heat: 36 },
+  { h: 'Embassy Opened', b: '{a} has announced that relations with {b} have broken down and that all contact will be through an embassy, which is a tent. It opens on weekdays. {b} applied for a visa to return a trowel and has been put on a list.', g: '{a} opened an embassy, in a tent, to deal with {b}', at: 'square', heat: 30 },
+  { h: 'Both Parties Claim Same Side of Street', b: '{a} has declared the sunny side of the street closed to {b}, who had declared it closed to {a} the evening before. Both have been standing in the middle since nine. A van is waiting, with its engine off, out of interest.', g: '{a} and {b} each closed the sunny side of the street to the other', at: 'square', heat: 30 },
+  { h: '{a} Changes Will to Leave {b} a Look', b: '{a} has altered {a.their} will so that {b} will receive “a look, which I am having painted”. {b} has altered {b.theirs} to return it. The solicitor described it as a good week.', g: '{a} left {b} a dirty look in {a.their} will', at: 'hall', heat: 30 },
+  { h: 'Fireworks Spell Most of Insult', b: '{a} arranged a firework display on Saturday intended to spell out a message to {b}. Damp got into the second half, and the sky read “{b.first} IS A”. The town has been finishing it in various ways ever since.', g: '{a} tried to insult {b} in fireworks, and got as far as “IS A”', at: 'farm', heat: 38 },
+  { h: 'Rival Weather Vane Points at {b}', b: '{a} has put up a weather vane that points at {b}’s house whatever the wind. It is in the shape of a finger. {b} has moved twice to see if it would follow, and it did.', g: '{a} put up a weather vane that always points at {b}', heat: 30 },
+  { h: 'Moat Begun', b: '{a} has started digging a moat around {a.their} house, to keep out {b}, who has not visited since 2015. {b} came round to see it. This has been cited as proof that it was needed.', g: '{a} began digging a moat against {b}, who came to look at it', heat: 30 },
+  { h: 'Ceasefire Broken by Sneeze', b: 'A ceasefire between {a} and {b} lasted eleven minutes. {a} sneezed at the signing, and {b} said that it had been aimed. The document has been used to wipe the table, and both sides have returned to their positions, which are next to each other.', g: 'a ceasefire between {a} and {b} was broken by a sneeze', at: 'hall', heat: 30 },
+]
+
+const pair = (a: Resident, b: Resident) => [a.id, b.id].sort().join('+')
+/** Rules that keep feuds from filling the paper. */
+const MAX_RUNNING = 4
+const REST_AFTER = 45
+
+/** Feuds under way, by pair, with the number of public acts so far. */
+const running = (w: World) => [...w.memo].filter(([k, day]) => k.startsWith('feud:') && day >= w.day).length
+
+export function canFeud(w: World, a: Resident, b: Resident): boolean {
+  const k = pair(a, b)
+  return a !== b && a.partner !== b.id && (w.memo.get('feud:' + k) ?? 0) < w.day && w.day >= (w.memo.get('truce:' + k) ?? 0) && running(w) < MAX_RUNNING
+}
+
+/** Begins a feud over an existing grudge. It runs through several acts and then ends for a good while. */
+export function startFeud(w: World, g: Grudge): void {
   const a = w.get(g.from), b = w.get(g.to)
-  const act = w.pick('act', ACTS)
-  const heat = act.heat ?? 25
-  g.moves++
-  g.heat -= 14
-  const e = w.emit({ kind: 'feud', section: 'Society', place: act.at ?? 'square', who: { a, b }, head: act.h, body: act.b, gist: act.g, cause: g.event, weight: 4 + Math.min(2, g.moves) })
-  if (act.ad) w.classified(act.ad, { a, b })
-  w.resent(b, a, e, heat)
-  w.book(4, a, b)
-  const back = w.grudge(b, a)!
-  const total = g.moves + back.moves
-  if (total >= 3 && w.rng.chance(0.4)) {
-    w.later('sides', 2, () => {
-      const c = w.maybe(r => 1 + Math.abs(w.feeling(r, b)) / 20, [a, b])
-      if (!c || !w.grudge(b, a)) return
-      const i = w.pick('sides', SIDES)
-      const e2 = w.emit({ kind: 'sides', section: 'Society', place: i === SIDES[2] ? 'pub' : 'square', who: { a, b, c }, head: i.h, body: i.b, gist: i.g, cause: e, weight: 4 })
-      w.resent(b, c, e2, 26)
-      w.warm(a, c, 15)
-    })
-  }
-  if (total >= 4) {
-    if (w.rng.chance(0.4) && w.every('court', 12)) goToCourt(w, b, a, e)
-    else w.later('peace', w.rng.int(3, 7), () => makePeace(w, a, b))
-  } else if (w.rng.chance(0.75)) {
-    w.later('retaliate', w.rng.int(3, 6), () => { const r = w.grudge(b, a); if (r) retaliate(w, r) })
-  }
+  if (!canFeud(w, a, b)) return
+  act(w, a, b, 1, 2 + w.rng.int(0, 2), g.event)
+}
+
+/** Act `n` of `length`: {a} does something to {b}. Sides alternate. */
+function act(w: World, a: Resident, b: Resident, n: number, length: number, cause: number): void {
+  const k = pair(a, b)
+  w.memo.set('feud:' + k, w.day + 14)
+  const own = SIGNATURES[a.id]!
+  const fresh = w.day - (w.memo.get('signature:' + a.id) ?? -999) > 70
+  let x: Act
+  if (n >= 3) x = w.pick('escalation', ESCALATIONS)
+  else if (fresh && w.rng.chance(0.6)) { x = { ...own, at: a.work }; w.memo.set('signature:' + a.id, w.day) }
+  else x = w.pick('act', ACTS)
+  const e = w.emit({ kind: 'feud', section: 'Society', place: x.at ?? 'square', who: { a, b }, vars: {}, head: x.h, body: x.b, gist: x.g, cause, weight: 3 + n, fame: n >= 3 ? 'the feud with {b}' : undefined })
+  if (x.ad) w.classified(x.ad, { a, b })
+  w.resent(b, a, e, x.heat ?? 25)
+  w.book(3, a, b)
+  if (n === 2 && w.rng.chance(0.4) && w.every('sides', 6)) w.later('sides', 2, () => takeSides(w, a, b, e.id))
+  if (n < length) return w.later('feud', w.rng.int(4, 9), () => act(w, b, a, n + 1, length, e.id))
+  if (length > 2 && w.rng.chance(0.45) && w.every('court', 10)) { w.memo.set('truce:' + k, w.day + REST_AFTER); return goToCourt(w, b, a, e) }
+  if (w.rng.chance(0.7)) w.later('peace', w.rng.int(3, 8), () => makePeace(w, a, b))
+  else w.memo.set('truce:' + k, w.day + REST_AFTER) // It goes quiet, and is still there underneath.
+}
+
+function takeSides(w: World, a: Resident, b: Resident, cause: number): void {
+  const c = w.maybe(r => 1 + Math.abs(w.feeling(r, b)) / 20, [a, b])
+  if (!c) return
+  const i = w.pick('sides', SIDES)
+  const e = w.emit({ kind: 'sides', section: 'Society', place: i === SIDES[2] ? 'pub' : 'square', who: { a, b, c }, head: i.h, body: i.b, gist: i.g, cause, weight: 4 })
+  w.resent(b, c, e, 26)
+  w.warm(a, c, 15)
 }
 
 export function makePeace(w: World, a: Resident, b: Resident): void {
@@ -91,6 +139,8 @@ export function makePeace(w: World, a: Resident, b: Resident): void {
   const usesC = /\{c/.test(x.b)
   const e = w.emit({ kind: 'peace', section: 'Society', place: x.at ?? 'square', who: { a, b, c: usesC ? c : undefined }, head: x.h, body: x.b, gist: x.g, cause: g.event, weight: 5 })
   w.forgive(a, b)
+  w.memo.set('truce:' + pair(a, b), w.day + REST_AFTER * 2)
+  w.memo.delete('feud:' + pair(a, b))
   if (x === PEACE[1]) w.resent(c, a, e, 30)
 }
 
@@ -106,18 +156,29 @@ const SLIGHTS: Act[] = [
   { h: 'Joke Explained to {a}', b: '{b} told a joke in the Swan last night and then explained it, to {a} in particular. {a} had understood the joke. {a.They} had simply not thought it was one.', g: '{b} explained a joke to {a}', at: 'pub' },
   { h: 'Parking Space Inherited, Then Disputed', b: '{b} has been standing in the parking space that {a} considers {a.theirs}. {b} does not own a car. {b.They} said that {b.they} {b.was} “seeing what the fuss was about”, and that it was a nice spot.', g: '{b} stood in {a}’s parking space to see what the fuss was about', at: 'garage' },
   { h: 'Thank-You Letter Contained Notes', b: '{a} has received a thank-you letter from {b} for a jar of chutney. It included a mark out of ten and a section headed “Next time”. {a} says there will not be one.', g: '{b} gave {a}’s chutney a mark out of ten' },
+  { h: 'Recommendation Not Followed', b: '{a} recommended a book to {b} in 2017 and has learned that {b.they} never read it. {b} had been saying that {b.they} enjoyed the ending. It is a dictionary.', g: '{b} pretended to have read a book recommended by {a}', at: 'library' },
+  { h: 'Dog Prefers {b}', b: 'A dog in the square walked past {a} to be stroked by {b}. {a} had been holding a biscuit. {b} said that some people just have it, and has been asked to say what {b.they} meant by “it”.', g: 'a dog walked past {a} to get to {b}', at: 'square' },
+  { h: 'Seat Kept Warm for Wrong Person', b: '{a} came back from the bar to find {b} in {a.their} seat. {b} said that {b.they} had been keeping it warm. {a} said it was now too warm. The seat has been taken outside to settle.', g: '{b} sat in {a}’s seat and made it too warm', at: 'pub' },
+  { h: '{b} Finishes {a}’s Sentence Incorrectly', b: '{a} was about to say something in the post office when {b} finished it for {a.them}. It was not what {a.they} had been going to say, but it got a laugh. {a} has been going back to people individually with the original.', g: '{b} finished {a}’s sentence and got the laugh', at: 'post' },
+  { h: 'Surprise Party Not for {a}', b: '{a} walked in on a surprise party and had thanked everybody before learning that it was for {b}. {b} said that there was enough cake for all. It was the generosity, {a} told us, that {a.they} would be taking to the grave.', g: '{a} gave a speech of thanks at a surprise party meant for {b}', at: 'tearoom' },
+  { h: 'Photograph Cropped', b: 'A photograph of last year’s fete has gone up in the library showing {b} and the elbow of {a}. {b}, who chose the frame, said that it was a very good elbow. {a} has been in twice to stand beside it.', g: '{b} cropped {a} out of a photograph, leaving an elbow', at: 'library' },
+  { h: 'Borrowed Phrase Goes Unacknowledged', b: '{b} has been going about saying “it’s swings and roundabouts”, which {a} regards as {a.theirs}. {a} has asked for a mention each time. {b} said that it was six of one, which is also {a}’s.', g: '{b} used {a}’s phrase without acknowledgement' },
+  { h: '{a} Placed Beside Bins at Fete', b: '{a} has found that {a.their} stall at the spring fete is to be beside the bins. The plan was drawn up by {b}, whose own stall is beside the band. {b} said that both spots get a lot of visitors.', g: '{b} put {a}’s stall beside the bins', at: 'church' },
+  { h: 'Baby Named After {b}, Not {a}', b: 'A baby in Upper Wickling has been named {b.first}, although it was {a} who gave the family a lift in 2008. {b} has done nothing for them but has sent a spoon. {a} is asking for the petrol.', g: 'a baby was named after {b} when it should have been named after {a}' },
+  { h: 'Thumbs Up Judged Sarcastic', b: '{b} gave {a} a thumbs up on Monday from across the road. {a} has thought about it since and no longer believes that it was sincere. {b} has offered to do it again, more slowly.', g: '{b} gave {a} a thumbs up of doubtful sincerity' },
+  { h: 'Score of Card Game Remembered Two Ways', b: '{a} and {b} remember a card game in 2012 as having been won by different people. {b} has a scorecard. {a} says that anyone can have a scorecard, and that {a.they} {a.has} a feeling.', g: '{b} produced a scorecard proving that {a} lost at cards in 2012', at: 'pub' },
 ]
 
 export const feuds: Starter[] = [
   {
-    name: 'retaliate', rest: 2, weight: w => Math.min(5, w.grudges.filter(g => g.heat > 30).length),
+    name: 'feud', rest: 3, weight: w => (running(w) >= MAX_RUNNING ? 0 : Math.min(5, w.grudges.filter(g => g.heat > 30).length)),
     run: w => {
       const g = w.rng.weighted(w.grudges, g => {
         const a = w.get(g.from), b = w.get(g.to)
-        if (g.heat < 28 || w.isBusy(a) || w.day - g.day < 1 && g.day > 0 || a.partner === b.id) return 0
+        if (g.heat < 28 || w.isBusy(a) || w.isBusy(b) || !canFeud(w, a, b)) return 0
         return g.heat * (w.has(a, 'petty', 'proud', 'stubborn') ? 2 : 1) / (1 + a.spotlight + b.spotlight)
       })
-      if (g) retaliate(w, g)
+      if (g) startFeud(w, g)
     },
   },
   {
