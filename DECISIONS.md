@@ -11,4 +11,5 @@ Newest at the bottom. Each entry: what, and why.
 - **Nobody dies and the population stays at 50.** Keeps the tone light and every life story open.
 - **The paper comes out in the evening of the same day,** so what you just watched is what you read.
 - **British small-town setting,** Nether Wickling, with a better-equipped rival, Upper Wickling. The deadpan local-paper voice suits it.
+- **Servers listen on localhost only,** set in `vite.config.ts` for both `dev` and `preview`, at the owner's request.
 - **Day 1 is Monday 1 March.** No year is given.

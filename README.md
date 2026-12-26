@@ -13,7 +13,8 @@ npm install
 npm run dev
 ```
 
-Then open the address it prints. Nothing is sent anywhere, and no accounts or keys are needed.
+Then open the address it prints. The server listens on localhost only, so other devices on your
+network cannot reach it. Nothing is sent anywhere, and no accounts or keys are needed.
 
 ## What you can do
 

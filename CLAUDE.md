@@ -7,6 +7,7 @@
 - Never add Claude credit or co-author lines to commits or PRs. (README keeps its authorship note.)
 - Never skip or weaken a test to make it pass. If stuck after several tries, log it here and move on.
 - Work only inside this folder. Do not ask questions; pick defaults and log them in DECISIONS.md.
+- Dev, preview and test servers listen on localhost only (`vite.config.ts`). Never pass `--host`.
 - Regularly simulate 100 days, read the papers, fix what is repetitive, confusing or unfunny.
 
 ## Commands
