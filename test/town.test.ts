@@ -66,3 +66,13 @@ test('everybody gets a life story', () => {
 test('nobody resents themselves or somebody who does not exist', () => {
   for (const t of towns) for (const g of t.world.grudges) { assert.notEqual(g.from, g.to); t.world.get(g.from); t.world.get(g.to); t.world.event(g.event) }
 })
+
+test('there is always exactly one mayor, and past mayors get their old titles back', () => {
+  for (const t of [...towns, new Town(11)]) {
+    if (t.world.day < 300) t.runDays(300)
+    const mayors = t.world.residents.filter(r => r.title === 'Mayor')
+    assert.deepEqual(mayors.map(r => r.id), [t.world.mayor])
+    for (const r of t.world.residents) if (r.id !== t.world.mayor) { assert.equal(r.before, undefined); assert.doesNotMatch(r.job, /^the mayor/) }
+    assert.equal(new Set(t.world.residents.map(r => `${r.title} ${r.last}`)).size, 50)
+  }
+})

@@ -39,6 +39,7 @@ Your town is remembered between visits. To visit a specific one, add `?seed=42&d
 - A goose with no fixed address, and a goat that eats important documents, including bylaws
 - Clubs that are founded, divide over something small, and end
 - Contests on Saturdays, judged by somebody with opinions about the entrants
+- Elections, with promises that are kept, and a goose that polls well
 - A town council that turns grievances into bylaws, which people then break, resent and repeal
 - Small daily incidents that quietly change who likes whom
 <!-- /features -->

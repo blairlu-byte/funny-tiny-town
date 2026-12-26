@@ -8,7 +8,7 @@ import { portrait } from './figures.ts'
 /** Turns every resident's name in a passage into a button to their life story. */
 export function linkNames(town: Town, text: string): string {
   const names = new Map<string, string>()
-  for (const r of town.world.residents) { names.set(fullName(r), r.id); names.set(shortName(r), r.id) }
+  for (const r of town.world.residents) { names.set(fullName(r), r.id); names.set(shortName(r), r.id); names.set(`Mayor ${r.last}`, r.id); if (r.before) names.set(`${r.before.title} ${r.last}`, r.id) }
   const re = new RegExp([...names.keys()].sort((a, b) => b.length - a.length).map(n => n.replaceAll('.', '\\.')).join('|'), 'g')
   return text.replace(re, m => `<button class="name" data-r="${names.get(m)}">${m}</button>`)
 }

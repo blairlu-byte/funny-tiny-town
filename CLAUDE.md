@@ -31,14 +31,15 @@
 
 ## Done
 <!-- done -->
-Core loop, paper, map and life stories; storylines: ideas, feuds, court, council, romance, secrets, lending, mysteries, rumours, animals, clubs, contests, small talk.
+Core loop, paper, map and life stories; storylines: ideas, feuds, court, council, romance, secrets, lending, mysteries, rumours, animals, clubs, contests, elections, small talk.
+`installMayor` swaps a resident's title and job while in office; `Resident.before` keeps the old ones, so read `w.mayor` rather than assuming Constance.
 The goose's whereabouts are `memo.goose` (index into PLACES), which the map also reads. The goat can remove laws.
 Feuds have stages (petty, open hostilities, court or peace), a cap of four at once and a truce period per pair (`feuds.ts`).
 <!-- /done -->
 
 ## In progress / next
 <!-- next -->
-More storylines: elections, theatre, press, jobs, set pieces.
+More storylines: theatre, press, jobs, set pieces.
 <!-- /next -->
 
 ## Known problems

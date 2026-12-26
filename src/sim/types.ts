@@ -30,6 +30,8 @@ export interface Resident {
   kin: string[]
   /** What the town currently associates them with, e.g. "the canal". */
   fame?: { what: string; day: number }
+  /** How a serving mayor was styled before taking office. */
+  before?: { title: string; job: string; role: string }
   /** Recent press attention; decays daily. Used to share the limelight. */
   spotlight: number
   look: { skin: string; hair: string; coat: string; hat: number }
