@@ -1,0 +1,57 @@
+import type { Resident, TownEvent } from '../types.ts'
+import type { Starter, World } from '../world.ts'
+import { startIdea } from './ideas.ts'
+import { discover } from './secrets.ts'
+
+/**
+ * A rumour starts as something true about {b} and gets worse with each telling.
+ * `says` are clauses following "that". `end` is what happens when it meets the facts.
+ */
+interface Rumour { truth: string; head: string; what: string; heads: [string, string]; says: [string, string, string]; endHead: string; end: string; gist: string }
+const RUMOURS: Rumour[] = [
+  { truth: '{b} bought two pints of milk instead of one', head: '{b} Buys Extra Milk', what: 'the milk', heads: ['Mystery Guest Reported Behind Curtain', 'Foreign Count Believed to Be in Airing Cupboard'], says: ['{b} has a visitor', '{b} has a visitor who is not allowed to be seen', '{b} is keeping a count, possibly a foreign one, in the airing cupboard'], endHead: 'Count Fails to Appear at Window', end: 'A crowd of thirty stood outside {b}’s house last night, hoping for a sight of the count. {b} came out to see what they were looking at, and stood with them for an hour. {b.They} had wanted a rice pudding.', gist: 'thirty people gathered to see a count who turned out to be a rice pudding' },
+  { truth: '{b} was seen leaving the doctor’s smiling', head: '{b} Smiles', what: 'the smile', heads: ['{b} Rumoured to Be Rich', 'Pond Sold, According to Friend of Friend'], says: ['{b} has had good news', '{b} has come into money', '{b} has bought the pond and will be charging the ducks'], endHead: 'Residents Protest Against Duck Charges', end: 'About twenty people marched to {b}’s house with placards in support of the ducks. {b} said that {b.they} had been told that {b.their} foot was fine. The ducks have not commented, but have been seen in deeper water.', gist: 'twenty people marched against duck charges that {b} had never proposed' },
+  { truth: '{b} measured a window for curtains', head: '{b} Measures Window', what: 'the measuring', heads: ['Load-Bearing Wall Feared For', 'Family Next Door “Last to Know” About Demolition'], says: ['{b} is having work done', '{b} is knocking through', '{b} is knocking through into next door, who have not been told'], endHead: 'Neighbours Move Out as Precaution', end: 'The family next door to {b} spent the night in the church hall with their china. They were joined by the family on the other side. {b} has put up the curtains and cannot understand why it is so quiet.', gist: 'both of {b}’s neighbours evacuated on account of some curtains' },
+  { truth: '{b} asked at the library for a book on boats', head: '{b} Reads About Boats', what: 'the boat', heads: ['Large Vessel Under Construction, Says Someone Who Has Not Seen It', 'Flood Expected; Source Is Library Card'], says: ['{b} is building a boat', '{b} is building a large boat, and has asked about animals', '{b} knows something about the weather that the rest of the town does not'], endHead: 'Forty Queue in Pairs', end: 'Forty residents arrived at {b}’s gate this morning, in twos, with luggage. Some had not come with their usual partner. {b} had wanted the book to stand on. It has not rained.', gist: 'forty people queued in pairs for a boat that {b} was not building' },
+  { truth: '{b} was heard to say “never again”', head: '{b} Says “Never Again”', what: 'the remark', heads: ['{b} to Give Up Work, It Is Thought', 'Monastic Life Beckons for {b}'], says: ['{b} is giving up something', '{b} is giving up work', '{b} is entering a monastery, or the nearest thing, which is Upper Wickling'], endHead: 'Leaving Party Held for {b}, Who Is Staying', end: 'A leaving party has been held for {b}, with a clock. {b.They} had been talking about prawns. After the speeches {b.they} did not feel able to say so, and went as far as the bus shelter with a bag, and came home after dark.', gist: '{b} was given a leaving party after going off prawns' },
+  { truth: '{b} bought a new pair of gloves', head: '{b} Buys Gloves', what: 'the gloves', heads: ['Crime Ring Suspected in Knitwear', 'Cheese Gang Said to Have Leader'], says: ['{b} does not want to leave fingerprints', '{b} is part of a gang', '{b} runs the gang, which meets on Thursdays and does cheese'], endHead: 'Three Apply to Join Gang', end: 'Three people have asked {b} if there is room in the gang. {b} said that there was no gang, in what they agreed was exactly the right way. They have been following {b.them} at a respectful distance, also in gloves.', gist: 'three people applied to join a gang that {b} did not have' },
+  { truth: '{b} was not at church', head: '{b} Absent From Pew', what: 'the empty pew', heads: ['Fears for Health of {b}, Who Is Fine', 'Lovely Funeral Remembered Ahead of Death'], says: ['{b} is unwell', '{b} is very unwell', '{b} died on Tuesday and it was lovely'], endHead: '{b} Attends Own Collection', end: '{b} answered the door on Friday to a man collecting for {b.their} wreath, and gave him a pound. The total stands at £61. It is not clear what to do with it, and {b} has been asked whether {b.they} {b.has} any plans.', gist: '{b} gave a pound towards {b.their} own wreath' },
+  { truth: '{b} hummed something in the post office', head: '{b} Hums', what: 'the humming', heads: ['Unheard Song Causes Offence', 'Record Will “Name Names”, Say Those Hoping to Be Named'], says: ['{b} has written a song', '{b} has written a song about somebody in this town', '{b} has a record coming out and it names names'], endHead: 'Eleven Residents Threaten to Sue Over Hum', end: 'Eleven people have instructed solicitors over a song by {b}, each being certain that it is about them. It was “Three Blind Mice”. Three of the eleven are continuing.', gist: 'eleven people threatened to sue {b} over “Three Blind Mice”' },
+  { truth: '{b} dug a small hole for a rose', head: '{b} Digs Hole', what: 'the hole', heads: ['Something of Somebody’s Thought Buried', 'Oil Rush Discussed Over Biscuits'], says: ['{b} has buried something', '{b} has buried somebody’s something', '{b} has struck oil and is keeping it from the council'], endHead: 'Town Digs Up Rose', end: 'Residents with spades visited {b}’s garden overnight and dug to a depth of nine feet. They found a rose. It has been put back by torchlight, upside down. {b} says that it is doing better than the last one.', gist: 'the town dug nine feet under {b}’s rose, looking for oil' },
+  { truth: '{b} waved at an aeroplane', head: '{b} Waves at Sky', what: 'the waving', heads: ['{b} Believed to Have Flown', 'Moon Landing Reattributed to {b}'], says: ['{b} knows the pilot', '{b} used to be a pilot', '{b} was the first person on the moon, and was told not to say'], endHead: 'School Invites {b} to Talk About Moon', end: '{b} accepted an invitation to speak at the school before learning the subject. {b.They} told the children that the moon was “quiet, and further than you would think”. {b.They} {b.was} very good, and has been booked again for Mars.', gist: '{b} gave a talk at the school about having been on the moon' },
+  { truth: '{b} ordered soup for one', head: 'Soup for One', what: 'the soup', heads: ['{b} Looking for Love, Town Decides', 'Hand in Marriage Available for Casserole'], says: ['{b} is lonely', '{b} is looking for love', '{b} will marry the first person to bring a casserole'], endHead: 'Nine Casseroles Left on Step', end: '{b} has received nine casseroles and a trifle from admirers, two of whom had words on the path. {b} had not been very hungry. {b.They} {b.is} now, by {b.their} own account, engaged to a lasagne.', gist: '{b} was sent nine casseroles after ordering soup for one' },
+  { truth: '{b} walked home a different way', head: '{b} Takes Other Road', what: 'the detour', heads: ['{b} Thought to Be Followed by Unnamed Person', 'Spy in Our Midst Not Very Good, Say Neighbours'], says: ['{b} is avoiding someone', '{b} is being followed', '{b} is a spy, although not a good one'], endHead: '{b} Handed Secret Documents', end: 'Four people have slipped {b} envelopes in the street, containing what they know. {b.They} {b.has} read them all, and it turns out to be mostly about parking. {b} had gone the other way to look at a cat.', gist: 'four people passed {b} secret documents about parking' },
+]
+const TELLINGS = [
+  { b: '{c}, who is not one to talk, has told us and the whole of the post office that {say}. {c.They} had it from {d}. This began with the news that {truth}.' , g: '{c} told the post office that {say}', at: 'post' },
+  { b: 'It is being said that {say}. {c} is saying it. {d} had said something milder, but {c} felt that it lacked an ending. It was originally reported that {truth}.', g: '{c} improved a rumour, so that now {say}', at: 'tearoom' },
+  { b: '{c} understands, from {d}, that {say}. {c.They} asked us not to print it, twice, in case we had missed it the first time. The known facts are that {truth}.', g: '{c} let it be known, in confidence, that {say}', at: 'pub' },
+  { b: '“I am not supposed to say,” said {c}, and then said that {say}. {d}, the source, has denied putting it like that, and is thought to be annoyed at not having. All of this has grown from the fact that {truth}.', g: '{c} was not supposed to say that {say}', at: 'salon' },
+  { b: 'Between the wash and the spin, {c} told the launderette that {say}. By the spin it had reached {d}, from whom {c} had first heard it, and who was astonished. It started when {truth}.', g: '{c} announced in the launderette that {say}', at: 'launderette' },
+  { b: 'According to {c}, whose cousin knows a man, {say}. {d} is the cousin. The man has been contacted and is a different man. What is certain is that {truth}.', g: '{c} heard from a cousin of a man that {say}', at: 'square' },
+]
+
+export function rumour(w: World, b: Resident, cause?: TownEvent): void {
+  const x = w.pick('rumour', RUMOURS)
+  w.book(8, b)
+  const e = w.emit({ kind: 'rumourSeed', section: 'Town', place: 'square', who: { b }, head: x.head, body: `${x.truth}.`, gist: x.truth, cause, weight: 1 })
+  const told: Resident[] = []
+  const tell = (n: number, last: TownEvent, d: Resident) => {
+    // People who dislike the subject pass things on with more enthusiasm.
+    const c = w.someone(r => w.like('nosy', 'dramatic', 'gullible')(r) + Math.max(0, -w.feeling(r, b)) / 6, [b, d, ...told])
+    told.push(c)
+    const t = w.pick('telling', TELLINGS)
+    const e2 = w.emit({ kind: 'rumour', section: 'Society', place: t.at, who: { c, b, d }, vars: {}, head: n ? x.heads[n - 1]! : `${x.head}, Others Notice`, body: t.b.replace('{say}', x.says[n]!).replace('{truth}', x.truth), gist: t.g.replace('{say}', x.says[n]!), cause: last, weight: [2, 4, 5][n] })
+    if (n < 2) return w.later('rumour', w.rng.int(1, 3), () => tell(n + 1, e2, c))
+    w.later('rumourEnd', w.rng.int(1, 3), () => {
+      const e3 = w.emit({ kind: 'rumourEnd', section: 'Town', place: 'square', who: { b }, head: x.endHead, body: x.end, gist: x.gist, cause: e2, weight: 7, fame: `the business of ${x.what}` })
+      w.resent(b, c, e3, 42)
+      w.resent(b, told[0]!, e3, 26)
+      if (w.rng.chance(0.25)) w.later('nosing', 3, () => discover(w, c, b, e3)) // Having been wrong, they look into it properly.
+      else if (w.rng.chance(0.15)) w.later('inspired', 4, () => startIdea(w, b, e3.id))
+    })
+  }
+  w.later('rumour', w.rng.int(1, 3), () => tell(0, e, w.someone(w.like('nosy'), [b])))
+}
+
+export const rumours: Starter[] = [{ name: 'rumour', rest: 13, weight: () => 2.5, run: w => rumour(w, w.someone(r => (w.isBusy(r) ? 0 : 1))) }]
