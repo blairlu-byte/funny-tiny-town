@@ -68,6 +68,8 @@ export interface Paper {
   ear: string
   lead: Story
   stories: Story[]
+  /** Now and then, for an object. */
+  obituary?: Story
   briefs: { text: string; event: number }[]
   letters: Letter[]
   classifieds: string[]

@@ -16,6 +16,9 @@ import { setpieces } from './setpieces.ts'
 import { press, shopWar, wagers } from './misc.ts'
 import { letters } from './letters.ts'
 import { memory } from './memory.ts'
+import { business } from './business.ts'
+import { obituaries } from './obituaries.ts'
+import { weather } from './weather.ts'
 import { smalltalk } from './smalltalk.ts'
 
-export const STARTERS: Starter[] = [...ideas, ...feuds, ...romance, ...secrets, ...lending, ...mysteries, ...rumours, ...animals, ...clubs, ...contests, ...election, ...theatre, ...jobs, ...setpieces, ...wagers, ...shopWar, ...press, ...letters, ...memory, ...smalltalk]
+export const STARTERS: Starter[] = [...ideas, ...feuds, ...romance, ...secrets, ...lending, ...mysteries, ...rumours, ...animals, ...clubs, ...contests, ...election, ...theatre, ...jobs, ...setpieces, ...wagers, ...shopWar, ...press, ...letters, ...memory, ...obituaries, ...weather, ...business, ...smalltalk]

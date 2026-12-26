@@ -30,7 +30,29 @@ The museum step, an owner's favourite. A sign warned of a step that the safety i
 
 Learn from the moves; do not copy the shape. At most one new story in this pattern per round, and never two running at once if it can be helped. So far: the museum step, the 2p debt at Oddy's Stores (a weaker cousin).
 
+## Pattern: the principle kept too long (an owner's favourite)
+"Place in Queue Kept for 113 Days". Somebody follows a tiny principle far past the point of sense.
+1. The principle is small and decent, and nobody could object to it on the first day.
+2. They keep to it when it stops being useful, then when it costs them something. They are never asked to, and never complain.
+3. Whoever it was for has forgotten all about it, and is too polite to say so.
+4. The payoff is short: a stamp bought so as not to seem ungrateful. Give the exact number.
+
+It works for people obeying a bylaw to the letter (`OBEYED` in council.ts): a hug counted to four seconds, a turn that was indicated on Monday and made on Thursday. The principle must differ each time, not only the object.
+
+## Obituaries for objects
+- Only for an object that the paper has already reported on, told through the people who had it.
+- About one a month. Leave out anybody who did not fail it, and let someone be kinder at the end than they were in the story.
+- An obituary may settle something left open, such as whose cornet it was. That is better than a summary.
+
+## The forecaster
+Lucinda Fairweather is certain, cheerful and never at fault. She answers criticism nobody has made, and gives herself away while doing it: the cards are "kept as evidence", on the mantelpiece. Her grudge was against somebody who never knew of it, and who made it worse by being nice. It ended when she looked out of the window for him, not for the weather.
+
+## Council stories
+The vote is never the joke. Tell what a rule does to one person, or follow a matter so small that only the council could make it last for two months.
+
 ## What does not
+- A funny thing happening in the room while something unrelated is decided. It was the whole of the council page, and it was dull.
+- A compliment as an ending (the goldfish invited to two other parties). A bill for 12p is better.
 - One headline formula reused for every subject ("X the Subject of Talk"). Put the joke's own detail in the headline.
 - A clever closing line used twice. Closers wear out faster than anything else; give each story its own.
 - Generic reader letters ("I read that ..."). They cycle visibly. Letters need a person with a reason.
@@ -42,5 +64,7 @@ Learn from the moves; do not copy the shape. At most one new story in this patte
 
 ## Owner's feedback
 - Likes: petty and believable detail, long consequences, running jokes that end, a serious newspaper, consistent flaws.
+- Obituaries should feel like an occasion. Council stories were a little dull (since reworked).
+- When a story comes round again, write a new development, not the same story under a reworded headline.
 - Dislikes: repetition, puns (adverts included), random wackiness.
-- Liked especially: the museum step (see the pattern above), and the letters-page arguments as a standard for endings.
+- Liked especially: the museum step and the place in the queue (see the patterns above), and the letters-page arguments as a standard for endings.

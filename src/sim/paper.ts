@@ -1,5 +1,6 @@
 import type { Paper, Resident, Story, TownEvent } from './types.ts'
-import type { Weather, World } from './world.ts'
+import type { World } from './world.ts'
+import { forecast } from './stories/weather.ts'
 import { fullDate, whenPhrase } from './calendar.ts'
 import { cap, fullName, num, say } from './text.ts'
 
@@ -71,19 +72,12 @@ const ADS = [
   'WANTED: Somebody to teach my husband to whistle something else.', 'FOR SALE: Tent. Sleeps four. Two of the four are no longer in touch.', 'NOTICE: The person who has been leaving marrows on my step has been seen.',
 ]
 
-const SKY: Record<Weather, { call: string; was: string }> = {
-  clear: { call: 'clear skies, and a general sense of having got away with it', was: 'was fine' }, rain: { call: 'rain, chiefly on people', was: 'rained' }, fog: { call: 'fog, thick enough to lean on', was: 'was foggy' },
-  heat: { call: 'unseasonable heat, with outbreaks of knees', was: 'was hot' }, storm: { call: 'storms, some of them personal', was: 'stormed' }, wind: { call: 'strong winds, from the direction of Upper Wickling, who should be asked about it', was: 'was windy' },
-  snow: { call: 'snow, settling on anyone who stands still', was: 'snowed' },
-}
-const HEDGE = ['Tomorrow, {call}. Ms. Fairweather is certain.', 'Ms. Fairweather foresees {call}. She has asked readers not to look out of the window until it is confirmed.', 'Expect {call}, or its opposite.', 'Tomorrow will bring {call}, according to a chart that Ms. Fairweather would not turn the right way up.', '“{call},” said Ms. Fairweather, tapping a barometer that is a clock.']
-
 const isMinor = (e: TownEvent) => e.weight < 3
 
 export function publish(w: World, today: TownEvent[]): Paper {
   const day = w.day
-  // Letters have a page of their own.
-  const ranked = today.filter(e => e.kind !== 'letter').sort((a, b) => b.weight - a.weight || a.id - b.id)
+  // Letters have a page of their own, and an obituary has a box.
+  const ranked = today.filter(e => e.kind !== 'letter' && e.kind !== 'obituary').sort((a, b) => b.weight - a.weight || a.id - b.id)
   const main: TownEvent[] = []
   const faces = new Map<string, number>()
   for (const e of ranked) {
@@ -113,6 +107,9 @@ export function publish(w: World, today: TownEvent[]): Paper {
   if (!lead) throw new Error(`Nothing happened on day ${day}`)
   const briefs = ranked.filter(e => !main.includes(e)).slice(0, 7).map(e => ({ text: cap(e.gist) + '.', event: e.id }))
 
+  const lost = today.find(e => e.kind === 'obituary')
+  const obituary = lost && { section: lost.section, headline: lost.headline, body: lost.body, event: lost.id }
+
   const letters = w.desk.letters.splice(0, 2)
   const topics = [...main, ...w.events.filter(e => e.day === day - 1 && e.weight >= 5)].filter(e => e.actors.length && !letters.some(l => l.event === e.id))
   for (let n = letters.length ? 0 : 1; n > 0 && topics.length; n--) {
@@ -134,7 +131,7 @@ export function publish(w: World, today: TownEvent[]): Paper {
   while (classifieds.length < 3) classifieds.push(w.pick('ad', ADS))
 
   return {
-    day, date: fullDate(day), ear: w.pick('ear', EARS), lead, stories, briefs, letters, classifieds, corrections,
+    day, date: fullDate(day), ear: w.pick('ear', EARS), lead, stories, ...(obituary && { obituary }), briefs, letters, classifieds, corrections,
     forecast: forecast(w), figures: figures(w),
   }
 }
@@ -151,22 +148,6 @@ function comment(w: World, e: TownEvent): string | undefined {
   }
   const c = w.maybe((r: Resident) => Math.max(0, w.feeling(r, a) - 25), involved)
   return c && w.rng.chance(0.6) ? say(w.pick('friend', FRIEND), { a, c }, 'body', w.day) : undefined
-}
-
-function forecast(w: World): string {
-  const next = w.memo.get('tomorrow') ?? 0
-  const kinds = Object.keys(SKY) as Weather[]
-  const actual = kinds[next]!
-  const guess = w.rng.chance(0.06) ? actual : w.pick('guess', kinds, k => k !== actual && (k !== 'snow' || w.rng.chance(0.3)))
-  const before = w.memo.get('guessed')
-  w.memo.set('guessed', kinds.indexOf(guess))
-  let review = ''
-  if (before !== undefined) {
-    const said = kinds[before]!
-    if (said === w.weather) { review = ' Today’s forecast was correct. An inquiry has been opened.'; w.memo.set('rightForecasts', (w.memo.get('rightForecasts') ?? 0) + 1) }
-    else if (w.rng.chance(0.5)) review = ` Today was forecast as ${said === 'clear' ? 'fine' : said}. It ${SKY[w.weather].was}.`
-  }
-  return cap(w.pick('hedge', HEDGE).replace('{call}', SKY[guess].call)).replace(/^“(\p{Ll})/u, (_, c: string) => '“' + c.toUpperCase()) + review
 }
 
 function figures(w: World): Paper['figures'] {
@@ -186,6 +167,7 @@ export function paperToText(p: Paper): string {
   const s = (x: Story) => `[${x.section}] ${x.headline.toUpperCase()}\n${x.body}${x.background ? `\n~ ${x.background}` : ''}\n`
   return [
     `======== THE NETHER WICKLING OBSERVER ======== Day ${p.day}, ${p.date} (${p.ear})`, s(p.lead), ...p.stories.map(s),
+    p.obituary ? `OBITUARY: ${p.obituary.headline.toUpperCase()}\n${p.obituary.body}\n` : '',
     p.briefs.length ? 'IN BRIEF\n' + p.briefs.map(b => '- ' + b.text).join('\n') : '', ...p.letters.map(l => `LETTER: ${l.text} — ${l.signed}`),
     ...p.classifieds.map(c => `AD: ${c}`), ...p.corrections.map(c => `CORRECTION: ${c}`), `WEATHER: ${p.forecast}`, p.figures.map(f => `${f.label}: ${f.value}`).join(' | '), '',
   ].filter(Boolean).join('\n')

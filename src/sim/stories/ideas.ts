@@ -170,7 +170,7 @@ const FIRST_IDEAS: Idea[] = [
     start: { h: 'Charity Calendar Seeks Tasteful Residents', b: '{a} is producing a charity calendar of residents standing beside their favourite tools. {b} has been given February, and has asked what {b.they} did. {a} said that somebody had to have it.', g: '{a} gave {b} February in the charity calendar' },
     mid: { h: 'Calendar Printed With Thirteen Months', b: 'The charity calendar has come back from the printer with thirteen months, the last of which is {b} again. {a} has suggested the town simply use it. The clerk is looking into whether this would affect rent.', g: 'the charity calendar was printed with a thirteenth month, which was also {b}' },
     end: { h: 'Calendar Recalled; Several Birthdays Affected', b: 'The charity calendar has been recalled after eleven people attended the dentist on a day that does not exist. {a} raised £30 and spent £45. {b} has asked to keep both of {b.their} months.', g: 'the calendar was recalled after eleven people kept appointments on a day that did not exist' },
-    law: ['no new months without consultation', 'being early for a month that is not real'],
+    law: ['there may be no new months without consultation', 'being early for a month that is not real'],
   },
   {
     who: ['schemer', 'gullible', 'imogen', 'agnes', 'barnaby'], what: 'the local currency', place: 'bank', section: 'Business',

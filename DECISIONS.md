@@ -16,3 +16,5 @@ Newest at the bottom. Each entry: what, and why.
 - **Headline similarity is measured with names and job titles removed,** by shared words (Jaccard, 0.6 or more counts as similar). Needs no package, and catches the same joke told about different people.
 - **Repetition limits in the tests:** at most 4% of headlines may resemble one from the previous 30 days and 10% any earlier one, over 100 days and eight seeds. The first version scored about 13% and 22%.
 - **Day 1 is Monday 1 March.** No year is given.
+- **Most council votes are a line in brief** (one full story every 12 days at most), and a law settled in the last 150 days is not put again. Eighty vote stories a year shared seventeen jokes; the space goes to what laws do to people.
+- **An object gets at most one obituary, at least 33 days after the last,** and echoes leave it alone afterwards.

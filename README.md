@@ -19,7 +19,7 @@ network cannot reach it. Nothing is sent anywhere, and no accounts or keys are n
 ## What you can do
 
 - **Watch.** Residents go to work, wander about and get into trouble. Speech bubbles show events as they happen; click one for the full account.
-- **Read the paper.** One edition per day, with news, letters, classifieds, corrections and an unreliable forecast. Page back through old editions.
+- **Read the paper.** One edition per day, with news, letters, classifieds, the occasional obituary, corrections and an unreliable forecast. Page back through old editions.
 - **Click anyone**, on the map, in the paper, or in the Residents tab, for their life story: what they want, who they resent and why, and everything they have been involved in.
 - **Follow a chain of events.** Every event shows how it came to this and what it led to.
 - **Change the pace** at the top: pause, speed up, jump to the next paper, or skip a week. "New town" starts again.
@@ -46,7 +46,9 @@ Your town is remembered between visits. To visit a specific one, add `?seed=42&d
 - Wagers, a price war between brother and sister, and misprints that make the newspaper part of the news
 - Arguments carried on through the letters page over several weeks, about a bench, a penny, or a clothes brush. There is one going all year, and each eventually ends and has consequences
 - Long memory: a promise, a debt or a borrowed pen, mentioned once in brief, comes back months later, and old quarrels change how it turns out
-- A town council that turns grievances into bylaws, which people then break, resent and repeal
+- A town council that turns grievances into bylaws, which people then break, resent, repeal, or obey much too carefully. It also has troubles of its own, such as a window, and an agenda item that says only “Derek”
+- Obituaries, about once a month, for objects that the paper has reported on, naming everyone who had a hand in it
+- A weather forecaster with a grudge that builds for months, and then ends
 - Small daily incidents that quietly change who likes whom
 <!-- /features -->
 

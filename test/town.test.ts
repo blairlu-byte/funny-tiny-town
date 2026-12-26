@@ -4,6 +4,8 @@ import { Town } from '../src/sim/town.ts'
 import { paperToText } from '../src/sim/paper.ts'
 import { makeResidents } from '../src/sim/residents.ts'
 import { PLACE } from '../src/sim/places.ts'
+import { GRUDGE } from '../src/sim/stories/weather.ts'
+import { BUSINESS } from '../src/sim/stories/business.ts'
 
 const DAYS = 100
 const towns = [1, 2, 3].map(seed => { const t = new Town(seed); t.runDays(DAYS); return t })
@@ -132,5 +134,56 @@ test('no template debris reaches print over a whole year', () => {
     assert.doesNotMatch(text, /[{}]|undefined|NaN|\[object|  /, text)
     assert.doesNotMatch(text, /,[.,;]|\.\.(?!\.)| ,/, text)
     assert.doesNotMatch(text, /\b(?:they|They) (?:is|was|has)\b/, text)
+  }
+})
+
+test('an obituary is an occasion, and is for an object that the paper has reported on', () => {
+  for (const w of years) {
+    const dead = w.events.filter(e => e.kind === 'obituary')
+    assert.ok(dead.length >= 5 && dead.length <= 11, `seed ${w.seed}: ${dead.length} obituaries in a year`)
+    assert.equal(new Set(dead.map(e => e.headline)).size, dead.length, 'an object may not go twice')
+    for (const [i, e] of dead.entries()) {
+      if (i) assert.ok(e.day - dead[i - 1]!.day >= 28)
+      assert.equal(e.causes.length, 1)
+      const story = w.event(e.causes[0]!)
+      assert.ok(e.day - story.day >= 28)
+      assert.ok(story.actors.every(a => e.actors.includes(a)), `"${e.headline}" leaves out somebody involved`)
+      for (const a of e.actors) assert.ok(e.body.includes(w.get(a).last), `"${e.headline}" does not mention ${a}`)
+      const p = w.papers[e.day - 1]!
+      assert.equal(p.obituary?.event, e.id)
+      assert.ok(![p.lead, ...p.stories].some(s => s.event === e.id), 'an obituary is not also a news story')
+    }
+  }
+})
+
+test('the forecaster’s grudge is told in full, over months, and ends', () => {
+  for (const w of years) {
+    const parts = w.events.filter(e => e.kind === 'weather')
+    assert.deepEqual(parts.map(e => e.headline), GRUDGE.map(p => p.h))
+    assert.ok(parts.at(-1)!.day - parts[0]!.day > 180)
+    for (const e of parts) assert.ok([w.papers[e.day - 1]!.lead, ...w.papers[e.day - 1]!.stories].some(s => s.event === e.id), `"${e.headline}" was not printed`)
+    const [l, h] = [w.get('lucinda'), w.get('hamish')]
+    assert.ok(!w.grudges.some(g => g.from === l.id && g.to === h.id && parts.some(e => e.id === g.event)))
+    for (const p of GRUDGE.slice(0, -1)) for (const a of p.asides.filter(a => !a.includes('{'))) assert.ok(w.papers.filter(p => p.forecast.endsWith(a)).length <= 1, `printed twice: ${a}`)
+  }
+})
+
+test('the council finishes what it starts, and does not settle the same thing twice in a season', () => {
+  for (const w of years) {
+    const business = w.events.filter(e => e.kind === 'business')
+    const length = BUSINESS[0]!.parts.length
+    assert.ok(BUSINESS.every(x => x.parts.length === length))
+    for (const first of business.filter(e => !e.causes.length && e.day < YEAR - 60)) {
+      let n = 1
+      for (let e: typeof first | undefined = first; (e = e.effects.map(i => w.event(i)).find(x => x.kind === 'business')); ) n++
+      assert.equal(n, length, `seed ${w.seed}: "${first.headline}" stopped after ${n}`)
+    }
+    assert.ok(business.length >= 12)
+    const passed = new Map<string, number>()
+    for (const e of w.events.filter(e => e.kind === 'law')) {
+      const law = e.gist.replace(/^.*?’s request, /, '')
+      assert.ok(e.day - (passed.get(law) ?? -999) > 150, `seed ${w.seed}: passed again too soon: ${law}`)
+      passed.set(law, e.day)
+    }
   }
 })

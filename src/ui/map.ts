@@ -3,6 +3,7 @@ import type { Resident, TownEvent } from '../sim/types.ts'
 import { HANGOUTS, PLACE, PLACES, type Place } from '../sim/places.ts'
 import { hashSeed } from '../sim/rng.ts'
 import { figure } from './figures.ts'
+import { inBed } from '../sim/stories/weather.ts'
 
 const W = 1340, H = 860, PITCH = 186, ROW = 212
 const px = (p: Place) => 112 + p.col * PITCH
@@ -86,6 +87,7 @@ export class TownMap {
   /** Where somebody is this hour. Purely for show: the simulation does not depend on it. */
   whereabouts(r: Resident): string {
     const w = this.town().world, h = w.hour
+    if (inBed(w, r)) return 'home'
     const e = w.events.findLast(e => e.day === w.day && e.hour >= h - 1 && e.actors.includes(r.id))
     if (e) return e.place
     const roll = hashSeed(`${r.id}${w.day}${h >> 1}`)
