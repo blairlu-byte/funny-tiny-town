@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.tsbuildinfo
+*.log
+.vite/
+out/
+.claude/settings.local.json
