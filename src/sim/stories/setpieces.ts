@@ -36,7 +36,7 @@ const SAGAS: Saga[] = [
     ],
   },
   {
-    id: 'clock', from: 12, what: 'the two times',
+    id: 'clock', from: 3, what: 'the two times',
     cast: w => { const c = w.get('walter'), i = w.get('imogen'), a = any(w, c, i); return { c, i, a } },
     parts: [
       { gap: 0, at: 'square', s: 'Town', h: 'Town Has Two Times', b: 'The town clock and the clock in the launderette have been found to be seven minutes apart. {c}, who keeps the first, says that the second is fast. {i}, who owns the second, says that some of us have washing to get out.', g: '{c}’s clock and {i}’s clock were found to be seven minutes apart', sour: ['c', 'i'] },
@@ -47,7 +47,7 @@ const SAGAS: Saga[] = [
     ],
   },
   {
-    id: 'inspector', from: 6, what: 'the inspector',
+    id: 'inspector', from: 3, what: 'the inspector',
     cast: w => { const m = w.get(w.mayor), a = any(w, m), b = any(w, m, a); return { m, a, b } },
     parts: [
       { gap: 0, at: 'hall', s: 'Council', h: 'Secret Inspector Expected; Everyone Told', b: 'An inspector from the county is to visit the town in secret. {m} has asked residents to act naturally, and has circulated a list of how. {a} has been asked to stay in.', g: '{m} warned the town of a secret inspector and asked {a} to stay in', sour: ['a', 'm'] },
@@ -58,7 +58,7 @@ const SAGAS: Saga[] = [
     ],
   },
   {
-    id: 'sign', from: 20, what: 'the fifty-first resident',
+    id: 'sign', from: 3, what: 'the fifty-first resident',
     cast: w => { const n = w.get('nigel'), v = w.get('vernon'), a = any(w, n, v); return { n, v, a } },
     parts: [
       { gap: 0, at: 'busstop', s: 'Town', h: 'Sign Says Population 51', b: 'The sign at the edge of the town, which gives the population as 50, was found this morning to say 51. {n} has counted everyone twice and makes it 50. {v} has advised residents to lock their doors, and to count who is inside first.', g: 'the town sign was changed to say 51, and {n} could find only 50 people' },
@@ -69,7 +69,7 @@ const SAGAS: Saga[] = [
     ],
   },
   {
-    id: 'twin', from: 30, what: 'the twinning',
+    id: 'twin', from: 8, what: 'the twinning',
     cast: w => { const m = w.get(w.mayor), a = any(w, m), b = any(w, m, a); return { m, a, b } },
     parts: [
       { gap: 0, at: 'hall', s: 'Council', h: 'Town to Be Twinned', b: '{m} has announced that the town is to be twinned with somewhere abroad. Eleven places were written to. One has replied, asking to be taken off the list, and talks are under way.', g: '{m} set about getting the town twinned' },
@@ -80,7 +80,7 @@ const SAGAS: Saga[] = [
     ],
   },
   {
-    id: 'smell', from: 40, what: 'the smell',
+    id: 'smell', from: 3, what: 'the smell',
     cast: w => { const s = w.get('stanley'), a = any(w, s), b = any(w, s, a); return { s, a, b } },
     parts: [
       { gap: 0, at: 'square', s: 'Town', h: 'Smell Reported', b: 'There is a smell. It was first noticed by {a} at about nine and is strongest by the post office. {s}, who is regarded as an expert, has described it as “not one of mine”.', g: '{a} noticed a smell' },
@@ -91,7 +91,7 @@ const SAGAS: Saga[] = [
     ],
   },
   {
-    id: 'match', from: 70, what: 'the match with Upper Wickling',
+    id: 'match', from: 12, what: 'the match with Upper Wickling',
     cast: w => { const m = w.get(w.mayor), a = any(w, m), b = any(w, m, a); return { m, a, b } },
     parts: [
       { gap: 0, at: 'square', s: 'Sport', h: 'Upper Wickling Issues Challenge', b: 'Upper Wickling has challenged the town to a football match. {m} accepted on everyone’s behalf before asking whether anybody could play. {a} once owned a ball, and is captain.', g: '{m} accepted a football challenge from Upper Wickling and made {a} captain' },
@@ -101,7 +101,7 @@ const SAGAS: Saga[] = [
     ],
   },
   {
-    id: 'legacy', from: 90, what: 'the legacy',
+    id: 'legacy', from: 25, what: 'the legacy',
     cast: w => { const p = w.get('philippa'), a = any(w, p), b = any(w, p, a); return { p, a, b } },
     parts: [
       { gap: 0, at: 'hall', s: 'Courts', h: 'Stranger Leaves Town Fortune, With Condition', b: 'A woman nobody has heard of has left the town £9,000, {p} has announced. It is on condition that everyone is nice to one another for a week. {a} asked at once whether that included {b}.', g: 'a stranger left the town £9,000 on condition that everyone was nice for a week' },
@@ -117,6 +117,9 @@ export function runSaga(w: World, id: string): void {
   const cast = saga.cast(w)
   const next = (i: number, cause?: TownEvent) => {
     const p = saga.parts[i]!
+    // The mayor may have changed since last time.
+    const mayor = w.get(w.mayor)
+    if (cast.m && cast.a !== mayor && cast.b !== mayor) cast.m = mayor
     const who = Object.fromEntries(Object.entries(cast).filter(([k]) => new RegExp(`\\{${k}[.}]`).test(p.b + p.g + p.h)))
     const first = Object.values(who)[0]
     const e = w.emit({ kind: 'saga', section: p.s, place: p.at, who, head: p.h, body: p.b, gist: p.g, cause, weight: 8, about: saga.what, fame: first ? saga.what : undefined })
@@ -128,7 +131,7 @@ export function runSaga(w: World, id: string): void {
 }
 
 export const setpieces: Starter[] = [{
-  name: 'saga', rest: 15, weight: w => (w.day < 3 ? 0 : 3),
+  name: 'saga', rest: 21, weight: w => (w.day < 3 ? 0 : 3),
   run: w => {
     const day = ((w.day - 1) % 365) + 1
     const s = w.rng.weighted(SAGAS, s => (day >= s.from && w.day - (w.memo.get('saga:' + s.id) ?? -999) > 330 ? (s.id === 'bus' && day > 58 ? 5 : 1) : 0))
