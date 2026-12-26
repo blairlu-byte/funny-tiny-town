@@ -2,6 +2,7 @@ import type { Starter } from '../world.ts'
 import { ideas } from './ideas.ts'
 import { feuds } from './feuds.ts'
 import { romance } from './romance.ts'
+import { secrets } from './secrets.ts'
 import { smalltalk } from './smalltalk.ts'
 
-export const STARTERS: Starter[] = [...ideas, ...feuds, ...romance, ...smalltalk]
+export const STARTERS: Starter[] = [...ideas, ...feuds, ...romance, ...secrets, ...smalltalk]

@@ -5,9 +5,9 @@ export type Vars = Record<string, Resident | string | number | undefined>
 export type Mode = 'head' | 'body' | 'gist' | 'short' | 'clause'
 
 const PRO = {
-  he: { they: 'he', them: 'him', their: 'his', theirs: 'his', themself: 'himself', is: 'is', was: 'was', has: 'has', s: 's' },
-  she: { they: 'she', them: 'her', their: 'her', theirs: 'hers', themself: 'herself', is: 'is', was: 'was', has: 'has', s: 's' },
-  they: { they: 'they', them: 'them', their: 'their', theirs: 'theirs', themself: 'themself', is: 'are', was: 'were', has: 'have', s: '' },
+  he: { they: 'he', them: 'him', their: 'his', theirs: 'his', themself: 'himself', is: 'is', was: 'was', has: 'has', does: 'does' },
+  she: { they: 'she', them: 'her', their: 'her', theirs: 'hers', themself: 'herself', is: 'is', was: 'was', has: 'has', does: 'does' },
+  they: { they: 'they', them: 'them', their: 'their', theirs: 'theirs', themself: 'themself', is: 'are', was: 'were', has: 'have', does: 'do' },
 } as const
 
 export const cap = (s: string) => s.replace(/^(["“‘]?)(\p{Ll})/u, (_, q: string, c: string) => q + c.toUpperCase())

@@ -1,5 +1,6 @@
 import type { Resident, TownEvent } from '../types.ts'
 import type { Starter, World } from '../world.ts'
+import { discover } from './secrets.ts'
 import { startIdea } from './ideas.ts'
 
 interface Beat { h: string; b: string; g: string; at?: string }
@@ -153,6 +154,7 @@ function court(w: World, a: Resident, b: Resident, cause: TownEvent, n: number):
         for (const r of [a, b]) { delete r.partner; delete r.bond; w.memo.set('courting:' + r.id, w.day + 20) }
         w.warm(a, b, -40)
         w.resent(a, b, e2, 40); w.resent(b, a, e2, 34)
+        if (w.rng.chance(0.5)) w.later('ex', w.rng.int(3, 8), () => discover(w, a, b, e2))
         if (w.rng.chance(0.4)) w.later('rebound', w.rng.int(3, 7), () => startIdea(w, w.rng.chance(0.5) ? a : b, e2.id))
       } else { w.warm(a, b, 30); w.later('date', w.rng.int(6, 12), () => court(w, a, b, e, n + 1)) }
     })
