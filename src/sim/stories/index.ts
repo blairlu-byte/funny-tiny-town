@@ -5,6 +5,7 @@ import { romance } from './romance.ts'
 import { secrets } from './secrets.ts'
 import { lending } from './lending.ts'
 import { mysteries } from './mysteries.ts'
+import { rumours } from './rumours.ts'
 import { smalltalk } from './smalltalk.ts'
 
-export const STARTERS: Starter[] = [...ideas, ...feuds, ...romance, ...secrets, ...lending, ...mysteries, ...smalltalk]
+export const STARTERS: Starter[] = [...ideas, ...feuds, ...romance, ...secrets, ...lending, ...mysteries, ...rumours, ...smalltalk]

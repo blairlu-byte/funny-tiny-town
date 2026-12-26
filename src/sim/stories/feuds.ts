@@ -4,6 +4,7 @@ import { goToCourt } from './court.ts'
 import { fallFor, suited } from './romance.ts'
 import { discover } from './secrets.ts'
 import { lend } from './lending.ts'
+import { rumour } from './rumours.ts'
 import { SIGNATURES } from './signatures.ts'
 
 interface Act { h: string; b: string; g: string; at?: string; heat?: number; ad?: string }
@@ -121,6 +122,7 @@ function act(w: World, a: Resident, b: Resident, n: number, length: number, caus
   if (n === 2 && w.rng.chance(0.4) && w.every('sides', 6)) w.later('sides', 2, () => takeSides(w, a, b, e.id))
   // Enemies go through each other's bins.
   if (n >= 3 && w.rng.chance(0.25)) w.later('dig', 2, () => discover(w, a, b, e))
+  else if (n === 2 && w.rng.chance(0.12) && w.every('feudRumour', 25)) w.later('whisper', 2, () => rumour(w, b, e))
   if (n < length) return w.later('feud', w.rng.int(4, 9), () => act(w, b, a, n + 1, length, e.id))
   if (length > 2 && w.rng.chance(0.45) && w.every('court', 10)) { w.memo.set('truce:' + k, w.day + REST_AFTER); return goToCourt(w, b, a, e) }
   if (w.rng.chance(0.7)) w.later('peace', w.rng.int(3, 8), () => makePeace(w, a, b))

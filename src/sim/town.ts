@@ -14,6 +14,8 @@ const ODDS: Record<ReturnType<typeof season>, number[]> = {
 /** Runs the town an hour at a time. The same seed always gives the same town. */
 export class Town {
   readonly world: World
+  /** Small talk so far today: it is garnish, and is kept to four items. */
+  private small = 0
   private plan: { hour: number; run: () => void }[] = []
   constructor(seed: number) {
     this.world = new World(seed)
@@ -28,6 +30,7 @@ export class Town {
   private startDay(): void {
     const w = this.world
     w.hour = FIRST_HOUR
+    this.small = 0
     w.weather = SKIES[w.memo.get('tomorrow')!]!
     w.memo.set('tomorrow', this.sky())
     for (const r of w.residents) r.spotlight *= 0.86
@@ -48,9 +51,10 @@ export class Town {
   /** Starts one storyline, chosen by how ready the town is for it. */
   private spark(): void {
     const w = this.world
-    const s = w.rng.weighted(STARTERS, s => (w.day - (w.memo.get('start:' + s.name) ?? -99) < s.rest ? 0 : s.weight(w)))
+    const s = w.rng.weighted(STARTERS, s => (w.day - (w.memo.get('start:' + s.name) ?? -99) < s.rest ? 0 : s.weight(w) * (s.name === 'small' ? 1 - this.small / 4 : 1)))
     if (!s) return
     w.memo.set('start:' + s.name, w.day)
+    if (s.name === 'small') this.small++
     s.run(w)
   }
 
