@@ -51,14 +51,24 @@ const CORRECTIONS = [
   'Owing to an error, yesterday’s report on {a} contained both sides of the story.', 'We described {a} yesterday as “available for comment”. {a.They} {a.was} merely nearby.', 'Yesterday we spelled {a}’s name correctly. This was an oversight by a new member of staff.',
   'A caption yesterday read “{a}, left”. {a} had not left.', 'We have been asked by {a} to print a retraction. We have looked at yesterday’s paper and cannot decide which part {a.they} {a.has} in mind.', 'Yesterday’s report that {gist} has been described by {a} as “broadly true, which is the problem”.',
 ]
+/** People with a reason. No puns: see HUMOR.md. */
 const ADS = [
-  'FOR SALE: Bath. Used weekly. Some of the water included.', 'LOST: Sense of occasion. Last had at a christening.', 'FOR SALE: Half a tandem. The front.', 'WANTED: The person who whistles. This is not a job advertisement.',
-  'FREE TO GOOD HOME: Accordion. Free to bad home. Free to anyone.', 'LESSONS: French, or something similar. Evenings.', 'FOUND: Glove. Will swap for the other one.', 'FOR SALE: Parachute. Used once. Small stain.', 'TO LET: Room with a view of another room.',
-  'WANTED: Second-hand ladder, for a man who is already up there.', 'FOR SALE: Encyclopaedia, A to P. No longer needed; have met someone who knows everything from Q.', 'HANDYMAN AVAILABLE: No job too small. Several too large.', 'LOST: Small brown dog. Answers to nobody.',
-  'FOR SALE: Barometer. Stuck on “Change”. Has been right in its way.', 'WANTED: Witness to an incident. Incident to follow.', 'THANK YOU to the stranger who pushed my car on Tuesday. It was parked.', 'FOR SALE: Rowing machine. Has got us nowhere.',
-  'PIANO TUNED: Or at least spoken to.', 'WANTED: Four chairs, to go with a table I have been promised.', 'FOR SALE: Box of keys. No doors.', 'EXPERIENCED BABYSITTER: Will sit on anything.', 'REWARD offered for the return of my reputation. No questions asked.',
-  'FOR SALE: Wedding hat. Worn in anger.', 'MIRROR FOR SALE: Would suit somebody else.', 'WANTED: Quiet lodger. The last one was quiet but it turned out he had left.', 'GARDEN CLEARANCE: Please stop clearing my garden.', 'FOR SALE: Trampoline. Buyer collects. Ceiling also for sale.',
-  'FOUND: One tooth, in good spirits. Enquire at the Swan.', 'FOR SALE: Exercise book. Turned out to be for writing in.', 'WANTED: Someone to finish my', 'BINOCULARS FOR SALE: Neighbours have moved.', 'SWAP: Sofa, for the space where the sofa is.',
+  'FOR SALE: Bath. Used weekly. Some of the water included.', 'FOR SALE: Half a tandem. The front.', 'WANTED: The person who whistles. This is not a job advertisement.',
+  'FREE TO GOOD HOME: Accordion. Free to bad home. Free to anyone.', 'LESSONS: French, or something similar. Evenings.', 'FOUND: Glove. Will swap for the other one.',
+  'TO LET: Room with a view of another room.', 'WANTED: Second-hand ladder, for a man who is already up there.', 'THANK YOU to the stranger who pushed my car on Tuesday. It was parked.',
+  'WANTED: Four chairs, to go with a table I have been promised.', 'FOR SALE: Box of keys. No doors.', 'WANTED: Quiet lodger. The last one was quiet but it turned out he had left.',
+  'LOST: Blue scarf, in Mill Lane. I have since seen it on somebody and it suits them. No action needed.', 'WANTED: Person to come with me to return a casserole dish. I do not want to go on my own.', 'FOUND: Shopping list. You have forgotten eggs.',
+  'FOR SALE: Brass number 7. We are at number 9. It was reduced.', 'TO THE PERSON who returned my trowel: I had not lent it to you. Thank you.', 'WANTED: Fourth for whist. Must not be my brother-in-law. He knows about this advertisement.',
+  'FOR SALE: Child’s bicycle. The child is thirty-one and has been told.', 'FOR SALE: Wallpaper, six rolls. We needed seven.', 'WANTED: Wallpaper, one roll, to go with six.',
+  'NOTICE: Would the winner of the church raffle please collect the prize. It was a trifle.', 'FOR SALE: Clock. Keeps very good time. We have found it tiring.', 'LOST: Black umbrella, on the only dry day this month. I am aware of how that sounds.',
+  'FREE: Piano. It is upstairs. It was upstairs when we came.', 'WANTED: Name of a plumber, other than the plumber.', 'FOR SALE: Garden gate and one hinge. The other hinge is with solicitors.',
+  'TO WHOEVER PRUNED MY ROSES: They have never looked better. Please do not do it again.', 'FOR SALE: Exercise bicycle. Has had a coat on it since January. Coat not included, as I have got used to where it is.', 'BRIDGE: There is a place at our table on Wednesdays, following a remark.',
+  'WANTED: The owner of the grey cat. He is not lost. I should just like to know what he is called.', 'FOR SALE: Suit. Worn to one interview, and then to the same interview again.', 'FOUND: Spectacles, on the wall by the post office. They are better than mine, so please be quick.',
+  'REGARDING THE WARDROBE advertised last week: I said that it did not come apart. It has come apart.', 'FOR SALE: Dinner service for twelve, less one plate. We know who it was and he is very sorry.', 'WANTED: Shed, the same size as the one my neighbour has just put up, or slightly larger.',
+  'TO LET: Garage. Would suit small car, or one person wanting an hour to himself.', 'FOR SALE: Caravan. Has been to Wales and does not need to go again.', 'THANK YOU to all who came to my retirement party. I shall be back at work on Monday.',
+  'WILL SWAP: Two tickets for the Playhouse, for one.', 'WANTED: Lift to Upper Wickling on Thursdays. I would rather not be asked on the way what it is for.', 'WANTED: My own spare key, from whoever I gave it to. I remember that I chose carefully.',
+  'LOST: One earring, of no value. I had said at the time that I would lose it, and would like it back before my sister hears.', 'FREE: Marrows. On the wall outside. You need not knock. Please take two.', 'FOR SALE: Fish tank. Fish available separately, after a short conversation.',
+  'WANTED: Somebody to teach my husband to whistle something else.', 'FOR SALE: Tent. Sleeps four. Two of the four are no longer in touch.', 'NOTICE: The person who has been leaving marrows on my step has been seen.',
 ]
 
 const SKY: Record<Weather, { call: string; was: string }> = {
@@ -87,7 +97,8 @@ export function publish(w: World, today: TownEvent[]): Paper {
   const story = (e: TownEvent, i: number): Story => {
     const s: Story = { section: e.section, headline: e.headline, body: e.body, event: e.id }
     const cause = e.causes.map(c => w.event(c)).find(c => c.day < day)
-    if (cause && backgrounds < 3) {
+    // Long-memory stories give their own dates.
+    if (cause && backgrounds < 3 && e.kind !== 'memory') {
       backgrounds++
       const when = whenPhrase(cause.day, day)
       s.background = say(w.pick('background', BACKGROUND, t => cause.day >= 1 || !t.includes('{day}')), { when, day: when.replace(/^on /, ''), gist: cause.gistShort }, 'short', day)

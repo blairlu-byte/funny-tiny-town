@@ -93,7 +93,7 @@ const FIRST_IDEAS: Idea[] = [
     start: { h: 'Airport Proposed for Lower Field', b: '{a} has unveiled plans for an international airport in the lower field. It will have one runway, one gate and one cow, which was there first. {b} has been appointed Head of Security on account of owning a torch.', g: '{a} announced an airport and made {b} Head of Security' },
     mid: { h: 'Airport Opens; First Delays Reported', b: 'The airport opened at nine and by ten had delays. {a} said this showed it was a proper one. Passengers without tickets, flights or a destination were kept in a gazebo by {b}, who confiscated a yoghurt.', g: 'the airport opened, and {b} confiscated a yoghurt' },
     end: { h: 'Airport Closes, Citing Lack of Aeroplanes', b: 'The airport has closed after eight days without an aeroplane. The duty-free shop did well. {a} is owed an apology by the aviation industry, {a.they} said, and {b} is still in the gazebo and will not let anyone out until {b.they} {b.is} stood down in writing.', g: 'the airport closed for want of aeroplanes, with {b} still guarding the gazebo' },
-    law: ['no aircraft may be expected without notice', 'expecting an aircraft'], ad: 'FOR SALE: Windsock. Hardly blown. {a}.',
+    law: ['no aircraft may be expected without notice', 'expecting an aircraft'], ad: 'FOR SALE: Windsock. One owner, who ran outside whenever it moved. {a}.',
   },
   {
     who: ['pedantic', 'nigel', 'winifred', 'leyla'], what: 'the queue reform', place: 'post', section: 'Town',
@@ -156,7 +156,7 @@ const FIRST_IDEAS: Idea[] = [
     start: { h: 'Shop to Have Automatic Door', b: '{a} has fitted Oddy’s Stores with an automatic door, using parts from a tractor. It opens when it senses a person, and closes when it has made up its mind about them. {b} was the first through, and most of {b.their} coat was second.', g: '{a} built an automatic door from tractor parts, and it kept most of {b}’s coat' },
     mid: { h: 'Automatic Door Admits Some, Not Others', b: 'The door built by {a} now refuses to open for {b}, who has tried three hats. It opens readily for Rev. Halloway and for a dog. {a} insists that a door cannot dislike a person, but was not willing to say so in front of it.', g: 'the automatic door refused to open for {b}, in any hat' },
     end: { h: 'Door Removed; Thought to Be Relieved', b: 'The automatic door has been taken out after it closed on Friday and would not discuss it. Six customers were inside, and have since formed a walking group. {b} attended the removal and is said to have waved.', g: 'the automatic door was removed after shutting six people in, and {b} came to wave' },
-    law: ['doors must treat all residents alike', 'keeping a judgmental door'], ad: 'FOR SALE: Door. Strong views. Buyer must introduce self. {a}.',
+    law: ['doors must treat all residents alike', 'keeping a judgmental door'], ad: 'FOR SALE: Door. Will need to meet you first. {a}.',
   },
   {
     who: ['moira', 'beryl', 'lionel', 'proud'], what: 'the tasting menu', place: 'pub', section: 'Business',

@@ -15,6 +15,9 @@ interface Correspondence {
   /** What came of it, some days later: headline, body, gist. */
   after?: [string, string, string]
   law?: [text: string, breach: string]
+  /** Takes up an earlier argument again, once that has had time to be missed. */
+  needs?: string
+  when?: (w: World) => boolean
 }
 export const CORRESPONDENCES: Correspondence[] = [
   {
@@ -29,7 +32,7 @@ export const CORRESPONDENCES: Correspondence[] = [
     ],
   },
   {
-    about: 'a penny at the tea room', after: ['Tea Room Adds Third Price', 'The board at the tea room now gives a price for tea, a price for the cup, and a price for {a}. {b} said that it was the same as for anybody else, but that {b.they} had wanted it written down. {a} has asked for a copy, for the accounts.', '{b} put a separate price for {a} on the tea room board'],
+    about: 'a penny at the tea room', after: ['Saucer Was Customer’s Own', '{a} has compared the saucer with the set in {a.their} kitchen, which has been one short since 2006, and it is {a.theirs}. {a.They} told {b} at once, as it affected the figures. {b} has taken the penny off the board and sent {a} a bill for looking after a saucer. {a} has been through the bill and found that it was 4p too low.', '{a} found that the saucer had been {a.their} own all along, and {b} billed {a.them} for storage'],
     a: 'winifred', b: 'moira', end: 'enemies',
     letters: [
       ['a', 'On Tuesday I was charged 41p for a cup of tea at the tea room. The board says 40p. I have the receipt and I am prepared to be reasonable.', 'with receipt'],
@@ -136,6 +139,127 @@ export const CORRESPONDENCES: Correspondence[] = [
       ['a', 'Somebody has left a candle on my step, with a price on it. It was 15p. I have put 15p on his step. That is all that has happened and I do not want it read into.', 'Oddy’s Stores'],
     ],
   },
+  {
+    about: 'the bench in the square, again', needs: 'the bench in the square', after: ['Bench Closed for Crumble', 'The bench in the square was closed to the public for twenty minutes on Sunday while {a} and {b} had crumble on it. Portions were weighed. {a} has put the level away in a drawer. {a.They} said that one could tell by now.', '{a} and {b} ate equal amounts of crumble to keep the bench level'],
+    a: 'cuthbert', b: 'gareth', end: 'friends',
+    letters: [
+      ['a', 'I was in bed on Thursday with my chest. I am told that {b.short} was seen on the bench by himself, in the middle.', 'with a chest'],
+      ['b', 'It is the only way for one person to keep it level. I was there for two hours. I did not enjoy it, and I had nobody to tell.', 'the middle'],
+      ['a', 'I am much better. I find that I have lost four pounds, however, and on Monday we were an eighth of an inch out. I did not say anything at the time as {b.short} looked so pleased to see me.', 'left-hand end'],
+      ['b', 'I had noticed. I have not had a pudding since Tuesday. It should be right by the weekend.', 'right-hand end'],
+      ['a', 'There is no need for {b.short} to go without. I have made a crumble. If we each have the same amount it cannot make any difference.', 'left-hand end'],
+    ],
+  },
+  {
+    about: 'a detention', after: ['Detention Served in Room 3', '{a} went to the school on Thursday and served a detention given to {a.them} in 1981. It was held in Room 3, as a compromise. {b} took the register. The offence had been talking. {b} has given {a.them} another one for next Thursday, for the same thing.', '{a} served a detention from 1981, and {b} gave {a.them} another'],
+    a: 'lionel', b: 'edith', end: 'friends',
+    letters: [
+      ['a', 'In 1981 {b.short} gave me a detention for talking. I went along to Room 2 and she never came. I have wondered ever since if it counts.', 'the Swan'],
+      ['b', 'It does not count. It was Room 4. I was in Room 4.', 'headmistress, retired'],
+      ['a', 'I stopped in Room 2 until a quarter past six. The caretaker had to let me out. I had always thought that she had forgotten me.', 'Room 2'],
+      ['b', 'I stayed until seven. I did not forget children. I was under the impression that one had forgotten me.', 'Room 4'],
+      ['a', 'I have got somebody to mind the bar on Thursday.', 'the Swan'],
+    ],
+  },
+  {
+    about: 'a bowl that leans', after: ['Bowls Lean on Each Other', '{a} left a table outside {b}’s door, having had it tested. {b} has made a new bowl on it. The new bowl leans the other way. {a} has stood it next to the first one in the window of the florist’s, where neither of them has moved since. A customer has asked for the pair.', '{b} made {a} a second bowl, leaning the other way, to hold up the first'],
+    a: 'clementine', b: 'kenji', end: 'friends',
+    letters: [
+      ['a', 'I have bought a bowl from {b.short} and it leans to the left. I have had to put all of the tulips on the right, and they do not know why.', 'florist'],
+      ['b', 'The bowl is straight. {a.short} should look at her table.', 'potter'],
+      ['a', 'I have looked at the table. I put a marble on it and the marble stayed where it was.', 'florist, with marble'],
+      ['b', 'I have never had a marble do that. I should be interested to know where {a.short} got the table.', 'potter'],
+      ['a', 'I had been going to ask for my money back. I did not know that he had only ever had the one table.', 'florist'],
+    ],
+  },
+  {
+    about: 'a biscuit at the bank', after: ['Second Biscuit Will Require Notice', '{b} is now allowed one biscuit a day at the bank, on filling in a slip. On Wednesday {b.they} asked for two. {a} said that a sum of that size would need two days’ notice. {b} has given it, and has been guarding the tin in the meantime.', '{b} gave {a} two days’ notice of wanting a second biscuit'],
+    a: 'leyla', b: 'vernon', end: 'friends',
+    letters: [
+      ['a', 'On Monday there were fourteen biscuits in a tin at the bank. On Tuesday there were thirteen. I would ask the person to come forward. I shall not be answering questions about the tin.', 'manager'],
+      ['b', 'As the bank’s security guard I have taken charge of this. The ginger biscuit was removed at twenty to twelve by a man of about my height.', 'security'],
+      ['a', 'I did not say that it was a ginger one.', 'manager'],
+      ['b', 'I have now followed the man home on three nights. He goes to my house. He has a key. I would ask everybody to remain calm.', 'security, outside my house'],
+      ['a', 'I have had {b.short}’s wife on the telephone. He may have one biscuit at eleven o’clock, if he will go indoors. It will be entered as a withdrawal.', 'manager'],
+    ],
+  },
+  {
+    about: 'a man in the front pew', after: ['Methodists Get Undertaker of Their Own', 'The Methodists have had an undertaker over from Upper Wickling to sit at the front, and are up by nine. {a} has the figures. {a.They} {a.has} given {b} a cushion and a better pencil, and has asked whether {b.they} could look at people for a little longer.', '{a} gave {b} a better pencil, to keep up with the Methodists'],
+    a: 'prudence', b: 'alastair', end: 'friends',
+    letters: [
+      ['a', 'There is a man in the front pew who turns round during the hymns, looks along the rows, and writes something down. People are finding it difficult to sing.', 'vicar'],
+      ['b', 'I am sorry if I have put anybody off. It is only heights. I like to be ready.', 'undertaker'],
+      ['a', 'Since {b.short} wrote there have been six more people in church than usual, all of them standing up very straight. I should not like him to stop at once.', 'vicar'],
+      ['b', 'I had noticed the standing up. One gentleman has gained an inch and a half since Easter. I have had to start the book again.', 'undertaker'],
+      ['a', 'We were thirty-one on Sunday. I happen to know that the Methodists were twenty-eight.', 'vicar, thirty-one'],
+    ],
+  },
+  {
+    about: 'a guitar at sunrise', after: ['Musician Puts Guitar Away Before Audience of Eleven', '{b} put {b.their} guitar away at ten past six on Sunday morning in front of eleven people lying on mats. {b.They} closed the lid and did up both catches. {a} said that there was not a sound afterwards. {b} was asked to do the second catch again.', 'eleven people came to hear {b} put {b.their} guitar away for {a}'],
+    a: 'fern', b: 'theo', end: 'friends',
+    letters: [
+      ['a', 'To the person who plays the guitar at six in the morning: there are four of us on mats underneath your window, trying to arrive at silence. We got there on Tuesday and you started.', 'on a mat'],
+      ['b', 'I do not play at six in the morning. That is the end of the night before.', 'upstairs'],
+      ['a', 'We have talked it over and we did like the last one, on Friday. It was very short, with two clicks in it. Could we have more like that?', 'on a mat'],
+      ['b', 'That was not one of mine. That was me putting it back in the case.', 'upstairs'],
+      ['a', 'Then would {b.short} mind putting it back in the case at ten past, when everybody has got here?', 'on a mat, with others'],
+    ],
+  },
+  {
+    about: 'a business card', after: ['Further Details Received', 'A second card has come through {a}’s door. It reads “Thursday, seven o’clock, your house, soup”. {a} has put it on the mantelpiece with the first. {a.They} said that it was more than {a.they} had been led to expect. {b} was early.', '{b} sent {a} the details, and they were about soup'],
+    a: 'desmond', b: 'rupert', end: 'friends',
+    letters: [
+      ['a', 'Eleven weeks ago somebody put a card through my door. It says “Rupert Lyle. Details to follow”. They have not come. I have asked at the post office.', 'plumber'],
+      ['b', 'I can tell {a.short} that things are at a sensitive stage.', 'details to follow'],
+      ['a', 'I am not complaining. I have told four customers that I cannot come out, as I am waiting in for details. One of them has a bath on its side.', 'plumber, at home'],
+      ['b', 'I did not know that anybody kept the card. I would be grateful if {a.short} could tell me what it says on the back, as I have run out.', 'details to follow'],
+      ['a', 'He came round for a look at the card. There is nothing on the back. He sat down for a bit and then he said that there were no details. I had thought not. I had soup on, so he had some.', 'plumber'],
+    ],
+  },
+  {
+    about: 'a bee', when: w => w.get('hollis').secretOut === undefined, after: ['Jar of Honey Took Entire Hive', '{b} has given {a} a jar of honey. It is a very small jar, and about a teaspoon full. {b} told {a.them} that the whole hive had been working on it for months. {a} said that {a.they} could tell, and that they must all be very tired.', '{b} gave {a} a teaspoon of honey from the whole hive'],
+    a: 'josie', b: 'hollis', end: 'friends',
+    letters: [
+      ['a', 'There is a bee that comes to our top field at about ten. I have been looking out for it all year and I have only ever seen the one.', 'farm'],
+      ['b', 'I keep a great many bees. They are very alike.', 'beekeeper'],
+      ['a', 'I have put a dab of blue paint on ours, so as to know it from the others. I have since seen it at the church, at the pond, and on {b.short}’s sleeve.', 'farm, with brush'],
+      ['b', 'A number of my bees have blue on them. I would rather not go into it.', 'beekeeper'],
+      ['a', 'I went by last night and {b.short} was sitting beside the hives with a pot of blue paint and a very small brush, not doing anything. I should like to say that I was wrong. There were hundreds.', 'farm'],
+    ],
+  },
+  {
+    about: 'a suitcase', after: ['Suitcase Reaches Bridge', '{b} took {b.their} suitcase out on Sunday and got as far as the bridge, which is farther than it has ever been. {b.They} had a sandwich there, looked over, and came back for the early shift. {a} had waited at the corner all afternoon. {a.They} said that it was to see how the wheel did.', '{b} got as far as the bridge with a suitcase that {a} had mended'],
+    a: 'ivor', b: 'dora', end: 'friends',
+    letters: [
+      ['a', 'A person has been seen going past the constabulary with a suitcase every evening at seven, and coming back with it at ten past. I should be glad to know that everything is in order.', 'constable'],
+      ['b', 'It is my suitcase and I am taking it out. I did not think that there was a law against it.', 'bakery'],
+      ['a', 'I have looked and there is not one. I was only going to mention that it has a bad wheel. It pulls to the left.', 'constable'],
+      ['b', 'It has always pulled to the left. I had not put that together with always ending up back at the bakery.', 'bakery'],
+      ['a', 'I have seen to the wheel. I tried it up and down the cell and it goes quite straight. I did not know whether I ought to.', 'constable'],
+    ],
+  },
+  {
+    about: 'an elbow', after: ['Actress Recognised by Visitor', 'A visitor to the tea room asked {a} on Monday if {a.they} {a.was} the lady in the photograph. {a.They} had been leaning on the counter at the time, and {a.has} leaned on it every day since. {b} went to take another picture. {b.They} {b.was} asked to put the plant back.', 'a visitor recognised {a} from {b}’s photograph of {a.their} elbow'],
+    a: 'odette', b: 'felix', end: 'friends',
+    letters: [
+      ['a', 'This newspaper has printed a photograph of a large plant at the Playhouse, with the words “and others”. I am the others.', 'actress'],
+      ['b', 'I took the photograph. I did ask if there was anybody behind the plant, and a voice said “Take it”.', 'reporter'],
+      ['a', 'That is a thing one says. My hand can be seen quite clearly on the left. It is a well-known hand and it ought to have been given its name.', 'actress'],
+      ['b', 'I have been through all the others that I took that day. In one of them I had gone round to the back of the plant, and there is an elbow.', 'reporter'],
+      ['a', 'I should like twelve copies of the elbow. I shall be signing them.', 'actress'],
+    ],
+  },
+  {
+    about: 'a pie', after: ['Cook Receives Note', '{a} had two helpings at the Reasonable Swan on Friday and left a note under the plate. {b} took it into the kitchen to read it by herself. There was nothing written on it. It has been framed, and is up behind the bar.', '{a} left {b} a note with nothing on it, and {b.they} had it framed'],
+    a: 'yusuf', b: 'beryl', end: 'friends',
+    letters: [
+      ['a', 'On Monday I had the Shepherd’s Reward at the Reasonable Swan, and on Tuesday I had the Harvest Parcel. They were the same pie. On Tuesday it was tired.', 'mechanic'],
+      ['b', 'There is one dish. There has always been one dish. It has a different name every day so that people have something to look forward to.', 'kitchen'],
+      ['a', 'I do not say that there is anything wrong with it. I say that it has been going for thirty years without a rest. I would give it a Wednesday off.', 'mechanic'],
+      ['b', 'I gave it Wednesday off. Eleven people came in anyway and sat looking at the table. I shall not be doing that again.', 'kitchen'],
+      ['a', 'I was one of the eleven. I think that we were the ones who needed the rest.', 'mechanic'],
+    ],
+  },
 ]
 const OPENED = ['{a} wrote to this newspaper about {about}', '{a} raised the subject of {about} on our letters page']
 const AGAIN = ['{a} wrote again about {about}, as nobody had answered']
@@ -160,17 +284,19 @@ function correspond(w: World, c: Correspondence): void {
     if (c.end === 'enemies') { w.resent(people.a, people.b, e, 40); w.resent(people.b, people.a, e, 40) }
     if (c.after) {
       const [head, body, gist] = c.after
-      w.later('letter', w.rng.int(2, 5), () => { w.emit({ kind: 'letterafter', section: 'Society', place: 'square', who: people, cause: e, weight: 5, head, body, gist }) })
+      w.later('letter', w.rng.int(2, 5), () => { w.memo.set('letters-end:' + c.about, w.emit({ kind: 'letterafter', section: 'Society', place: 'square', who: people, cause: e, weight: 5, head, body, gist }).id) })
     }
     if (c.law) w.motions.push({ law: c.law[0], breach: c.law[1], by: c.a, cause: e.id })
   }
-  next(0)
+  next(0, c.needs ? w.event(w.memo.get('letters-end:' + c.needs)!) : undefined)
 }
 
+const rested = (w: World, about: string) => w.memo.has('letters-end:' + about) && w.day - w.event(w.memo.get('letters-end:' + about)!).day > 90
+
 export const letters: Starter[] = [{
-  name: 'letters', rest: 17, weight: w => (w.day < 2 ? 0 : 3),
+  name: 'letters', rest: 18, weight: w => (w.day < 2 ? 0 : 3),
   run: w => {
-    const ready = CORRESPONDENCES.filter(c => w.day - (w.memo.get('letters:' + c.about) ?? -999) > 300)
+    const ready = CORRESPONDENCES.filter(c => w.day - (w.memo.get('letters:' + c.about) ?? -999) > 360 && (!c.when || c.when(w)) && (!c.needs || rested(w, c.needs)))
     if (!ready.length) return
     const c = w.pick('correspondence', CORRESPONDENCES, c => ready.includes(c))
     w.memo.set('letters:' + c.about, w.day)

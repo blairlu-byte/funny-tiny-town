@@ -95,3 +95,42 @@ test('arguments on the letters page are printed in order and come to an end', ()
   // Something comes of it outside the letters page.
   assert.ok(w.events.filter(e => e.kind === 'letterafter').length >= 4)
 })
+
+// Whole years, for what only shows up late.
+const YEAR = 365
+const years = [5, 12, 333].map(seed => { const t = new Town(seed); t.runDays(YEAR); return t.world })
+
+test('the letters page has an argument going all year, and never the same one twice', () => {
+  for (const w of years) {
+    const letters = w.events.filter(e => e.kind === 'letter')
+    for (let from = 1; from + 30 <= YEAR; from += 15) {
+      const n = letters.filter(e => e.day >= from && e.day < from + 30).length
+      assert.ok(n >= 3, `seed ${w.seed}: only ${n} letters in the 30 days from day ${from}`)
+    }
+    const bodies = letters.filter(e => e.day <= 355).map(e => e.body)
+    assert.equal(new Set(bodies).size, bodies.length, `seed ${w.seed}: a letter was printed twice`)
+  }
+})
+
+test('small things come back months later, and none is forgotten', () => {
+  for (const w of years) {
+    const back = w.events.filter(e => e.kind === 'memory')
+    const origin = (e: typeof back[number]): number => Math.min(e.day, ...e.causes.filter(c => ['memory', 'promise'].includes(w.event(c).kind)).map(c => origin(w.event(c))))
+    for (const e of back) {
+      const first = Math.min(origin(e), ...e.causes.map(c => w.event(c).day))
+      assert.ok(e.day - first >= 75, `seed ${w.seed}: "${e.headline}" came back after only ${e.day - first} days`)
+    }
+    for (let from = 121; from + 60 <= YEAR; from += 30) assert.ok(back.some(e => e.day >= from && e.day < from + 60), `seed ${w.seed}: nothing came back in the 60 days from day ${from}`)
+    const promises = w.events.filter(e => e.kind === 'promise')
+    assert.ok(promises.length >= 8, `only ${promises.length} promises`)
+    for (const p of promises.filter(p => p.day < YEAR - 200)) assert.ok(p.effects.some(i => w.event(i).kind === 'memory'), `seed ${w.seed}: "${p.gist}" was forgotten`)
+  }
+})
+
+test('no template debris reaches print over a whole year', () => {
+  for (const w of years) for (const text of [...w.papers.map(paperToText), ...w.events.map(e => `${e.headline}\n${e.body}\n${e.gist}\n${e.gistShort}`)]) {
+    assert.doesNotMatch(text, /[{}]|undefined|NaN|\[object|  /, text)
+    assert.doesNotMatch(text, /,[.,;]|\.\.(?!\.)| ,/, text)
+    assert.doesNotMatch(text, /\b(?:they|They) (?:is|was|has)\b/, text)
+  }
+})
