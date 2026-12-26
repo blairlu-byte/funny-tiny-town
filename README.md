@@ -36,6 +36,7 @@ Your town is remembered between visits. To visit a specific one, add `?seed=42&d
 - Borrowed ladders, tubas and fondue sets that are lent on from house to house until the owner asks for them back
 - Thefts, in which the constable follows the victim's grudges to the wrong person
 - Rumours that begin with something true, such as extra milk, and get worse with each telling
+- A goose with no fixed address, and a goat that eats important documents, including bylaws
 - A town council that turns grievances into bylaws, which people then break, resent and repeal
 - Small daily incidents that quietly change who likes whom
 <!-- /features -->
