@@ -50,7 +50,7 @@ Your town is remembered between visits. To visit a specific one, add `?seed=42&d
 
 ## Other commands
 
-- `npm test` runs the tests
+- `npm test` runs the tests, including one that fails if headlines start repeating
 - `npm run sim -- 100 1 90` simulates 100 days of town number 1 and prints the papers from day 90
 - `npm run build` makes a static site in `dist/`
 

@@ -1,8 +1,9 @@
 import type { Resident, Section, Trait } from '../types.ts'
 import type { Starter, World } from '../world.ts'
+import { MORE_IDEAS } from './ideas2.ts'
 
 interface Step { h: string; b: string; g: string }
-interface Idea {
+export interface Idea {
   /** Traits or resident ids that suit it. */
   who: (Trait | string)[]
   what: string
@@ -16,7 +17,7 @@ interface Idea {
 }
 
 /** {a} has the idea. {b} is nearby, unfortunately. */
-export const IDEAS: Idea[] = [
+const FIRST_IDEAS: Idea[] = [
   {
     who: ['schemer', 'proud'], what: 'the canal', place: 'square', section: 'Enterprise',
     start: { h: '{a.role} Announces Canal', b: '{a} has announced plans for a canal running from the square to “wherever makes sense”. No water source has been identified. Asked about this, {a} said that critics had also doubted Venice, and that {a.they} had not looked into how that ended.', g: '{a} announced a canal' },
@@ -214,6 +215,8 @@ export const IDEAS: Idea[] = [
     law: ['found items must be found by someone else', 'finding one’s own umbrella'],
   },
 ]
+
+export const IDEAS: Idea[] = [...FIRST_IDEAS, ...MORE_IDEAS]
 
 const PROMPTED = [
   'reopened old plans', 'said that lessons had been learned, though not which', 'has never heard of the previous attempt, and would not be told about it',

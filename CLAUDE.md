@@ -20,6 +20,7 @@
   - `stories/*.ts` one file per storyline (`signatures.ts` is each resident's own act of revenge), registered in `stories/index.ts`.
 - `src/ui/` `main.ts` (state, clock, clicks), `map.ts` (SVG town), `panel.ts` (paper, life stories, events), `figures.ts` (people).
 - `src/sim/repetition.ts` scores how alike headlines are, for the simulator and tests.
+- `test/town.test.ts` checks sense and structure; `test/repetition.test.ts` limits how often similar headlines run. If it fails, add material or lengthen a cooldown; never raise the limits.
 - `scripts/simulate.ts` prints papers and repetition statistics.
 
 ## Conventions
@@ -44,5 +45,5 @@ All planned storylines exist. Now: find the weakest part of the paper, improve i
 
 ## Known problems
 <!-- known -->
-Days are thin on real stories until more storylines exist, so small talk fills in.
+Over a full year most text has been used at least once, so older jokes come round again (within a month it stays rare).
 <!-- /known -->

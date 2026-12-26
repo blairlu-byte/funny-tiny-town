@@ -22,11 +22,17 @@ const LENT = [
   { h: '{it} Lent', b: '{a} has lent {b} {a.their} {it} {why}. There was a handshake. {a} said that {a.they} would like it back, and {b} said “of course” in a way that {a} has been turning over ever since.' },
   { h: '{b} Borrows {it}', b: '{b} has borrowed a {it} from {a}, {why}. {b.They} will return it on Friday. {b.They} did not say which Friday, and it was {a} who drew this to our attention.' },
   { h: 'Loan of {it} Agreed at Gate', b: '{a} let {b} have the use of {a.their} {it} {why}, after a conversation at the gate in which {a.they} said “no, no, it’s fine” four times, getting quieter.' },
+  { h: 'Neighbourly Gesture Involves {it}', b: '{b} admired {a}’s {it} for so long on Saturday that {a} heard {a.themself} offering to lend it, {why}. {b} had it over the fence before the sentence was finished.' },
+  { h: 'Receipt Requested for {it}', b: '{a} has let {b} take away {a.their} {it}, {why}, and asked {b.them} to sign for it. {b} signed “{a.first}”. Nobody noticed until later, when it was held up to the light.' },
+  { h: '{it} Leaves Home for First Time', b: '{a} stood at the window and watched {b} carry off {a.their} {it}, {why}. {a.They} had put a label on it. {b} waved with the hand that should have been holding the other end.' },
 ]
 const ASKED = [
   { h: 'Search for {it} Reaches Fourth House', b: '{a} asked {b} for {a.their} {it} back on Monday. {b} had lent it on, and so had everyone since: it has been through the hands of {chain}. {a} is following it from door to door and has been given tea at each, which is slowing {a.them} down.', g: '{a} set off from door to door after a {it} that had been lent on by {b}' },
   { h: 'Borrowed {it} Turns Out to Have Been Borrowed', b: '{b} has admitted that {b.they} cannot return {a}’s {it}, as {b.they} no longer {b.has} it. It went to {chain}, in that order. Each of them described it to {a} as “mine, but you’re welcome to it”.', g: '{b} admitted having lent out {a}’s {it}, which {b.they} had borrowed' },
   { h: 'Whole Street Implicated in {it}', b: 'An attempt by {a} to recover {a.their} {it} from {b} has so far uncovered {n} people who have had it and none who has it. They are {chain}. A chart has been made, with string.', g: '{a} made a chart, with string, of everyone who had borrowed {a.their} {it}' },
+  { h: 'Owner of {it} Shown Photograph of {it}', b: '{a} went to {b} to collect {a.their} {it} and was shown a photograph of it instead. It had been taken at a party given by the next person to have it. The complete list is {chain}. In the picture everyone looks very happy.', g: '{a} asked {b} for {a.their} {it} and was shown a photograph of it having a nice time' },
+  { h: 'Paper Trail for {it} Is Mostly Hearsay', b: 'Asked by {a} where the {it} had got to, {b} said that {b.they} had passed it to {chain}, or that they had passed it to one another. {n} separate people have now told {a} that it was “just here”, and pointed.', g: '{a} was told by several people that {a.their} {it} had been “just here”' },
+  { h: 'Return of {it} Would Now Need {n} Signatures', b: '{b} says that {b.they} would give {a} back the {it} at once, if it were only {b.theirs} to give. It has been through {chain}, who each have a claim to it, one of them by marriage. {a} has asked whether {a.they} may at least borrow it.', g: '{a} asked to borrow {a.their} own {it} back from {b}' },
 ]
 
 export function lend(w: World, a: Resident, b: Resident, cause?: TownEvent): void {
