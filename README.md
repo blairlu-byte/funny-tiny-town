@@ -34,6 +34,7 @@ Your town is remembered between visits. To visit a specific one, add `?seed=42&d
 - Romance: crushes, courtships, jealous rivals, quarrels and weddings, to which the worst possible guest is always invited. Feuds sometimes turn into it, and it often turns back
 - Secrets: all fifty residents have one. Somebody finds out, somebody may ask for a favour, and in the end it is printed
 - Borrowed ladders, tubas and fondue sets that are lent on from house to house until the owner asks for them back
+- Thefts, in which the constable follows the victim's grudges to the wrong person
 - A town council that turns grievances into bylaws, which people then break, resent and repeal
 - Small daily incidents that quietly change who likes whom
 <!-- /features -->
