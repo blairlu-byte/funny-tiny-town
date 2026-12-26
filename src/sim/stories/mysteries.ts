@@ -1,6 +1,5 @@
 import type { Resident, TownEvent } from '../types.ts'
 import type { Starter, World } from '../world.ts'
-import { goToCourt } from './court.ts'
 
 /** {a} lost it, {c} is blamed, {d} has it, {k} is the constable. */
 interface Case { it: string; at: string; gone: string; goneHead: string; clue: string; solved: string; solvedHead: string; solvedGist: string; missing?: string }
@@ -54,8 +53,6 @@ export function crime(w: World, a: Resident, cause?: TownEvent): void {
       const d = w.someone(r => (w.has(r, 'gullible', 'kind', 'secretive') ? 3 : 1), [a, c, k, v])
       const e3 = w.emit({ kind: 'solved', section: 'Constabulary', place: x.at, who: { d, a, c, ...(x.solved.includes('{k') ? { k } : {}) }, vars, head: x.solvedHead, body: `${x.solved} ${w.pick('cleared', CLEARED)}`, gist: x.solvedGist, cause: e2, weight: 7, fame: `the matter of ${x.it}` })
       w.resent(a, d, e3, 34)
-      // The wrongly accused occasionally want more than an apology.
-      if (w.rng.chance(0.35) && w.every('court', 10)) goToCourt(w, c, accuser, e3)
     })
   })
 }

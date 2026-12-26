@@ -1,6 +1,6 @@
 import type { Grudge, Resident } from '../types.ts'
 import type { Starter, World } from '../world.ts'
-import { goToCourt } from './court.ts'
+import { goToCourt, inCourt } from './court.ts'
 import { fallFor, suited } from './romance.ts'
 import { discover } from './secrets.ts'
 import { lend } from './lending.ts'
@@ -108,6 +108,7 @@ export function startFeud(w: World, g: Grudge): void {
 /** Act `n` of `length`: {a} does something to {b}. Sides alternate. */
 function act(w: World, a: Resident, b: Resident, n: number, length: number, cause: number): void {
   const k = pair(a, b)
+  if (inCourt(w, a, b)) return
   w.memo.set('feud:' + k, w.day + 14)
   const own = SIGNATURES[a.id]!
   const fresh = w.day - (w.memo.get('signature:' + a.id) ?? -999) > 70
@@ -124,7 +125,7 @@ function act(w: World, a: Resident, b: Resident, n: number, length: number, caus
   if (n >= 3 && w.rng.chance(0.25)) w.later('dig', 2, () => discover(w, a, b, e))
   else if (n === 2 && w.rng.chance(0.12) && w.every('feudRumour', 25)) w.later('whisper', 2, () => rumour(w, b, e))
   if (n < length) return w.later('feud', w.rng.int(4, 9), () => act(w, b, a, n + 1, length, e.id))
-  if (length > 2 && w.rng.chance(0.45) && w.every('court', 10)) { w.memo.set('truce:' + k, w.day + REST_AFTER); return goToCourt(w, b, a, e) }
+  if (length > 2 && w.rng.chance(0.6) && goToCourt(w, e)) return
   if (w.rng.chance(0.7)) w.later('peace', w.rng.int(3, 8), () => makePeace(w, a, b))
   else w.memo.set('truce:' + k, w.day + REST_AFTER) // It goes quiet, and is still there underneath.
 }
@@ -140,7 +141,7 @@ function takeSides(w: World, a: Resident, b: Resident, cause: number): void {
 
 export function makePeace(w: World, a: Resident, b: Resident): void {
   const g = w.grudge(a, b) ?? w.grudge(b, a)
-  if (!g) return
+  if (!g || inCourt(w, a, b)) return
   const x = w.pick('peace', PEACE)
   const c = w.someone(r => 1 + Math.max(0, -w.feeling(a, r)) + Math.max(0, -w.feeling(b, r)), [a, b])
   const usesC = /\{c/.test(x.b)

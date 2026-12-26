@@ -17,4 +17,6 @@ Newest at the bottom. Each entry: what, and why.
 - **Repetition limits in the tests:** at most 4% of headlines may resemble one from the previous 30 days and 10% any earlier one, over 100 days and eight seeds. The first version scored about 13% and 22%.
 - **Day 1 is Monday 1 March.** No year is given.
 - **Most council votes are a line in brief** (one full story every 12 days at most), and a law settled in the last 150 days is not put again. Eighty vote stories a year shared seventeen jokes; the space goes to what laws do to people.
+- **One permanent magistrate, Edith Marrable,** instead of a different resident each time, so that the rulings can share a flaw.
+- **Only matters that a sentence has been written for go to court,** each at most once a year, with at least 13 days between filings. The old verdicts fitted any case, and so none.
 - **An object gets at most one obituary, at least 33 days after the last,** and echoes leave it alone afterwards.

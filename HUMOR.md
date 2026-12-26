@@ -39,6 +39,22 @@ Learn from the moves; do not copy the shape. At most one new story in this patte
 
 It works for people obeying a bylaw to the letter (`OBEYED` in council.ts): a hug counted to four seconds, a turn that was indicated on Monday and made on Thursday. The principle must differ each time, not only the object.
 
+## Pattern: the official solution (an owner's favourite)
+The council remaining in the same Tuesday to keep a window shut. An official solves a tiny problem with an absurd procedure, and everyone respects it.
+1. The problem is tiny, and could be settled by two people in a minute.
+2. The procedure is absurd but correct. Somebody looks it up, and it is so.
+3. Nobody objects. People arrange their lives around it: the milk is ordered for days that the council has not had.
+4. It ends when the original problem turns out not to have been the problem. The window was painted shut.
+
+Do not explain that it is absurd, and do not let anybody in the story notice.
+
+## Court
+- **Petty only.** Small claims and small wrongs, nothing violent or grim.
+- **The sentence belongs to the case** and would make no sense for another. It is served over days or weeks, and something is different afterwards.
+- **It goes wrong because somebody obeys it exactly.** Told not to be a stranger, one gave her full name and what she had wanted to be as a child.
+- **The magistrate's flaw decides it.** Mrs. Marrable ignores the evidence and rules on what people were like at school (`SCHOOL` in court.ts). When her own mark book proves her wrong she is sorry, and goes on doing it.
+- By the last part the two are usually getting something out of the sentence, and neither will say so: the cushion in the boat, the warm teapot. Keep a few that end badly.
+
 ## Obituaries for objects
 - Only for an object that the paper has already reported on, told through the people who had it.
 - About one a month. Leave out anybody who did not fail it, and let someone be kinder at the end than they were in the story.
@@ -52,6 +68,7 @@ The vote is never the joke. Tell what a rule does to one person, or follow a mat
 
 ## What does not
 - A funny thing happening in the room while something unrelated is decided. It was the whole of the council page, and it was dull.
+- A story that only gets bigger. The fourth hour of thanks was the second hour again. Take a turn: once thanked for moving the chair, she stopped moving it.
 - A compliment as an ending (the goldfish invited to two other parties). A bill for 12p is better.
 - One headline formula reused for every subject ("X the Subject of Talk"). Put the joke's own detail in the headline.
 - A clever closing line used twice. Closers wear out faster than anything else; give each story its own.
@@ -67,4 +84,5 @@ The vote is never the joke. Tell what a rule does to one person, or follow a mat
 - Obituaries should feel like an occasion. Council stories were a little dull (since reworked).
 - When a story comes round again, write a new development, not the same story under a reworded headline.
 - Dislikes: repetition, puns (adverts included), random wackiness.
-- Liked especially: the museum step and the place in the queue (see the patterns above), and the letters-page arguments as a standard for endings.
+- Court should stay petty, with sentences that fit, last, and change something. Some should connect to feuds, bylaws and borrowed things.
+- Liked especially: the council staying in the same Tuesday, the museum step and the place in the queue (see the patterns above), and the letters-page arguments as a standard for endings.

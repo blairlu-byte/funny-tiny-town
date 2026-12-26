@@ -1,6 +1,5 @@
 import type { Starter } from '../world.ts'
 import type { TownEvent } from '../types.ts'
-import { goToCourt } from './court.ts'
 
 /** Bets. {a} proposes, {b} accepts, and somebody pays in kind. */
 const WAGERS: { h: string; b: string; g: string; eh: string; eb: string; eg: string }[] = [
@@ -65,6 +64,5 @@ export const press: Starter[] = [{
     const e = w.emit({ kind: 'misprint', section: 'Town', place: 'paper', who: { a, e: ed }, head: x.h, body: x.b, gist: x.g, weight: 6, fame: 'the misprint' })
     w.correction(x.c, { a })
     w.resent(a, ed, e, 40)
-    if (w.has(a, 'litigious', 'proud', 'stubborn') && w.every('court', 10)) w.later('sue', 3, () => goToCourt(w, a, ed, e))
   },
 }]

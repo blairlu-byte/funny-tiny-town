@@ -6,6 +6,7 @@ import { makeResidents } from '../src/sim/residents.ts'
 import { PLACE } from '../src/sim/places.ts'
 import { GRUDGE } from '../src/sim/stories/weather.ts'
 import { BUSINESS } from '../src/sim/stories/business.ts'
+import { COURT, SCHOOL } from '../src/sim/stories/court.ts'
 
 const DAYS = 100
 const towns = [1, 2, 3].map(seed => { const t = new Town(seed); t.runDays(DAYS); return t })
@@ -186,4 +187,38 @@ test('the council finishes what it starts, and does not settle the same thing tw
       passed.set(law, e.day)
     }
   }
+})
+
+test('a sentence fits its case, is served over weeks, and is never handed down twice in a year', () => {
+  assert.deepEqual(Object.keys(SCHOOL).sort(), makeResidents().map(r => r.id).filter(id => id !== 'edith').sort(), 'the magistrate remembers everybody but herself')
+  for (const w of years) {
+    const hearings = w.events.filter(e => e.kind === 'verdict')
+    assert.ok(hearings.length >= 12, `seed ${w.seed}: only ${hearings.length} cases`)
+    const heard = hearings.map(e => COURT.findIndex(x => x.was.test(w.event(e.causes[0]!).headline)))
+    assert.equal(new Set(heard).size, heard.length, `seed ${w.seed}: the same case was heard twice`)
+    for (const [i, first] of hearings.entries()) {
+      const x = COURT[heard[i]!]!
+      assert.ok(first.actors.includes('edith') && first.actors.some(id => first.body.includes(SCHOOL[id] ?? '?') || first.body.includes('according to the book')), `"${first.headline}" was decided on the evidence`)
+      if (first.day > YEAR - 85) continue
+      const parts = [first]
+      for (let e: typeof first | undefined = first; (e = e.effects.map(i => w.event(i)).find(x => x.kind === 'sentence')); ) parts.push(e)
+      assert.equal(parts.length, x.parts.length, `seed ${w.seed}: "${first.headline}" stopped after ${parts.length}`)
+      assert.ok(parts.at(-1)!.day - first.day >= 14)
+      for (const e of parts) assert.ok([w.papers[e.day - 1]!.lead, ...w.papers[e.day - 1]!.stories].some(s => s.event === e.id), `"${e.headline}" was not printed`)
+    }
+  }
+})
+
+test('what the court orders happens in the town', () => {
+  let notices = 0, left = 0
+  for (const w of years) for (const e of w.events.filter(e => e.kind === 'verdict' && e.day <= YEAR - 85)) {
+    const x = COURT.find(x => x.was.test(w.event(e.causes[0]!).headline))!
+    if (x.leaves) { left++; assert.ok(w.memo.has('left:' + x.leaves)) }
+    if (x.notices) {
+      notices++
+      const days = x.notices.map((_, n) => w.papers[e.day + n]!.classifieds.some(c => c.startsWith('BY ORDER OF THE COURT')))
+      assert.deepEqual(days, x.notices.map(Boolean), 'a notice every day, except for the one that was left out')
+    }
+  }
+  assert.ok(notices && left, 'these seeds no longer cover the notices or the things left behind')
 })

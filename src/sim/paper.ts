@@ -158,9 +158,10 @@ function figures(w: World): Paper['figures'] {
     { label: 'Days waited for the 42', value: (9860 + w.day).toLocaleString('en-GB') },
     { label: 'Population', value: '50' },
     { label: 'Correct forecasts to date', value: num(w.memo.get('rightForecasts') ?? 0) },
+    { label: 'Sentences being served', value: num([...w.memo].filter(([k, day]) => k.startsWith('case:') && day >= w.day).length) },
     { label: 'Secrets now known', value: String(w.residents.filter(r => r.secretOut).length) },
   ]
-  return [pool[0]!, pool[1]!, pool[2 + (w.day % 5)]!]
+  return [pool[0]!, pool[1]!, pool[2 + (w.day % 6)]!]
 }
 
 export function paperToText(p: Paper): string {

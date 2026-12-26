@@ -31,7 +31,7 @@ Do not start the next round until the owner replies. Replies: "go" = do your pic
 - `src/sim/` is pure and deterministic: no DOM, dates or `Math.random`.
   - `town.ts` hour/day loop; picks which storylines start. `world.ts` state and verbs (`emit`, `later`, `resent`, `pick`, `someone`).
   - `text.ts` template language (`{a}`, `{a.their}`; see `say`). `paper.ts` the newspaper. `residents.ts` the fifty and their history.
-  - `stories/*.ts` one file per storyline, registered in `stories/index.ts`. `signatures.ts` is each resident's own act of revenge; `setpieces.ts` holds multi-week sagas as data; `misc.ts` has wagers, the shop war and misprints; `council.ts` has bylaws, and `OBEYED`, what one person does to keep to a particular law; `business.ts` has the council's own two-month affairs as data; `obituaries.ts` has obituaries for objects, matched by headline regex like the echoes; `weather.ts` has the forecast and Lucinda's grudge as data; `letters.ts` holds arguments on the letters page as data (letters in order, how they end, what comes of them; `needs` makes one a sequel). `memory.ts` is the long memory: `MEMORIES` are small promises that return 75 or more days later, `ECHOES` are old headlines (matched by regex, so renaming a headline breaks its echo) that return.
+  - `stories/*.ts` one file per storyline, registered in `stories/index.ts`. `signatures.ts` is each resident's own act of revenge; `setpieces.ts` holds multi-week sagas as data; `misc.ts` has wagers, the shop war and misprints; `council.ts` has bylaws, and `OBEYED`, what one person does to keep to a particular law; `court.ts` holds cases as data: `was` matches the headline that is taken to court (renaming a headline breaks its case), then the hearing and what comes of the sentence; `business.ts` has the council's own two-month affairs as data; `obituaries.ts` has obituaries for objects, matched by headline regex like the echoes; `weather.ts` has the forecast and Lucinda's grudge as data; `letters.ts` holds arguments on the letters page as data (letters in order, how they end, what comes of them; `needs` makes one a sequel). `memory.ts` is the long memory: `MEMORIES` are small promises that return 75 or more days later, `ECHOES` are old headlines (matched by regex, so renaming a headline breaks its echo) that return.
   - `repetition.ts` scores how alike headlines are, for the simulator and tests.
 - `src/ui/` `main.ts` (state, clock, clicks), `map.ts` (SVG town), `panel.ts` (paper, life stories, events), `figures.ts` (people).
 - `test/town.test.ts` sense and structure. `test/repetition.test.ts` limits similar headlines: if it fails, add material or lengthen a cooldown; never raise the limits.
@@ -41,17 +41,21 @@ Do not start the next round until the owner replies. Replies: "go" = do your pic
 - `gist` is one past-tense clause, no capital or full stop; it must read well after "when" and "because". Details go in `body`.
 - Use pronoun tokens, and past-tense or `{a.is}/{a.has}/{a.was}` verbs after `{a.they}`: some residents are "they".
 - Use `w.pick(key, pool)` for text so a pool is exhausted before it repeats.
+- The magistrate is always `edith`. `inCourt` pairs are left alone by feuds, and a bylaw being served is marked `sub judice:`. `left:boat` and `left:statue` in the memo are drawn on the map.
+- A starter's `rest` also delays its first run, so `rest: 350` means never before day 251. Keep yearly limits in the memo.
 - The mayor changes: read `w.mayor`. `installMayor` swaps title and job; `Resident.before` keeps the old ones.
 - The goose's whereabouts are `memo.goose` (index into PLACES); the map reads it too.
 
 ## Known problems
-- Over a full year older jokes come round again: about 3% of headlines resemble one from the previous 30 days, but about 49% resemble some earlier one. Worst are feud steps, the goat eating laws, and bad ideas returning with "Again,".
+- Over a full year older jokes come round again: about 3% of headlines resemble one from the previous 30 days, but about 47% resemble some earlier one. Worst are feud steps, the goat eating laws, and bad ideas returning with "Again,".
 
 ## Next up
-Round 3 (obituaries for objects, the forecaster's grudge, a livelier council) is finished. Options offered, own pick first:
-1. **The second half of the year.** By December about half of the headlines resemble an earlier one. The owner wants new developments, not the same story with a reworded headline: what recurs should move on because the town remembers the first time. Start with feud steps, ideas tried "again" and the goat. Add a full-year limit to the repetition test.
-2. **Classifieds and corrections that belong to somebody.** Adverts placed because of what happened to people, answered in later editions; corrections that argue back.
-3. **Court with consequences.** Verdicts are as detached from their cases as council votes used to be. Sentences that have to be served, and that change something.
+v0.1 is released from `main`. **Do not touch `main`**; work on `build`.
 
-Owner's feedback so far: see HUMOR.md. Endings should be as good as the letters; no puns in adverts; test whole years; obituaries stay rare.
-Unfinished ideas: on a phone, clicking a resident should scroll their life story into view; "The matter dates to..." background lines are the most formulaic part of the paper; the grudge happens once per town, so year two has only its closing asides; more echoes of old events, which are cheap to add.
+Round 4 (court with consequences) is finished. Options offered, own pick first:
+1. **The second half of the year.** By December about half of the headlines resemble an earlier one. The owner wants new developments, not the same story with a reworded headline: what recurs should move on because the town remembers the first time. Start with the feud escalations (moat, map, band, statue), which can now remember what the court did about the last one, then ideas tried "again" and the goat. Add a full-year limit to the repetition test.
+2. **Classifieds and corrections that belong to somebody.** Adverts placed because of what happened to people, answered in later editions; corrections that argue back. The court's twelve notices that somebody is alive show how it can work.
+3. **Appeals.** Philippa Snead has little to do since the sentences came in. She takes one case a season to appeal, on grounds that are correct and make things worse for her client.
+
+Owner's feedback so far: see HUMOR.md. Endings should be as good as the letters; no puns in adverts; test whole years; obituaries stay rare; court stays petty.
+Unfinished ideas: on a phone, clicking a resident should scroll their life story into view; "The matter dates to..." background lines and the "in the general sense" comments are the most formulaic part of the paper; most sentences end in friendship, so new cases could end otherwise; no sentence yet for the embassy or the sunny side of the street; the grudge happens once per town, so year two has only its closing asides; more echoes of old events, which are cheap to add.
