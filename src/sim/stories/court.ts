@@ -1,3 +1,4 @@
+import { ARMBANDS } from './armbands.ts'
 import { monthDay } from '../calendar.ts'
 import type { Resident, TownEvent } from '../types.ts'
 import type { Starter, World } from '../world.ts'
@@ -27,6 +28,8 @@ export const SCHOOL: Record<string, string> = {
 
 /** `gap` is the exact number of days since the part before, where the text depends on it, or a range. */
 interface Part { gap?: number | [number, number]; h: string; b: string; g: string; at?: string }
+/** What a case leaves between the two: friendship, a truce with no warmth in it, a worse grudge, or both of them shown to be wrong. */
+type End = 'friends' | 'truce' | 'sour' | 'wrong'
 interface Case {
   /** Matches the headline of the event that is taken to court. */
   was: RegExp
@@ -35,8 +38,9 @@ interface Case {
   what: string
   ok?: (w: World) => boolean
   /** The hearing, then what comes of the sentence. {m} is the magistrate, {k} the constable, {c} somebody else; {mark} and {marka} are what she remembers of {b} and {a}. */
-  parts: Part[]
-  end?: 'friends' | 'sour'
+  /** 'armband' stands for the part that depends on the bylaw. */
+  parts: (Part | 'armband')[]
+  end?: End
   law?: [law: string, breach: string]
   /** Something that stays in the town for good, and appears on the map. */
   leaves?: string
@@ -45,7 +49,7 @@ interface Case {
   /** One last advertisement, with the last part. */
   ad?: string
   /** What else the last part changes. */
-  then?: (w: World, x: { a: Resident; b: Resident; m: Resident; e: TownEvent; cause: TownEvent }) => void
+  then?: (w: World, x: { a: Resident; b: Resident; c: Resident; m: Resident; e: TownEvent; cause: TownEvent }) => void
 }
 
 /** What she holds against somebody, unless her own mark book has since cleared them. It makes no difference to the ruling. */
@@ -70,23 +74,23 @@ export const COURT: Case[] = [
     ],
   },
   {
-    was: /^Rival Weather Vane/, cast: 'ba', what: 'the weather vane', end: 'friends', law: ['pointing must be shared out equally', 'pointing twice at the same person'],
+    was: /^Rival Weather Vane/, cast: 'ba', what: 'the weather vane', end: 'sour', law: ['pointing must be shared out equally', 'pointing twice at the same person'],
     parts: [
       { h: 'Weather Vane to Point at Everyone in Turn', b: '{b} must stop pointing {b.their} weather vane at {a}. {m} said that she had never minded pointing so long as it was fair, and that nobody could expect fairness from a person who had {mark}. The vane is to point at a different house each day until it has done them all. {k} will turn it at eight. There are forty-two houses, and {a}’s is to count as done.', g: 'the court ordered {b}’s weather vane to be pointed at every house in turn' },
       { gap: [15, 18], h: 'Houses Smartened Up Ahead of Vane', b: 'The weather vane has reached Mill Lane. People there were put out at first. It has since been noticed that the whole town looks where it is pointing, and two gates have been painted. {c} was pointed at on Tuesday and gave a lunch. {a}, who had it for weeks and never thought to have anybody in, has asked {k} whether {a.they} could go again.', g: '{c} gave a lunch for being pointed at, and {a} asked to be pointed at again', at: 'square' },
-      { gap: [23, 26], h: 'Vane Unable to Point at Own House', b: 'The last house on the list was {b}’s, which the vane stands on. {k} tried it at every angle this morning, and in the end tied it so that it pointed straight down. {b} drew the curtains and did not go out. In the afternoon {a} came round with a pie. {a.They} had been pointed at for longer than anybody, and wanted {b} to know that the first day was the worst.', g: '{b} was pointed at by {b.their} own weather vane, and {a} took {b.them} a pie', at: 'square' },
+      { gap: [23, 26], h: 'Vane Seen Not Pointing at {a}, All Day', b: 'The last house on the list was {b}’s, which the vane stands on. {k} could not get it to point there, and tied it so that it pointed straight down. That was the end of the sentence, and {b} may now do as {b.they} {b.was} doing before. {b.They} {b.has} left it tied. {b.They} explained that from {a}’s kitchen a person can see it not doing so at any hour. {a} has sent away for a vane of {a.their} own. It is a different finger.', g: '{b} left {b.their} weather vane where {a} could see it not pointing at {a.them}', at: 'square' },
     ],
   },
   {
-    was: /Acquires Map$/, cast: 'ba', what: 'the map', end: 'friends',
+    was: /Acquires Map$/, cast: 'ba', what: 'the map', end: 'truce',
     parts: [
       { h: 'Map Upheld; {b} to See to Drains', b: '{b} had put up a map that gave {b.themself} the town and {a} the pond. {a} wanted it struck down. {m} said that {b} had {mark}, and that taking things away from {b.them} had done no good then. The map is to stand for four weeks, and whoever has a thing on it must look after it. {b} asked about the drains, and was told that they were {b.theirs}.', g: 'the court let {b} keep the town for four weeks, and the drains with it' },
       { gap: 14, h: 'Owner of Town Got Out of Bed for Lamp', b: '{b} was got out of bed on Monday for a lamp, on Tuesday for a gutter, and on Wednesday by {c}, who had heard a noise and wished to know whether it was one of {b.theirs}. Under the ruling on the map {b.they} also {b.has} eleven hundred yards of pavement to sweep. {a} has the pond. {a.They} fed the ducks at ten, and that was that.', g: '{b} was got out of bed three times to see to the town, while {a} fed the ducks', at: 'square' },
-      { gap: 14, h: 'Town Offered Away, One Street at a Time', b: '{b} has spent the last week of {b.their} sentence trying to give {a} the town. {a} was offered the high street, then Mill Lane, then the whole of the east side with the bank. {a.They} would take only the bench by the pond, which {b} was sitting on at the time. The map came down today. {b} still goes out when it rains, to see how the gutters are.', g: '{b} tried to give {a} the town, and {a} took one bench', at: 'pond' },
+      { gap: 14, h: 'Map Comes Down; Lamp and Duck Not Returned', b: 'The map came down today, and the town has gone back to everybody, except for two things. {b} has kept the lamp outside {a}’s house, which {b.they} had got out of bed to mend, and turns it off at nine. {a} has kept a duck that {b} was known to be fond of. Each could have the other’s for the asking. The clerk has offered to write down who it was that asked first, and they have both said that this was just what they were afraid of.', g: '{b} kept the lamp outside {a}’s house, and {a} kept a duck that {b} was fond of', at: 'pond' },
     ],
   },
   {
-    was: /^Rival Statue Unveiled/, cast: 'ba', what: 'the lard statue', end: 'friends', leaves: 'statue',
+    was: /^Rival Statue Unveiled/, cast: 'ba', what: 'the lard statue', end: 'truce', leaves: 'statue',
     parts: [
       { h: 'Lard Statue to Be Replaced With One That Lasts', b: 'The statue of {a} that {b} made out of lard had gone by the time the case came to court. {m} called it poor work. She had expected nothing else from somebody who had {mark}. {b} must make another, in something that will stay up, and it must look like {a}. {a} had been hoping for £20. {a.They} will now be needed for sittings on Mondays and Wednesdays.', g: 'the court ordered {b} to make a proper statue of {a}' },
       { gap: [18, 21], h: 'Sitter and Sculptor Disagree Over Chin', b: '{b} has been at work on {a} in cement for nearly three weeks, and has got as far as the chin. {a} says that it is not {a.theirs}. {b} held up a mirror, and there was no more done that day. {a} came back on the Wednesday with a photograph from some years ago. {b} has agreed to do that chin, if the rest can be from now.', g: '{a} and {b} came to terms over the chin on a statue of {a}', at: 'theatre' },
@@ -136,11 +140,11 @@ export const COURT: Case[] = [
     ],
   },
   {
-    was: /^Stolen Pond Had Leaked/, cast: 'ba', what: 'the pond', end: 'friends',
+    was: /^Stolen Pond Had Leaked/, cast: 'ba', what: 'the pond', end: 'wrong',
     parts: [
       { h: 'Pond to Be Returned in Full, by Bucket', b: '{a}’s pond, which leaked into {b}’s cellar, has to be given back. {b} said that it had come in by itself. {m} remembered that {b} had {mark}, and did not believe that a pond would go to {b.them} without encouragement. {b} is to carry it home in a bucket, and {k} is to count. {a} has a note of how deep it was.', g: 'the court ordered {b} to carry {a}’s pond back in a bucket' },
       { gap: [12, 16], h: 'Pond Is Eleven Cups Short', b: '{b} brought the last of {a}’s pond up from the cellar on Sunday, after four hundred and six buckets. {a} measured it, and it was eleven cups short. {b} said that some of it would have dried. {a} said that it had been perfectly wet when it left. {b} has made up the difference from the tap, and {a} has asked for that water to be kept at one end.', g: '{b} gave {a} back {a.their} pond, eleven cups short', at: 'pond' },
-      { gap: [16, 22], h: 'Pond Goes Back to Cellar', b: '{a}’s pond has leaked into {b}’s cellar again, by the same crack. {b} got out the bucket within the hour, as the court had not said how many times. {a} came down to complain, and stayed to help. They have found that it comes in at about the rate at which two people can carry it out, so there is no hurry. There is now a second chair on the jetty.', g: '{a} and {b} settled down to carrying a pond upstairs as fast as it came down', at: 'square' },
+      { gap: [16, 22], h: 'Pond Belonged to Neither of Them', b: '{k}, who had been counting the buckets, went down to {b}’s cellar for the last one and found a pipe. It is the water main, and it burst in 2019. {a} has never had a pond. {a.They} {a.has} had a leak, with fish in it. {b} has never had {a}’s pond in {b.their} cellar, and had carried four hundred and six buckets of the town’s water across the road to somebody it did not belong to. They have been sent one bill between them. {a} has put it through {b}’s door nine times, and has had it back ten.', g: '{a} and {b} learned that the pond they had gone to court over was a burst main', at: 'square' },
     ],
   },
   {
@@ -160,18 +164,18 @@ export const COURT: Case[] = [
     ],
   },
   {
-    was: /^Table Had Become Load-Bearing/, cast: 'ab', what: 'the trestle table', end: 'friends',
+    was: /^Table Had Become Load-Bearing/, cast: 'ab', what: 'the trestle table', end: 'truce',
     parts: [
       { h: 'Table Awarded to Owner, With Room on Top', b: 'The court was asked today who owns a trestle table that was borrowed from {a} and is holding up the back bedroom of {b}. {m} remembered that {b} had {mark}, and found for {a}. The table is {a.theirs}, and so is anything that has been put on it. {a} had only come about the table. {a.They} now {a.has} a bedroom in {b}’s house.', g: 'the court gave {a} back {a.their} trestle table, with the bedroom of {b}’s that was standing on it' },
       { gap: [12, 16], h: 'Owner of Bedroom Would Like Lights Out by Ten', b: '{a} has been to see the bedroom that {a.they} {a.was} awarded in {b}’s house. {a.They} straightened a picture, and got the window open. {b}, who sleeps there, has been asked to keep {b.their} feet off the wall, and to have the light out by ten. {b} said that it had always been a cold sort of room, and that nobody had taken an interest in it before.', g: '{a} asked {b} to have the light out by ten in the bedroom that {a.they} now owned', at: 'square' },
-      { gap: [15, 20], h: 'Bedroom Handed Back; Window a Separate Matter', b: '{a} has given {b} back the bedroom. {a.They} had not known what it was to have property, and had been lying awake over the gutters. {b} may keep the table under it as a loan, and is not to lend it to anybody. {b} asked whether {a} would still come on Sundays, as {b.they} had never been able to get the window to open like that.', g: '{a} gave {b} back the bedroom, and agreed to go on opening the window', at: 'square' },
+      { gap: [15, 20], h: 'Rent for Table Left on Window Sill', b: '{a} went on Sunday to open the window in the bedroom that {a.they} {a.was} awarded in {b}’s house, and found that {b} had moved out of it, and was sleeping in the bath. {a} said that there had been no need for that. {b} said that {b.they} knew there had not. {a} has given up the bedroom, but not the table that holds it up, which is now on hire at 10p a week. {b} leaves the money on the outside of the sill. {a} comes for it after dark.', g: '{b} began leaving 10p a week on a window sill so as not to have to see {a} about a table', at: 'square' },
     ],
   },
   {
     was: /^(?:Offence Committed in Front|Resident Hands Self In|Accused Denies Everything|Reported by Own|Constable Gives Chase|Offender Asks for|Resident Requests Forty)/, cast: 'b', what: 'a bylaw',
     parts: [
       { h: 'Offender to Wear Armband Until Next Offender', b: '{b} has been convicted of {breach}. {a}, who brought the case, had made drawings. {m} did not look at them. She said that {b} had {mark}, and that what {b.they} needed, then as now, was some responsibility. {b} is to wear an armband and watch for the next person to do it. The armband will then go to them.', g: 'the court made {b} wear an armband until somebody else was caught for {breach}' },
-      { gap: 11, h: 'Nobody Else Will Break Bylaw', b: '{b} has worn the court’s armband for eleven days, and has not seen anybody commit the offence. {b.They} stood outside the post office on Monday telling people that it was not as bad as it sounded. Several said that they would think about it. {c} had very nearly been talked into it, but was carrying eggs.', g: '{b} tried to talk people into breaking a bylaw so that {b.they} could take off an armband', at: 'post' },
+      'armband',
       { gap: [12, 17], h: 'Armband Passes to Court Itself', b: 'The court’s armband has changed hands. {b} was on the way home when {b.they} came upon {m}, by herself, in the act. The offence was {breach}. She said that she had been thinking about something else. She then found herself guilty, as she remembered having once told a teacher that she had a stomach ache. {b} did up the pin for her. The bylaw is to be dropped, as she cannot write with that arm.', g: '{b} caught {m} breaking a bylaw, and passed her the armband', at: 'square' },
     ],
     then: (w, { cause }) => { w.laws = w.laws.filter(l => !cause.causes.includes(l.event)) },
@@ -207,15 +211,16 @@ export const COURT: Case[] = [
     ad: '{a.short} is alive. (Not by order. We thought that people would like to know.)',
   },
   {
-    was: /^Score of Card Game/, cast: 'ab', what: 'a game of cards in 2012', end: 'friends',
+    was: /^Score of Card Game/, cast: 'ab', what: 'a game of cards in 2012', end: 'wrong',
     parts: [
       { h: 'Card Game of 2012 to Be Played Again', b: '{b} has a scorecard to show that {a} lost at cards in 2012, and {a} has a feeling that {a.they} did not. {m} would not rely on either, as one of them had {mark} and the other had {marka}. The game is to be played again at the Swan just as it was, with the same people, the same cards and the same soup. The court heard that it had been raining.', g: 'the court ordered {a} and {b} to play a card game from 2012 again, just as it was' },
       { gap: [14, 19], h: 'Card Game Waits for Rain', b: 'The card game of 2012 has been put off again, as it was dry. The soup has been made three times. {c}, who was asleep in the corner in 2012, has come in every evening to be asleep there, and is doing {c.their} best. {a} and {b} have had to sit and wait together. They have been playing a different game to pass the time, and neither of them is keeping the score.', g: '{a} and {b} played cards while they waited for the right weather to play cards', at: 'pub' },
-      { gap: [12, 18], h: 'Result of 2012 Stands', b: 'It would not rain, so {c} was woken up and sent outside with a watering can to do the window. The game of 2012 was then played again, card for card, and {a} lost it in the same place. {b} put away the scorecard and said what {b.they} had said at the time, which was “Same again next week?” {a} had been busy that week. {a.They} got out {a.their} diary.', g: '{a} lost the card game of 2012 again, and this time agreed to another', at: 'pub' },
+      { gap: [12, 18], h: 'Third Person Won Card Game of 2012', b: 'It would not rain, so somebody was sent outside with a watering can to do the window, and the card game of 2012 was played again, card for card. There turned out to have been a third hand. It belonged to {c}, who had been dealt in that night before falling asleep. {c} was woken up, turned it over, and had won. {b}’s scorecard has only two columns. {a} says that {a.they} did always have a feeling. Both have written to {c} to say that it does not count if a person is asleep, and {c} has asked for the 40p.', g: '{c} was found to have won the card game of 2012, asleep, in place of {a} or {b}', at: 'pub' },
     ],
+    then: (w, { a, b, c, e }) => { w.resent(a, c, e, 34); w.resent(b, c, e, 34) },
   },
   {
-    was: /^Petition Launched Against/, cast: 'ba', what: 'the petition', end: 'friends', law: ['a petition must say what it wants', 'petitioning for nothing in particular'],
+    was: /^Petition Launched Against/, cast: 'ba', what: 'the petition', end: 'truce', law: ['a petition must say what it wants', 'petitioning for nothing in particular'],
     parts: [
       { h: 'Court Decides What Petition Was For', b: '{b}’s petition against {a} has fifty-two signatures, and does not say what should be done. {a} asked for it to be thrown out. {m} said that fifty-two people could not all want nothing. She thought back to when {a} had {marka}, and wrote in the space that {a.they} should be helped with the shopping. This is binding on everybody who signed. {b} signed it first.', g: 'the court ruled that everybody who had signed the petition against {a} must help {a.them} with the shopping' },
       { gap: [9, 13], h: 'Onion Carried Home by Nine', b: '{a} went out for an onion on Saturday, and nine people came to help. They were from the petition, and had been told to. {c} carried it as far as the bank, and {b} took it from there, looking straight ahead. {a} had never known what to say to people who did not like {a.them}. It turned out that they mostly wanted to know what the onion was for.', g: '{a} was helped home with one onion by nine people who had signed a petition against {a.them}', at: 'oddys' },
@@ -231,11 +236,27 @@ export const COURT: Case[] = [
     ],
   },
   {
-    was: /^Scarecrow Found Attending/, cast: 'ba', what: 'the scarecrow',
+    was: /^Scarecrow Found Attending/, cast: 'ba', what: 'the scarecrow', end: 'truce',
     parts: [
       { h: '{b} to Do Scarecrow’s Work in Field', b: '{b} had been sending a scarecrow of {a}’s to council meetings in {b.their} place. {m} said that {b} had {mark}, and had now got a scarecrow into trouble. A day is owed to the field for each meeting, and it comes to three weeks. {b} is to stand there from nine to five with {b.their} arms out. {a} will supply the hat.', g: 'the court ordered {b} to stand in a field for three weeks in place of {a}’s scarecrow' },
       { gap: 10, h: 'Crows Bring {b} a Button', b: '{b} is halfway through three weeks as a scarecrow. {b.They} {b.is} not allowed to move, and did not like to shout at anybody {b.they} had not met, so {b.they} {b.has} been talking to the crows instead. They have started coming early. On Monday one of them brought {b.them} a button. {a}, whose field work it was, says that nobody ever brought the scarecrow anything.', g: 'the crows began bringing things to {b}, who was in the field to frighten them', at: 'farm' },
       { gap: 12, h: 'Eleven Crows Attend Council', b: '{b} has finished three weeks in the field and gone back to the council. Eleven crows went with {b.them}, and sat along the back. {a} told the meeting that there was a perfectly good scarecrow that would see to that, and asked for it to be stood by the door. The clerk said that it could not be spared. It is chairing the committee on crows.', g: '{b} came back to the council with eleven crows', at: 'hall' },
+    ],
+  },
+  {
+    was: /^Embassy Opened/, cast: 'ba', what: 'the embassy', end: 'truce',
+    parts: [
+      { h: 'Embassy to Stay Open Until There Is No Business Left', b: '{a} wanted the court to shut the embassy that {b} had put up in the square, as {a.they} had been on its waiting list ever since, with a trowel. {m} said that {b} had {mark}, and that some people were best dealt with on paper. The two are to settle everything between them through the tent, in writing, until there is nothing left to settle. {a} handed in the trowel. {b} gave {a.them} a receipt for it, and {a} has been told that {a.they} must acknowledge it.', g: 'the court ordered {a} and {b} to do all of their business in writing, through a tent' },
+      { gap: [13, 17], h: 'Trowel Correspondence Fills Second Box', b: '{b} had {b.their} trowel back from {a} on the first day. There has since been a receipt for it, a note to say that the receipt had come, and a letter of thanks for the note. {a} thought of not answering that one. {a.They} {a.was} advised that it would be noticed. The two of them met by accident at the bank on Friday, and looked at the ceiling, as neither had anything in writing.', g: '{a} and {b} filled two boxes with letters about a trowel that had already been returned', at: 'bank' },
+      { gap: [16, 21], h: 'Final Letter Says No Reply Needed; Reply Received', b: 'The embassy has closed. {b} had written to say that the matter was at an end and that no reply was needed, and {a} wrote back that {a.they} quite understood. It took six more to stop. Relations are now described by both sides as correct. {a} and {b} have agreed on a nod, for use out of doors, and each carries a copy. The trowel is still in the tent, as {b} would have had to sign for it.', g: '{a} and {b} ended relations, apart from a nod that they had agreed on in writing', at: 'square' },
+    ],
+  },
+  {
+    was: /^Both Parties Claim Same Side/, cast: 'ab', what: 'the sunny side of the street', end: 'wrong',
+    parts: [
+      { h: 'Sunny Side of Street to Be Had on Alternate Days', b: '{a} and {b} have each been keeping the other off the sunny side of the street. {m} recalled that one of them had {marka} and the other had {mark}, and said that they would have it in turns, like anybody else. {a} is to have the sun one day and {b} the next, for five weeks. Whoever is not having it must stay in the middle of the road. {k} will be there with a whistle.', g: 'the court ordered {a} and {b} to have the sunny side of the street on alternate days' },
+      { gap: [13, 16], h: 'Turn in Sun Taken in Rain', b: 'It has rained on five of {a}’s last six days on the sunny side of the street. {a.They} {a.has} stood there for all of them, as {a.they} {a.is} not giving up a turn. {b} has had two fine mornings and a fog, and has offered to say what the sun was like. It came out for a minute on Wednesday, just as they were changing over, and both of them moved. {k} blew the whistle, and it went in.', g: '{a} stood in the rain on the sunny side of the street so as not to miss a turn', at: 'square' },
+      { gap: [18, 22], h: 'Sunny Side Was Other Side', b: '{a} and {b} have finished their five weeks of turns on the sunny side of the street. It has been pointed out that it gets the sun until ten past nine. After that it is the other side, where {c} has had a chair out since the beginning. {c} said that {c.they} had supposed it was about something else. Each of the two says that it was the other who chose the side. They were both still there at noon, in the shade, as neither would be the first to cross.', g: '{a} and {b} found that they had spent five weeks taking turns on the shady side of the street', at: 'square' },
     ],
   },
 ]
@@ -243,6 +264,12 @@ export const COURT: Case[] = [
 const key = (a: Resident, b: Resident) => [a.id, b.id].sort().join('+')
 /** Whether these two are waiting for a hearing or serving a sentence. Nothing else is started between them meanwhile. */
 export const inCourt = (w: World, a: Resident, b: Resident): boolean => (w.memo.get('case:' + key(a, b)) ?? 0) >= w.day
+/** The parts of a case as they will be told. */
+const partsOf = (x: Case, breach = ''): Part[] => x.parts.map(p => {
+  if (p !== 'armband') return p
+  const [h, b, g, at = 'square'] = ARMBANDS[breach]!
+  return { gap: 11, h, b, g, at }
+})
 const longest = (p: Part) => (typeof p.gap === 'number' ? p.gap : (p.gap?.[1] ?? 9))
 
 /** The case that an event would make, if there is one that has not been heard this year. */
@@ -252,8 +279,9 @@ function caseFor(w: World, e: TownEvent): { x: Case; a: Resident; b: Resident } 
   const at = (letter: string) => { const i = x.cast.indexOf(letter); return w.get(i < 0 ? 'ivor' : e.actors[i]!) }
   const a = at('a'), b = at('b'), m = w.get('edith')
   if (a === m || b === m || a.home === b.home || inCourt(w, a, b)) return
-  if (x.parts.some(p => p.b.includes('{k')) && [a.id, b.id].includes('ivor')) return
-  if (x.parts.some(p => p.b.includes('{breach}')) && !lawBroken(w, e)) return
+  const breach = lawBroken(w, e)?.breach
+  if (x.parts.includes('armband') && !(breach && ARMBANDS[breach])) return
+  if (partsOf(x, breach).some(p => p.b.includes('{k')) && [a.id, b.id].includes('ivor')) return
   return { x, a, b }
 }
 
@@ -265,34 +293,38 @@ export function goToCourt(w: World, cause: TownEvent): boolean {
   const m = w.get('edith'), k = w.get('ivor')
   const cast: Record<string, Resident> = { a, b, m, k, c: w.someone(r => (r.home === a.home || r.home === b.home ? 0 : 1), [a, b, m, k, w.get('nigel')]) }
   const law = lawBroken(w, cause)
+  const parts = partsOf(x, law?.breach)
   const vars = { mark: held(w, b), marka: held(w, a), breach: law?.breach }
   // A bylaw is neither broken again nor repealed while somebody is serving a sentence for it.
   if (law) w.memo.set('sub judice:' + law.event, w.day)
   w.memo.set('court:' + x.what, w.day)
   w.memo.set('sued:' + cause.id, w.day)
-  const until = w.day + x.parts.reduce((n, p) => n + longest(p), 0)
+  const until = w.day + parts.reduce((n, p) => n + longest(p), 0)
   w.memo.set('case:' + key(a, b), until)
   w.memo.set('truce:' + key(a, b), until + 45)
   w.book(10, a, b)
   const filed = w.emit({ kind: 'lawsuit', section: 'Courts', place: 'hall', who: { a, b }, head: 'Case Brought by {a}', body: `{a} is taking {b} to court over ${x.what}.`, gist: `{a} took {b} to court over ${x.what}`, cause, weight: 2 })
   const part = (i: number, last: TownEvent) => {
-    const p = x.parts[i]!
+    const p = parts[i]!
     const who = Object.fromEntries(Object.entries(cast).filter(([l]) => new RegExp(`\\{${l}[.}]`).test(p.h + p.b + p.g)))
     // The hearing refers to what was done; after that, each part follows from the one before.
     const e = w.emit({ kind: i ? 'sentence' : 'verdict', section: i ? 'Town' : 'Courts', place: p.at ?? 'hall', who, vars, head: p.h, body: p.b, gist: p.g, cause: i ? last : [cause, last], weight: 7, about: x.what, fame: `the case of ${x.what.replace(/^an? /, 'the ')}` })
-    if (!i) x.notices?.forEach((text, n) => { if (text) w.later('notice', n + 1, () => w.classified(text, { a })) })
-    if (x.parts[i + 1]) return next(i + 1, e)
+    if (!i) x.notices?.forEach((text, n) => { if (text) w.later('notice', n + 1, () => w.classified(a, text, { a }, e)) })
+    if (parts[i + 1]) return next(i + 1, e)
     w.memo.delete('case:' + key(a, b))
     w.memo.set('tried', (w.memo.get('tried') ?? 0) + 1)
     if (x.end === 'friends') w.forgive(a, b)
-    if (x.end === 'sour') w.resent(a, b, e, 40)
+    if (x.end === 'sour') { w.resent(a, b, e, 40); w.resent(b, a, e, 30) }
+    // Each blames the other for having been wrong as well.
+    if (x.end === 'wrong') { w.resent(a, b, e, 26); w.resent(b, a, e, 26) }
+    if (x.end === 'truce') w.memo.set('truce:' + key(a, b), w.day + 200)
     if (x.law) w.motions.push({ law: x.law[0], breach: x.law[1], by: a.id, cause: e.id })
     if (x.leaves) w.memo.set('left:' + x.leaves, w.day)
-    if (x.ad) w.classified(x.ad, { a })
-    x.then?.(w, { a, b, m, e, cause })
+    if (x.ad) w.classified(a, x.ad, { a }, e)
+    x.then?.(w, { a, b, c: cast.c!, m, e, cause })
   }
   const next = (i: number, last: TownEvent) => {
-    const gap = x.parts[i]!.gap!
+    const gap = parts[i]!.gap!
     w.later('sentence', typeof gap === 'number' ? gap : w.rng.int(...gap), () => part(i, last))
   }
   w.laterOn('court', 'Thursday', () => part(0, filed), 2)

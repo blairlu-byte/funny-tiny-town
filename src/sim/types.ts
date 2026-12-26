@@ -62,6 +62,8 @@ export interface Law { id: number; text: string; breach: string; event: number; 
 export interface Motion { law: string; breach: string; by: string; cause: number }
 export interface Story { section: Section; headline: string; body: string; background?: string; event: number }
 export interface Letter { text: string; from: string; signed: string; event?: number }
+/** An advertisement or a correction. Every one belongs to somebody, and comes of something that happened. */
+export interface Notice { text: string; from: string; event: number }
 export interface Paper {
   day: number
   date: string
@@ -72,8 +74,8 @@ export interface Paper {
   obituary?: Story
   briefs: { text: string; event: number }[]
   letters: Letter[]
-  classifieds: string[]
-  corrections: string[]
+  classifieds: Notice[]
+  corrections: Notice[]
   forecast: string
   figures: { label: string; value: string }[]
 }

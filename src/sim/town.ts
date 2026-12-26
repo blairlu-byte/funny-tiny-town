@@ -1,5 +1,6 @@
 import { publish } from './paper.ts'
 import { councilMeets } from './stories/council.ts'
+import { openExchange } from './stories/smallads.ts'
 import { STARTERS } from './stories/index.ts'
 import { season } from './calendar.ts'
 import { World, type Weather } from './world.ts'
@@ -45,6 +46,7 @@ export class Town {
     const target = 8 + w.rng.int(-1, 2)
     const fresh = Math.max(3, target - this.plan.length)
     for (let i = 0; i < fresh; i++) this.plan.push({ hour: w.rng.int(7, 21), run: () => this.spark() })
+    this.plan.push({ hour: 12, run: () => openExchange(w) })
     this.plan.sort((a, b) => a.hour - b.hour)
   }
 

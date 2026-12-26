@@ -70,6 +70,7 @@ export class TownMap {
       ${trees}${HOMES.map(cottage).join('')}${PLACES.map(building).join('')}
       <g class="left" data-left="statue" transform="translate(${px(PLACE.get('square')!) + 72} ${roadY(1) - 22})"><path d="M-11 0h22v-9h-22z" fill="#8f8b80"/><path d="M-7-9l2-20h10l2 20z" fill="#b5b1a6"/><circle cy="-34" r="5.5" fill="#b5b1a6"/><title>The cement statue, ordered by the court</title></g>
       <g class="left" data-left="boat" transform="translate(${px(PLACE.get('pond')!) - 22} ${roadY(3) - 40})"><path d="M-24-7h48l-8 13h-32z" fill="#a8583f" stroke="#6d4a35"/><path d="M-10-3h20" stroke="#e9ddc5" stroke-width="3"/><title>The rescue boat from Upper Wickling</title></g>
+      <g class="left" data-left="sign" transform="translate(${px(PLACE.get('busstop')!) - 52} ${roadY(3) - 16})"><path d="M0 0v-20" stroke="#6b675c" stroke-width="2.4"/><rect x="-25" y="-34" width="50" height="15" rx="2" fill="#f2c230" stroke="#3a3424" stroke-width="1.4"/><text y="-23.5" text-anchor="middle" style="font: 700 8px sans-serif; fill: #3a3424; stroke: none">SANDWICH</text><title>The sign from Upper Wickling</title></g>
       <g id="people"></g><g id="goose"><path d="M-9-7q9-7 17 0l4-12q1-5 5-3l4 2-5 2-3 13q-3 6-11 6-9 0-11-8z" fill="#fbfaf5" stroke="#6b675c" stroke-width=".9"/><path d="M-2 0v4M4 0v4" stroke="#d98324" stroke-width="1.6"/><title>The goose</title></g>
       <g class="labels">${PLACES.map(p => `<text x="${px(p)}" y="${roadY(p.row) + 4}">${p.name}</text>`).join('')}</g>
       <rect id="night" width="${W}" height="${H}"/><g id="sky"></g><g id="bubbles"></g></svg>`)
@@ -128,7 +129,7 @@ export class TownMap {
     const a = ((w.hour % 12) / 12) * Math.PI * 2
     hands?.setAttribute('d', `M0-88v-7M0-88l${(5 * Math.sin(a)).toFixed(1)} ${(-5 * Math.cos(a)).toFixed(1)}`)
     if (this.sky.dataset.w !== w.weather) { this.sky.dataset.w = w.weather; this.sky.innerHTML = skyArt(w.weather) }
-    // What the court has left behind in the town.
+    // What the court and the small advertisements have left behind in the town.
     for (const el of document.querySelectorAll<SVGGElement>('#map .left')) el.style.display = w.memo.has('left:' + el.dataset.left) ? '' : 'none'
     const g = PLACE.get(this.goosePlace())!
     this.goose.style.transform = `translate(${px(g) + 48}px, ${roadY(g.row) - 6}px)`
