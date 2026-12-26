@@ -42,6 +42,7 @@ Your town is remembered between visits. To visit a specific one, add `?seed=42&d
 - Elections, with promises that are kept, and a goose that polls well
 - Productions at the Playhouse, with casting disputes, first nights and reviews
 - People who walk out of their jobs, and the wholly unsuitable neighbours who cover for them
+- Long stories that take over the town for weeks, such as the hole in the square and the return of the number 42 bus. Each happens at most once a year
 - A town council that turns grievances into bylaws, which people then break, resent and repeal
 - Small daily incidents that quietly change who likes whom
 <!-- /features -->
