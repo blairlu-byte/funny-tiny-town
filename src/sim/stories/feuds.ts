@@ -3,6 +3,7 @@ import type { Starter, World } from '../world.ts'
 import { goToCourt } from './court.ts'
 import { fallFor, suited } from './romance.ts'
 import { discover } from './secrets.ts'
+import { lend } from './lending.ts'
 import { SIGNATURES } from './signatures.ts'
 
 interface Act { h: string; b: string; g: string; at?: string; heat?: number; ad?: string }
@@ -147,6 +148,7 @@ export function makePeace(w: World, a: Resident, b: Resident): void {
   w.memo.delete('feud:' + pair(a, b))
   // Now and then the talks go better than anybody intended.
   if (suited(a, b) && w.rng.chance(0.5)) w.later('thaw', w.rng.int(3, 7), () => fallFor(w, a, b, e))
+  else if (w.rng.chance(0.3) && w.every('peaceLoan', 20)) w.later('goodwill', w.rng.int(2, 5), () => lend(w, a, b, e))
   if (x === PEACE[1]) w.resent(c, a, e, 30)
 }
 

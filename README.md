@@ -33,6 +33,7 @@ Your town is remembered between visits. To visit a specific one, add `?seed=42&d
 - Feuds that begin over something small, escalate, draw in bystanders, and end in court or in peace. Every resident has their own way of getting even
 - Romance: crushes, courtships, jealous rivals, quarrels and weddings, to which the worst possible guest is always invited. Feuds sometimes turn into it, and it often turns back
 - Secrets: all fifty residents have one. Somebody finds out, somebody may ask for a favour, and in the end it is printed
+- Borrowed ladders, tubas and fondue sets that are lent on from house to house until the owner asks for them back
 - A town council that turns grievances into bylaws, which people then break, resent and repeal
 - Small daily incidents that quietly change who likes whom
 <!-- /features -->
