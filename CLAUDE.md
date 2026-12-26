@@ -31,13 +31,13 @@
 
 ## Done
 <!-- done -->
-Core loop, paper, map and life stories; storylines: ideas, feuds, court, council, small talk.
+Core loop, paper, map and life stories; storylines: ideas, feuds, court, council, romance, small talk.
 Feuds have stages (petty, open hostilities, court or peace), a cap of four at once and a truce period per pair (`feuds.ts`).
 <!-- /done -->
 
 ## In progress / next
 <!-- next -->
-More storylines: romance, secrets, lending, mysteries, rumours, clubs, contests, elections, animals, theatre, press, jobs, set pieces.
+More storylines: secrets, lending, mysteries, rumours, clubs, contests, elections, animals, theatre, press, jobs, set pieces.
 <!-- /next -->
 
 ## Known problems
