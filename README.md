@@ -1,14 +1,44 @@
 # Funny Tiny Town
 
-A browser simulation of a tiny town: 50 residents with jobs, personalities, grudges,
-relationships and bad ideas. It runs on its own, events cause other events, and a deadpan
-local newspaper reports on it every day.
-
-**Status:** project just set up; the simulation is being built on the `build` branch.
+Nether Wickling is a town of 50 people with jobs, personalities, grudges, relationships and
+bad ideas. It runs by itself in your browser. Things that happen cause other things to happen,
+and every evening *The Nether Wickling Observer* reports on it with a straight face.
 
 ## Running it
 
-Once the first version lands: `npm install`, then `npm run dev`.
+You need Node 22.18 or newer.
+
+```
+npm install
+npm run dev
+```
+
+Then open the address it prints. Nothing is sent anywhere, and no accounts or keys are needed.
+
+## What you can do
+
+- **Watch.** Residents go to work, wander about and get into trouble. Speech bubbles show events as they happen; click one for the full account.
+- **Read the paper.** One edition per day, with news, letters, classifieds, corrections and an unreliable forecast. Page back through old editions.
+- **Click anyone**, on the map, in the paper, or in the Residents tab, for their life story: what they want, who they resent and why, and everything they have been involved in.
+- **Follow a chain of events.** Every event shows how it came to this and what it led to.
+- **Change the pace** at the top: pause, speed up, jump to the next paper, or skip a week. "New town" starts again.
+
+Your town is remembered between visits. To visit a specific one, add `?seed=42&day=30` to the address.
+
+## What is in the town so far
+
+<!-- features -->
+- Bad ideas (canals, bench subscriptions, turnip currency) that go wrong in stages and annoy a neighbour
+- Feuds that escalate, draw in bystanders, and end in court or in peace
+- A town council that turns grievances into bylaws, which people then break, resent and repeal
+- Small daily incidents that quietly change who likes whom
+<!-- /features -->
+
+## Other commands
+
+- `npm test` runs the tests
+- `npm run sim -- 100 1 90` simulates 100 days of town number 1 and prints the papers from day 90
+- `npm run build` makes a static site in `dist/`
 
 ## A note on authorship
 

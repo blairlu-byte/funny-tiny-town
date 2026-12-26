@@ -1,0 +1,81 @@
+import type { Section } from '../types.ts'
+import type { Starter } from '../world.ts'
+
+/** Small things. [gist, headline, place, section, effect on a and b's feelings] */
+type Small = [gist: string, head: string, place: string, section: Section, warm?: number]
+export const SMALL: Small[] = [
+  ['{a} bought a second ladder and would not say what had happened to the first', '{a} Buys Ladder', 'else', 'Business'],
+  ['{a} was seen running, and has explained that it was a one-off', '{a} Runs', 'square', 'Sport'],
+  ['{a} found a pound in the square and has been unbearable', 'Pound Found', 'square', 'Town'],
+  ['{a} fed the ducks something they did not recognise', 'Ducks Unsure', 'pond', 'Nature'],
+  ['{a} sat on the bench opposite {b} for an hour and both have called it a success', 'Bench Success', 'square', 'Society', 12],
+  ['{a} helped {b} carry a wardrobe to the wrong house', 'Wardrobe Moved', 'square', 'Society', 15],
+  ['{a} and {b} discovered that they own the same coat, and have drawn up a timetable', 'Coats Match', 'square', 'Society', 9],
+  ['{a} told {b} about a dream, in full', 'Dream Shared', 'tearoom', 'Society', -8],
+  ['{a} beat {b} at dominoes, and then again, from memory', 'Dominoes', 'pub', 'Sport', -4],
+  ['{a} lent {b} a pen and has been watching it closely', 'Pen Lent', 'post', 'Society', 3],
+  ['{a} was locked in the library overnight and asked to be locked in again', 'Locked In', 'library', 'Arts'],
+  ['{a} spent the afternoon looking at a drain', 'Drain Observed', 'square', 'Town'],
+  ['{a} has begun saying “per se”', '{a} Says ‘Per Se’', 'pub', 'Society'],
+  ['{a} grew a potato resembling {b}, who has asked for it', 'Potato Resembles {b}', 'allotments', 'Nature', 8],
+  ['{a} waved at a passing train, although the town has no railway', 'Train Waved At', 'busstop', 'Town'],
+  ['{a} has taken up the lute, and the lute has been taken up with {b}', 'Lute Begun', 'theatre', 'Arts', -9],
+  ['{a} paid a library fine of £11 for a book on punctuality', 'Fine Paid', 'library', 'Town'],
+  ['{a} complimented {b} on a hat that turned out to be a bandage', 'Hat Admired', 'surgery', 'Society', 4],
+  ['{a} saw the doctor about a cough, and the doctor saw it too', 'Cough Seen', 'surgery', 'Town'],
+  ['{a} went for a walk and came back by a different personality', '{a} Walks', 'pond', 'Society'],
+  ['{a} asked for the pub’s wine list and was handed the wine', 'Wine List', 'pub', 'Business'],
+  ['{a} was applauded for reversing a tractor', 'Tractor Reversed', 'farm', 'Sport'],
+  ['{a} and {b} shared an umbrella without discussing it', 'Umbrella Shared', 'square', 'Society', 18],
+  ['{a} described {b}’s new curtains as “definitely curtains”', 'Curtains Assessed', 'square', 'Society', -7],
+  ['{a} returned a borrowed jar to {b} with a different jam in it', 'Jam Returned', 'square', 'Society', 6],
+  ['{a} posted a letter to {a.themself} and is waiting to hear back', 'Letter Sent', 'post', 'Town'],
+  ['{a} won a raffle and was given the raffle', 'Raffle Won', 'church', 'Society'],
+  ['{a} took a photograph of the pond, and the pond has asked for a copy, according to {a}', 'Pond Photographed', 'pond', 'Arts'],
+  ['{a} complained about the noise of {b} thinking', 'Thinking Too Loud', 'library', 'Society', -10],
+  ['{a} is nursing a sprain sustained while pointing', 'Pointing Injury', 'surgery', 'Sport'],
+  ['{a} measured the square and found that it is not one', 'Square Measured', 'square', 'Town'],
+  ['{a} was given a round of applause at the bank for closing an account quietly', 'Account Closed', 'bank', 'Business'],
+  ['{a} asked {b} whether they had met, and they had, at {b}’s wedding or something like it', 'Introduction Made', 'tearoom', 'Society', -5],
+  ['{a} taught {b} a card game with no way of ending', 'Card Game', 'pub', 'Sport', 10],
+  ['{a} washed one sock, twice', 'Sock Washed', 'launderette', 'Town'],
+  ['{a} attempted a cartwheel in private and has reported it anyway', 'Cartwheel', 'square', 'Sport'],
+  ['{a} brought {b} soup, and {b} has recovered from both', 'Soup Given', 'surgery', 'Society', 14],
+  ['{a} stood for some time in front of the pebble at the Museum of Gravel and then bought the postcard', 'Museum Visited', 'museum', 'Arts'],
+  ['{a} announced a diet at half past twelve and its results at one', 'Diet Concluded', 'bakery', 'Society'],
+  ['{a} has been told by {b} that one eyebrow is doing most of the work', 'Eyebrow Noted', 'salon', 'Society', -4],
+  ['{a} bought rope, was asked why, and then bought more rope', 'Rope Sold', 'else', 'Business'],
+  ['{a} sneezed during the sermon and was thanked', 'Sneeze at Church', 'church', 'Society'],
+  ['{a} is believed to have finished a jigsaw, though {b} has a piece in a pocket', 'Jigsaw Done', 'tearoom', 'Arts', -6],
+  ['{a} rescued a bee from the pub and it went straight back in', 'Bee Rescued', 'pub', 'Nature'],
+  ['{a} attended the wrong meeting and was elected treasurer', '{a} Elected', 'hall', 'Council'],
+  ['{a} whistled a tune that {b} cannot now get rid of', 'Tune Spreads', 'square', 'Arts', -5],
+  ['{a} told {b} that things would look better in the morning, and called round in the morning to check', 'Morning Check', 'square', 'Society', 11],
+  ['{a} fell asleep in the barber’s chair and awoke with a parting', 'Parting Acquired', 'salon', 'Society'],
+  ['{a} has put up a shelf, and it has been admired from beneath by {b}', 'Shelf Up', 'square', 'Town', 6],
+  ['{a} gave directions to a visitor, who has now lived here for three days', 'Directions Given', 'busstop', 'Town'],
+  ['{a} threw a stick for a dog, and the dog explained by its manner that it was not that sort of dog', 'Stick Thrown', 'vet', 'Nature'],
+  ['{a} has retired from arm wrestling, following {b}', 'Arm Wrestling', 'pub', 'Sport', 5],
+  ['{a} ate at the Swan and has asked for the matter to be left there', '{a} Dines', 'pub', 'Business'],
+  ['{a} held a door for {b}, who was much further away than it had seemed', 'Door Held', 'bank', 'Society', 5],
+  ['{a} lost an argument with a parking meter, of which the town has none', 'Meter Dispute', 'garage', 'Town'],
+  ['{a} planted beans and has been standing over them', 'Beans Planted', 'allotments', 'Nature'],
+  ['{a} and {b} have started nodding, after nine years', 'Nodding Begins', 'square', 'Society', 16],
+  ['{a} tried on a hat in the window of the undertaker’s, where there is no hat shop', 'Hat Tried', 'undertaker', 'Business'],
+  ['{a} has been asked to stop reading the menu in that voice', 'Menu Read', 'tearoom', 'Arts'],
+  ['{a} was sold a map of the town by {b}, who had drawn it to include a harbour', 'Map Sold', 'else', 'Business', -6],
+  ['{a} caught a fish in the pond and it was agreed that neither would mention it', 'Fish Caught', 'pond', 'Nature'],
+  ['{a} rang the church bell to see whether it was that sort of rope', 'Bell Rung', 'church', 'Town'],
+  ['{a} read {b}’s palm and changed the subject', 'Palm Read', 'tearoom', 'Society', -3],
+  ['{a} has named a pothole', 'Pothole Named', 'square', 'Town'],
+]
+export const smalltalk: Starter[] = [{
+  name: 'small', rest: 0, weight: () => 5,
+  run: w => {
+    const s = w.pick('small', SMALL)
+    const a = w.someone()
+    const b = s[0].includes('{b') ? w.someone(r => (s[4]! > 0 ? 60 + w.feeling(a, r) : 100 - w.feeling(a, r)), [a]) : undefined
+    const e = w.emit({ kind: 'small', section: s[3], place: s[2], who: { a, b }, head: s[1], body: s[0] + '.', gist: s[0], weight: 1 })
+    if (b && s[4]) { w.warm(a, b, s[4]); if (s[4] <= -8) w.resent(b, a, e, 30) }
+  },
+}]

@@ -1,16 +1,43 @@
 # Notes for the next Claude session
 
-## State
-Setup only. No code yet. All work happens on the `build` branch.
-
 ## Rules from the owner
 - Vite + TypeScript; tests and simulations run with Node. Few npm packages, each logged in DECISIONS.md. No paid APIs.
-- Must start with `npm install` then `npm run dev`.
+- Must start with `npm install` then `npm run dev`. Work on `build`; `main` only has the setup commit.
 - After each feature: run tests, update README.md and CLAUDE.md, commit together, push.
 - Never add Claude credit or co-author lines to commits or PRs. (README keeps its authorship note.)
 - Never skip or weaken a test to make it pass. If stuck after several tries, log it here and move on.
 - Work only inside this folder. Do not ask questions; pick defaults and log them in DECISIONS.md.
 - Regularly simulate 100 days, read the papers, fix what is repetitive, confusing or unfunny.
 
-## Next steps
-1. Scaffold Vite + TypeScript. 2. Simulation core. 3. Newspaper. 4. UI.
+## Commands
+`npm run dev` | `npm test` | `npm run check` (types) | `npm run build` | `npm run sim -- <days> <seed> <fromDay> [--stats]`
+
+## Layout
+- `src/sim/` is pure and deterministic: no DOM, dates or `Math.random`.
+  - `town.ts` hour/day loop; picks which storylines start. `world.ts` state and verbs (`emit`, `later`, `resent`, `pick`, `someone`).
+  - `text.ts` template language (`{a}`, `{a.their}`; see `say`). `paper.ts` the newspaper. `residents.ts` the fifty and their history.
+  - `stories/*.ts` one file per storyline, registered in `stories/index.ts`.
+- `src/ui/` `main.ts` (state, clock, clicks), `map.ts` (SVG town), `panel.ts` (paper, life stories, events), `figures.ts` (people).
+- `scripts/simulate.ts` prints papers and repetition statistics.
+
+## Conventions
+- Storylines call `w.emit(...)` with `cause`, then `w.later(...)` for what follows. Always pass the cause: it feeds life stories and the paper's background lines.
+- `gist` is one past-tense clause, no capital or full stop; it must read well after "when" and "because". Full details go in `body`.
+- Use pronoun tokens, and past-tense or `{a.is}/{a.has}/{a.was}` verbs after `{a.they}`, because some residents are "they".
+- Use `w.pick(key, pool)` for text so a pool is exhausted before it repeats.
+- Voice: deadpan local paper. Specific, understated, no exclamation marks, nobody dies.
+
+## Done
+<!-- done -->
+Core loop, paper, map and life stories; storylines: ideas, feuds, court, council, small talk.
+<!-- /done -->
+
+## In progress / next
+<!-- next -->
+More storylines: romance, secrets, lending, mysteries, rumours, clubs, contests, elections, animals, theatre, press, jobs, set pieces.
+<!-- /next -->
+
+## Known problems
+<!-- known -->
+Feud text repeats too often over 100 days until other storylines share the load.
+<!-- /known -->
