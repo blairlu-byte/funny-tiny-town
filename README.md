@@ -44,7 +44,8 @@ Your town is remembered between visits. To visit a specific one, add `?seed=42&d
 - People who walk out of their jobs, and the wholly unsuitable neighbours who cover for them
 - Long stories that take over the town for weeks, such as the hole in the square and the return of the number 42 bus. Each happens at most once a year
 - Wagers, a price war between brother and sister, and misprints that make the newspaper part of the news
-- Arguments carried on through the letters page over several weeks, about a bench, a penny, or a clothes brush, which eventually end and have consequences
+- Arguments carried on through the letters page over several weeks, about a bench, a penny, or a clothes brush. There is one going all year, and each eventually ends and has consequences
+- Long memory: a promise, a debt or a borrowed pen, mentioned once in brief, comes back months later, and old quarrels change how it turns out
 - A town council that turns grievances into bylaws, which people then break, resent and repeal
 - Small daily incidents that quietly change who likes whom
 <!-- /features -->

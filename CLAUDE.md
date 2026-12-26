@@ -3,7 +3,7 @@
 ## How to work (owner's rules)
 Work in short rounds and check in. Each round:
 1. One feature or improvement, in 1 or 2 commits, on the `build` branch.
-2. Run the tests, simulate 100 days with a few random seeds, and read the newspapers.
+2. Run the tests, simulate 365 days (not just 100) with a few random seeds, and read newspapers from early and late in the year.
 3. Update README.md and this file, commit, push. **No Claude credit or co-author lines** in commits or PRs (README keeps its authorship note).
 4. Stop and send a short check-in:
    - what changed, in 1 or 2 sentences
@@ -31,7 +31,7 @@ Do not start the next round until the owner replies. Replies: "go" = do your pic
 - `src/sim/` is pure and deterministic: no DOM, dates or `Math.random`.
   - `town.ts` hour/day loop; picks which storylines start. `world.ts` state and verbs (`emit`, `later`, `resent`, `pick`, `someone`).
   - `text.ts` template language (`{a}`, `{a.their}`; see `say`). `paper.ts` the newspaper. `residents.ts` the fifty and their history.
-  - `stories/*.ts` one file per storyline, registered in `stories/index.ts`. `signatures.ts` is each resident's own act of revenge; `setpieces.ts` holds multi-week sagas as data; `misc.ts` has wagers, the shop war and misprints; `letters.ts` holds arguments on the letters page as data (letters in order, how they end, what comes of them).
+  - `stories/*.ts` one file per storyline, registered in `stories/index.ts`. `signatures.ts` is each resident's own act of revenge; `setpieces.ts` holds multi-week sagas as data; `misc.ts` has wagers, the shop war and misprints; `letters.ts` holds arguments on the letters page as data (letters in order, how they end, what comes of them; `needs` makes one a sequel). `memory.ts` is the long memory: `MEMORIES` are small promises that return 75 or more days later, `ECHOES` are old headlines (matched by regex, so renaming a headline breaks its echo) that return.
   - `repetition.ts` scores how alike headlines are, for the simulator and tests.
 - `src/ui/` `main.ts` (state, clock, clicks), `map.ts` (SVG town), `panel.ts` (paper, life stories, events), `figures.ts` (people).
 - `test/town.test.ts` sense and structure. `test/repetition.test.ts` limits similar headlines: if it fails, add material or lengthen a cooldown; never raise the limits.
@@ -45,13 +45,13 @@ Do not start the next round until the owner replies. Replies: "go" = do your pic
 - The goose's whereabouts are `memo.goose` (index into PLACES); the map reads it too.
 
 ## Known problems
-- Over a full year older jokes come round again (within a month it stays rare). The eleven letters-page arguments last about 180 days, then rest until about day 314.
+- Over a full year older jokes come round again: about 3% of headlines resemble one from the previous 30 days, but about 52% resemble some earlier one. Worst are bylaw breaches and repeals, feud steps, and bad ideas returning with "Again,".
 
 ## Next up
-Round 1 (letters-page arguments) is finished. Options offered, own pick first:
-1. **Obituaries for objects, and a weather report with a grudge.** Objects the town has lost, broken or worn out in real events (gates, ladders, the eaten bylaw) get an obituary that recounts their history and who failed them. The forecast takes sides in Lucinda Fairweather's current feuds.
-2. **Classifieds and corrections that belong to somebody.** Adverts placed by residents because of what happened to them, answered in later editions; corrections that argue back. Remove the adverts that are puns ("Rowing machine. Has got us nowhere."), which break the style guide.
-3. **Long memory.** Small choices that return months later (a promise, a debt, a borrowed thing), so that day 200 is not like day 20.
+Round 2 (long memory) is finished, with the letters page filled for the whole year. Options offered, own pick first:
+1. **The second half of the year.** By December about half of the headlines resemble an earlier one. Write second-time versions for what recurs most (bylaw breaches and repeals, feud steps, ideas tried "again"), in which the town remembers the first time. Add a full-year limit to the repetition test.
+2. **Obituaries for objects, and a weather report with a grudge.** Objects lost or worn out in real events get an obituary that recounts their history and who failed them. The forecast takes sides in Lucinda Fairweather's current feuds.
+3. **Classifieds and corrections that belong to somebody.** Adverts placed because of what happened to people, answered in later editions; corrections that argue back.
 
-Owner's feedback on round 1: none yet.
-Unfinished ideas: on a phone, clicking a resident should scroll their life story into view; "The matter dates to..." background lines are the most formulaic part of the paper; more letters-page arguments to fill days 180 to 314.
+Owner's feedback so far: likes the museum step (a pattern in HUMOR.md, not to be overused); endings should be as good as the letters; no puns in adverts; test whole years.
+Unfinished ideas: on a phone, clicking a resident should scroll their life story into view; "The matter dates to..." background lines are the most formulaic part of the paper; more echoes of old events, which are cheap to add.
