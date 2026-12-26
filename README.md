@@ -41,6 +41,7 @@ Your town is remembered between visits. To visit a specific one, add `?seed=42&d
 - Contests on Saturdays, judged by somebody with opinions about the entrants
 - Elections, with promises that are kept, and a goose that polls well
 - Productions at the Playhouse, with casting disputes, first nights and reviews
+- People who walk out of their jobs, and the wholly unsuitable neighbours who cover for them
 - A town council that turns grievances into bylaws, which people then break, resent and repeal
 - Small daily incidents that quietly change who likes whom
 <!-- /features -->

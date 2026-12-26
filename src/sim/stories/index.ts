@@ -11,6 +11,7 @@ import { clubs } from './clubs.ts'
 import { contests } from './contests.ts'
 import { election } from './election.ts'
 import { theatre } from './theatre.ts'
+import { jobs } from './jobs.ts'
 import { smalltalk } from './smalltalk.ts'
 
-export const STARTERS: Starter[] = [...ideas, ...feuds, ...romance, ...secrets, ...lending, ...mysteries, ...rumours, ...animals, ...clubs, ...contests, ...election, ...theatre, ...smalltalk]
+export const STARTERS: Starter[] = [...ideas, ...feuds, ...romance, ...secrets, ...lending, ...mysteries, ...rumours, ...animals, ...clubs, ...contests, ...election, ...theatre, ...jobs, ...smalltalk]
