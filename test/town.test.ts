@@ -76,3 +76,22 @@ test('there is always exactly one mayor, and past mayors get their old titles ba
     assert.equal(new Set(t.world.residents.map(r => `${r.title} ${r.last}`)).size, 50)
   }
 })
+
+test('arguments on the letters page are printed in order and come to an end', () => {
+  const t = new Town(5); t.runDays(200)
+  const w = t.world
+  const printed = w.papers.flatMap(p => p.letters.map(l => l.event))
+  const sent = w.events.filter(e => e.kind === 'letter' && e.day < 190).map(e => e.id)
+  assert.ok(sent.length >= 30, `only ${sent.length} letters`)
+  for (const id of sent) assert.equal(printed.filter(x => x === id).length, 1, `letter ${id} should be printed once`)
+  for (const p of w.papers) assert.ok(p.letters.length >= 1 && p.letters.length <= 2)
+  // Each reply follows the letter it answers, and no opening letter is left hanging.
+  for (const e of w.events.filter(e => e.kind === 'letter')) for (const c of e.causes) assert.ok(printed.indexOf(c) < printed.indexOf(e.id) || !printed.includes(e.id))
+  for (const e of w.events.filter(e => e.kind === 'letter' && !e.causes.length && e.day < 150)) {
+    let n = 1
+    for (let x = e; x.effects.length; x = w.event(x.effects.find(i => w.event(i).kind === 'letter') ?? -1) ?? { ...x, effects: [] }) if (x.effects.some(i => w.event(i).kind === 'letter')) n++
+    assert.ok(n >= 4, `a correspondence stopped after ${n}`)
+  }
+  // Something comes of it outside the letters page.
+  assert.ok(w.events.filter(e => e.kind === 'letterafter').length >= 4)
+})

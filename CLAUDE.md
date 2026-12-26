@@ -31,7 +31,7 @@ Do not start the next round until the owner replies. Replies: "go" = do your pic
 - `src/sim/` is pure and deterministic: no DOM, dates or `Math.random`.
   - `town.ts` hour/day loop; picks which storylines start. `world.ts` state and verbs (`emit`, `later`, `resent`, `pick`, `someone`).
   - `text.ts` template language (`{a}`, `{a.their}`; see `say`). `paper.ts` the newspaper. `residents.ts` the fifty and their history.
-  - `stories/*.ts` one file per storyline, registered in `stories/index.ts`. `signatures.ts` is each resident's own act of revenge; `setpieces.ts` holds multi-week sagas as data; `misc.ts` has wagers, the shop war and misprints.
+  - `stories/*.ts` one file per storyline, registered in `stories/index.ts`. `signatures.ts` is each resident's own act of revenge; `setpieces.ts` holds multi-week sagas as data; `misc.ts` has wagers, the shop war and misprints; `letters.ts` holds arguments on the letters page as data (letters in order, how they end, what comes of them).
   - `repetition.ts` scores how alike headlines are, for the simulator and tests.
 - `src/ui/` `main.ts` (state, clock, clicks), `map.ts` (SVG town), `panel.ts` (paper, life stories, events), `figures.ts` (people).
 - `test/town.test.ts` sense and structure. `test/repetition.test.ts` limits similar headlines: if it fails, add material or lengthen a cooldown; never raise the limits.
@@ -45,7 +45,13 @@ Do not start the next round until the owner replies. Replies: "go" = do your pic
 - The goose's whereabouts are `memo.goose` (index into PLACES); the map reads it too.
 
 ## Known problems
-- Over a full year older jokes come round again (within a month it stays rare).
+- Over a full year older jokes come round again (within a month it stays rare). The eleven letters-page arguments last about 180 days, then rest until about day 314.
 
 ## Next up
-See the end of this section after each round.
+Round 1 (letters-page arguments) is finished. Options offered, own pick first:
+1. **Obituaries for objects, and a weather report with a grudge.** Objects the town has lost, broken or worn out in real events (gates, ladders, the eaten bylaw) get an obituary that recounts their history and who failed them. The forecast takes sides in Lucinda Fairweather's current feuds.
+2. **Classifieds and corrections that belong to somebody.** Adverts placed by residents because of what happened to them, answered in later editions; corrections that argue back. Remove the adverts that are puns ("Rowing machine. Has got us nowhere."), which break the style guide.
+3. **Long memory.** Small choices that return months later (a promise, a debt, a borrowed thing), so that day 200 is not like day 20.
+
+Owner's feedback on round 1: none yet.
+Unfinished ideas: on a phone, clicking a resident should scroll their life story into view; "The matter dates to..." background lines are the most formulaic part of the paper; more letters-page arguments to fill days 180 to 314.

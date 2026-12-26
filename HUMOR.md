@@ -17,10 +17,14 @@
 - **The flaw decides the outcome.** Judges mark down people they dislike; the constable follows the victim's grudge.
 - **Long waits, brief payoffs.** Hamish waits since 1994 and is in the lavatory when the 42 comes.
 
+- **Kindness that nobody admits to.** Both halves of the ladder were back indoors by nine. The cushion came back in a cover that buttons.
+- **A letter gives away more than its writer means.** "I should like it to be known that there are other houses in Mill Lane."
+
 ## What does not
 - One headline formula reused for every subject ("X the Subject of Talk"). Put the joke's own detail in the headline.
 - A clever closing line used twice. Closers wear out faster than anything else; give each story its own.
 - Generic reader letters ("I read that ..."). They cycle visibly. Letters need a person with a reason.
+- A story that ends only where it began. If people argue for three weeks, something in the town should be different afterwards.
 - Random objects with no motive behind them. Somebody must have wanted something.
 - Restating names and dates so that the background line reads like a database.
 

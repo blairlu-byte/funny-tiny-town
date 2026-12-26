@@ -33,6 +33,16 @@ const LETTERS = [
   ['I understand that {gist}. I have written to my cousin in Upper Wickling about it. They have nothing like this. They have a swimming pool.', 'dry'], ['Regarding the fact that {gist}: good.', 'briefly'],
   ['I write to complain that {gist}, and that it was not on a day when I could come.', 'free most Thursdays'], ['I was pleased to see that {gist}. I had been looking for something to be against.', 'against'],
   ['Having learned that {gist}, I have moved my chair to a different window. Please print more news from the east side.', 'facing east'], ['A child asked me why {gist}. I told them it was the war. Please advise.', 'which war, unclear'],
+  ['We learn that {gist}. I had just finished explaining to a visitor that this was a quiet place, and he has asked for his deposit back.', 'rooms from £4'],
+  ['I have cut out your report that {gist} and put it with the others. The drawer no longer closes.', 'second drawer down'],
+  ['I was not going to write, but my sister rang to ask if it was true that {gist}, and I had to say that I had only read the headline. Could the headlines be longer?', 'on the telephone'],
+  ['Concerning the news that {gist}: I was the person in the background. I had only gone out for bread.', 'in the background'],
+  ['You report that {gist}. I would point out that the same thing happened in 1974 and nobody was given a photograph.', 'overlooked'],
+  ['I am told that {gist}. I have crossed two people off my list, and put one back on.', 'keeper of a list'],
+  ['It seems that {gist}. I had a feeling on the Monday, and told the milkman, who will bear me out if you catch him before six.', 'ask the milkman'],
+  ['Since it became known that {gist}, three people have stopped me to ask what I think. I should like to thank all three.', 'available'],
+  ['So we are to understand that {gist}. I have waited a day before writing, in order to be calm, and I find that it has not worked.', 'after a day'],
+  ['I saw that {gist}, and thought that it was a shame about the weather.', 'missing the point, I am told'],
 ] as const
 const CORRECTIONS = [
   'We reported yesterday that {gist}. {a} has asked us to add “allegedly”, and to say it in a certain voice.', 'In yesterday’s edition we said that {gist}. This was correct. We apologise for any surprise.',
@@ -62,7 +72,8 @@ const isMinor = (e: TownEvent) => e.weight < 3
 
 export function publish(w: World, today: TownEvent[]): Paper {
   const day = w.day
-  const ranked = [...today].sort((a, b) => b.weight - a.weight || a.id - b.id)
+  // Letters have a page of their own.
+  const ranked = today.filter(e => e.kind !== 'letter').sort((a, b) => b.weight - a.weight || a.id - b.id)
   const main: TownEvent[] = []
   const faces = new Map<string, number>()
   for (const e of ranked) {
@@ -93,7 +104,7 @@ export function publish(w: World, today: TownEvent[]): Paper {
 
   const letters = w.desk.letters.splice(0, 2)
   const topics = [...main, ...w.events.filter(e => e.day === day - 1 && e.weight >= 5)].filter(e => e.actors.length && !letters.some(l => l.event === e.id))
-  for (let n = letters.length ? 1 : 2; n > 0 && topics.length; n--) {
+  for (let n = letters.length ? 0 : 1; n > 0 && topics.length; n--) {
     const e = topics.splice(w.rng.int(0, topics.length - 1), 1)[0]!
     const from = w.someone(r => (e.actors.includes(r.id) || r.id === 'marjorie' ? 0 : w.like('nosy', 'pedantic', 'petty', 'proud')(r)), [])
     const [text, tag] = w.pick('letter', LETTERS)

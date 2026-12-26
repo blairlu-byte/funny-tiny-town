@@ -24,6 +24,9 @@ const BLAMED = [
   { h: 'Identity Parade Picks Out Constable', b: 'An identity parade over {it} ended with the witness, {a}, picking out {k}. On a second attempt {a.they} chose {c}, who was there to mend a light. {c} has been held on the strength of {clue}.', g: '{a} picked {c} out of an identity parade that {c.they} {c.was} not in' },
   { h: 'Amateur Detective Names {c}', b: '{v} gathered everyone in the library last night and spent three hours explaining who had taken {it}. It was {c}, who had left after the first hour and so missed it. The theory rests on {clue}.', g: '{v} gathered everyone in the library and named {c} as the thief' },
   { h: 'Wanted Poster Flatters {c}', b: 'Posters seeking {c} in connection with {it} have gone up around the town. {a} drew them. {c} has asked for a copy, and said that it was the nose {c.they} had always wanted. {k} is also following up {clue}.', g: '{a} drew a wanted poster of {c}, who asked for a copy' },
+  { h: 'Suspect Too Helpful, Say Police', b: '{c} has been so helpful over {it} that {k} has made {c.them} the main suspect. {c.They} had brought {clue}, a list of dates and a cake. {a} said that an innocent person would have been ruder.', g: '{c} became a suspect over {it} by being helpful' },
+  { h: 'Fingerprints Match Everyone', b: '{k} has dusted for fingerprints and found those of the entire town, including the baby. {a} has suggested starting with {c}. There is also the matter of {clue}, which {k} has put in a drawer until it makes sense.', g: '{a} suggested that the police start with {c}' },
+  { h: 'Resident’s Alibi Is Other Crime', b: 'Asked by {k} about {it}, {c} said that {c.they} could not have done it, as {c.they} {c.was} breaking into the library at the time. {a} does not believe {c.them}. Nor does the library. {k} is left with {clue}.', g: '{c} gave another crime as an alibi' },
 ]
 
 const CLEARED = [
