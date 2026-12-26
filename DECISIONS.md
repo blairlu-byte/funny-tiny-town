@@ -20,3 +20,5 @@ Newest at the bottom. Each entry: what, and why.
 - **One permanent magistrate, Edith Marrable,** instead of a different resident each time, so that the rulings can share a flaw.
 - **Only matters that a sentence has been written for go to court,** each at most once a year, with at least 13 days between filings. The old verdicts fitted any case, and so none.
 - **An object gets at most one obituary, at least 33 days after the last,** and echoes leave it alone afterwards.
+- **No stock adverts or corrections.** Each is tied to an event and a resident, so some days have none. That is better than filler, and the page can show why each was printed.
+- **Whole-year tests have their own file** (`test/year.test.ts`), because Node runs test files side by side; the suite takes about 8 seconds instead of 13.
