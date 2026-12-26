@@ -17,6 +17,8 @@ export interface Emit {
   gist: string
   cause?: TownEvent | TownEvent[] | number
   weight?: number
+  /** What the story is about, so that nobody is introduced by the very matter in hand. Defaults to `fame`. */
+  about?: string
   /** Attach this notoriety to the first resident (or a named letter). */
   fame?: string
   fameTo?: string
@@ -156,7 +158,7 @@ export class World {
     const actors = [...new Set(Object.values(who).map(r => r.id))]
     const e: TownEvent = {
       id: this.events.length, day: this.day, hour: this.hour, kind: x.kind, section: x.section ?? 'Town', place: x.place, actors,
-      headline: titleCase(say(x.head, vars, 'head', this.day)), body: say(x.body, vars, 'body', this.day, x.fame), gist: say(x.gist, vars, 'gist', this.day), gistShort: say(x.gist, vars, 'clause', this.day),
+      headline: titleCase(say(x.head, vars, 'head', this.day)), body: say(x.body, vars, 'body', this.day, x.about ?? x.fame), gist: say(x.gist, vars, 'gist', this.day), gistShort: say(x.gist, vars, 'clause', this.day),
       causes: [...new Set(causes)], effects: [], weight: x.weight ?? 3,
     }
     this.events.push(e)

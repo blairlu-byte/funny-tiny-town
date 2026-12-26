@@ -101,7 +101,7 @@ export function expose(w: World, a: Resident, b: Resident, cause?: TownEvent): v
 
 /** {a} learns something about {b}, and does what somebody like {a} would do. */
 export function discover(w: World, a: Resident, b: Resident, cause?: TownEvent): void {
-  if (b.secretOut !== undefined || w.memo.has('secret:' + b.id)) return
+  if (b.secretOut !== undefined || w.memo.has('secret:' + b.id) || !w.every('discovery', 6)) return
   w.memo.set('secret:' + b.id, w.day)
   const f = w.pick('found', FOUND)
   const e = w.emit({ kind: 'found', section: 'Society', place: f.at ?? 'square', who: { a, b }, head: f.h, body: f.b, gist: f.g, cause, weight: 4 })

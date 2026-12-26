@@ -38,6 +38,7 @@ Your town is remembered between visits. To visit a specific one, add `?seed=42&d
 - Rumours that begin with something true, such as extra milk, and get worse with each telling
 - A goose with no fixed address, and a goat that eats important documents, including bylaws
 - Clubs that are founded, divide over something small, and end
+- Contests on Saturdays, judged by somebody with opinions about the entrants
 - A town council that turns grievances into bylaws, which people then break, resent and repeal
 - Small daily incidents that quietly change who likes whom
 <!-- /features -->
