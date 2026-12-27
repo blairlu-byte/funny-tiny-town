@@ -1,5 +1,5 @@
 import type { Town } from '../sim/town.ts'
-import type { Paper, Resident, Story, TownEvent } from '../sim/types.ts'
+import type { Notice, Paper, Resident, Story, TownEvent } from '../sim/types.ts'
 import { fullDate, monthDay } from '../sim/calendar.ts'
 import { cap, fullName, shortName } from '../sim/text.ts'
 import { PLACE } from '../sim/places.ts'
@@ -16,6 +16,8 @@ export function linkNames(town: Town, text: string): string {
 export function paperView(town: Town, p: Paper, latest: number): string {
   const L = (t: string) => linkNames(town, t)
   const story = (s: Story, cls: string, kicker: string = s.section) => `<article class="${cls}"><p class="kicker">${kicker}</p><h3><button data-e="${s.event}">${s.headline}</button></h3>${s.body.split('\n').map(x => `<p>${L(x)}</p>`).join('')}${s.background ? `<p class="bg">${L(s.background)}</p>` : ''}</article>`
+  /** With a way back to whatever made somebody write in. */
+  const small = (n: Notice) => `${L(n.text)} <a href="#" class="why" data-e="${n.event}">Why?</a>`
   return `<div class="paper">
     <nav class="turn"><button data-paper="${p.day - 1}" ${p.day <= 1 ? 'disabled' : ''}>← Older</button><button data-paper="${latest}" ${p.day === latest ? 'disabled' : ''}>Latest</button><button data-paper="${p.day + 1}" ${p.day >= latest ? 'disabled' : ''}>Newer →</button></nav>
     <header><p class="ear">${p.ear}</p><h2>The Nether Wickling Observer</h2><p class="dateline"><span>${p.date}</span><span>Evening edition</span><span>No. ${p.day}</span></p></header>
@@ -23,9 +25,9 @@ export function paperView(town: Town, p: Paper, latest: number): string {
     <div class="columns">${p.stories.map(s => story(s, 'item')).join('')}</div>
     ${p.obituary ? story(p.obituary, 'obituary', 'Obituary') : ''}
     ${p.briefs.length ? `<section><h4>In brief</h4><ul class="briefs">${p.briefs.map(b => `<li>${L(b.text)}</li>`).join('')}</ul></section>` : ''}
-    ${p.corrections.length ? `<section class="boxed"><h4>Corrections</h4>${p.corrections.map(c => `<p>${L(c)}</p>`).join('')}</section>` : ''}
+    ${p.corrections.length ? `<section class="boxed"><h4>Corrections</h4>${p.corrections.map(c => `<p>${small(c)}</p>`).join('')}</section>` : ''}
     <section><h4>Letters to the editor</h4>${p.letters.map(l => `<blockquote><p>${L(l.text)}</p><footer>${L(l.signed)}</footer></blockquote>`).join('')}</section>
-    <section><h4>Classified</h4>${p.classifieds.map(c => `<p class="ad">${L(c)}</p>`).join('')}</section>
+    ${p.classifieds.length ? `<section><h4>Classified</h4>${p.classifieds.map(c => `<p class="ad">${small(c)}</p>`).join('')}</section>` : ''}
     <section class="boxed"><h4>Weather, with Lucinda Fairweather</h4><p>${p.forecast}</p></section>
     <dl class="figures">${p.figures.map(f => `<div><dd>${f.value}</dd><dt>${f.label}</dt></div>`).join('')}</dl>
   </div>`

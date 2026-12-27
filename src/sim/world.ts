@@ -1,8 +1,8 @@
 import { Rng } from './rng.ts'
 import { HISTORY, makeResidents } from './residents.ts'
 import { WEEKDAYS, weekday, type Weekday } from './calendar.ts'
-import { say, titleCase, type Vars } from './text.ts'
-import type { Grudge, Law, Letter, Motion, Paper, Resident, Section, TownEvent, Trait } from './types.ts'
+import { say, shortName, titleCase, type Vars } from './text.ts'
+import type { Grudge, Law, Letter, Motion, Notice, Paper, Resident, Section, TownEvent, Trait } from './types.ts'
 
 export type Weather = 'clear' | 'rain' | 'fog' | 'heat' | 'storm' | 'wind' | 'snow'
 export interface Emit {
@@ -41,7 +41,7 @@ export class World {
   weather: Weather = 'clear'
   mayor = 'constance'
   /** Text waiting to appear in the next paper. */
-  desk: { classifieds: string[]; letters: Letter[]; corrections: string[] } = { classifieds: [], letters: [], corrections: [] }
+  desk: { classifieds: Notice[]; letters: Letter[]; corrections: Notice[] } = { classifieds: [], letters: [], corrections: [] }
   /** Free-form storyline memory: flags, cooldowns, ongoing arcs. */
   readonly memo = new Map<string, number>()
   /** Who is feuding, courting, etc. right now, so arcs do not double-book people. */
@@ -170,11 +170,18 @@ export class World {
     }
     return e
   }
-  classified(text: string, vars: Vars = {}): void { this.desk.classifieds.push(say(text, vars, 'short', this.day)) }
+  /** An advertisement placed by `from` because of `event`. It is signed, unless the text already names them. */
+  classified(from: Resident, text: string, vars: Vars, event: TownEvent, sign = `${shortName(from)}.`): void {
+    const t = say(text, vars, 'short', this.day)
+    this.desk.classifieds.push({ text: t.includes(shortName(from)) ? t : `${t} ${sign}`, from: from.id, event: event.id })
+  }
   letter(from: Resident, text: string, signed: string, vars: Vars = {}, event?: TownEvent): void {
     this.desk.letters.push({ from: from.id, text: say(text, vars, 'short', this.day), signed, event: event?.id })
   }
-  correction(text: string, vars: Vars = {}): void { this.desk.corrections.push(say(text, vars, 'short', this.day)) }
+  /** A correction that `from` asked for. */
+  correction(from: Resident, text: string, vars: Vars, event: TownEvent): void {
+    this.desk.corrections.push({ text: say(text, vars, 'short', this.day), from: from.id, event: event.id })
+  }
 }
 
 /** A storyline that can begin by itself. Everything after that it schedules for itself with `later`. */

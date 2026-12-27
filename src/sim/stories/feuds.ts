@@ -1,13 +1,13 @@
 import type { Grudge, Resident } from '../types.ts'
 import type { Starter, World } from '../world.ts'
-import { goToCourt } from './court.ts'
+import { goToCourt, inCourt } from './court.ts'
 import { fallFor, suited } from './romance.ts'
 import { discover } from './secrets.ts'
 import { lend } from './lending.ts'
 import { rumour } from './rumours.ts'
 import { SIGNATURES } from './signatures.ts'
 
-interface Act { h: string; b: string; g: string; at?: string; heat?: number; ad?: string }
+interface Act { h: string; b: string; g: string; at?: string; heat?: number }
 
 /** {a} retaliates against {b}. */
 export const ACTS: Act[] = [
@@ -19,14 +19,14 @@ export const ACTS: Act[] = [
   { h: 'Rival Birthday Declared', b: '{a} has announced a party for the same evening as {b}’s birthday. {a.Their} own birthday is in five months, but {a.they} said it had been “brought forward due to demand”. Eleven people attended both, by running.', g: '{a} held a rival birthday party on {b}’s birthday' },
   { h: 'Song Requested for {b}', b: 'A request was made in the Reasonable Swan last night for a song “for {b.first}, who knows why”. The song was about a drain. {a} was seen mouthing the words. {b} finished {b.their} drink standing up.', g: '{a} dedicated a song about a drain to {b}', at: 'pub' },
   { h: 'Anonymous Note Signed', b: '{b} has received an anonymous note calling {b.them} “a disappointing neighbour”. It was signed by {a}, who explained that {a.they} had wanted to be anonymous but also to be given credit.', g: '{a} sent {b} an anonymous note, and signed it' },
-  { h: 'Gnome Taken Hostage', b: 'A garden gnome belonging to {b} has been replaced by a photograph of the gnome beside today’s newspaper. {a} has not claimed responsibility but did buy two copies. The gnome appears calm.', g: '{a} took {b}’s gnome hostage', heat: 32, ad: 'TO WHOEVER HAS THE GNOME: He does not like the cold. Please turn him round at midday. {b}.' },
+  { h: 'Gnome Taken Hostage', b: 'A garden gnome belonging to {b} has been replaced by a photograph of the gnome beside today’s newspaper. {a} has not claimed responsibility but did buy two copies. The gnome appears calm.', g: '{a} took {b}’s gnome hostage', heat: 32 },
   { h: 'Wall Built Along Conversation', b: '{a} has begun building a wall between {a.themself} and {b}. As they live on different streets, it is being built in the pub. It is at present two bricks high, and is being used for drinks.', g: '{a} began building a wall between {a.themself} and {b} in the pub', at: 'pub' },
   { h: 'Recipe Published Without Warning', b: '{a} has pinned {b}’s private recipe for gravy to the door of the town hall. It consists of one word. {b} said the word had been in {b.their} family for generations and that {b.they} would now have to think of another.', g: '{a} published {b}’s secret gravy recipe on the town hall door', at: 'hall', heat: 30 },
   { h: 'Umbrella Lent With Conditions', b: 'During a dry spell, {a} lent {b} an umbrella, with ceremony, in front of people. It rained later, and {a} asked for it back. The exchange took place in the middle of the road and only one of them was dry.', g: '{a} lent {b} an umbrella and recalled it when it rained' },
   { h: 'Scarecrow Dressed in {b.role}’s Clothes', b: 'A scarecrow at the allotments has been dressed to look like {b}. Birds have been landing on it. {a}, who made it, said that this was the whole point, and that {a.they} would let people work out what the point was.', g: '{a} dressed a scarecrow as {b}, and birds landed on it', at: 'allotments' },
   { h: 'Library Book Annotated', b: '{b} borrowed a mystery from the library to find that {a} had been through it first, underlining every appearance of the murderer and writing “like someone we know” beside each. {b} read on regardless and was dismayed by the ending.', g: '{a} annotated a murder mystery for {b}’s attention', at: 'library' },
   { h: 'Pub Quiz Contains Questions on {b}', b: 'Round four of the pub quiz, set by {a}, was entitled “Mistakes of {b.first} {b.last}”. The average score was nine out of ten. {b} scored six and has asked to see the answers.', g: '{a} set a quiz round on the mistakes of {b}, who scored six', at: 'pub', heat: 30 },
-  { h: 'Trumpet Bought', b: '{a} has bought a trumpet. {a.They} cannot play it, {a.has} no plans to learn, and {a.has} moved {a.their} chair to the wall nearest {b}. {a} described the instrument as “an investment”.', g: '{a} bought a trumpet for use near {b}', ad: 'WANTED: Trumpet lessons. Need not be successful. {a}.' },
+  { h: 'Trumpet Bought', b: '{a} has bought a trumpet. {a.They} cannot play it, {a.has} no plans to learn, and {a.has} moved {a.their} chair to the wall nearest {b}. {a} described the instrument as “an investment”.', g: '{a} bought a trumpet for use near {b}' },
   { h: 'Loyalty Card Revoked', b: '{b}, who was one stamp short of a free hot drink at the tea room, has had {b.their} loyalty card declared void after {a} reported that {b.they} had “not meant it”. The card has been framed by one party and mourned by the other.', g: '{a} had {b}’s loyalty card voided one stamp from the end', at: 'tearoom', heat: 34 },
   { h: 'Minute’s Silence Held at {b}', b: '{a} held a minute’s silence today in front of {b}. {b} asked who had died. {a} looked at {b.them} until the minute was up, and then for a second minute, which observers felt was unnecessary.', g: '{a} held a minute’s silence at {b}' },
   { h: 'Weeds Delivered With Ribbon', b: '{b} has been sent a bouquet of weeds by {a}. The florist confirmed that they were in season. {b} has put them in water out of spite and they are doing extremely well.', g: '{a} sent {b} a bouquet of weeds, which thrived', at: 'florist' },
@@ -108,6 +108,7 @@ export function startFeud(w: World, g: Grudge): void {
 /** Act `n` of `length`: {a} does something to {b}. Sides alternate. */
 function act(w: World, a: Resident, b: Resident, n: number, length: number, cause: number): void {
   const k = pair(a, b)
+  if (inCourt(w, a, b)) return
   w.memo.set('feud:' + k, w.day + 14)
   const own = SIGNATURES[a.id]!
   const fresh = w.day - (w.memo.get('signature:' + a.id) ?? -999) > 70
@@ -116,7 +117,6 @@ function act(w: World, a: Resident, b: Resident, n: number, length: number, caus
   else if (fresh && w.rng.chance(0.6)) { x = { ...own, at: a.work }; w.memo.set('signature:' + a.id, w.day) }
   else x = w.pick('act', ACTS)
   const e = w.emit({ kind: 'feud', section: 'Society', place: x.at ?? 'square', who: { a, b }, vars: {}, head: x.h, body: x.b, gist: x.g, cause, weight: 3 + n, fame: n >= 3 ? 'the feud with {b}' : undefined })
-  if (x.ad) w.classified(x.ad, { a, b })
   w.resent(b, a, e, x.heat ?? 25)
   w.book(3, a, b)
   if (n === 2 && w.rng.chance(0.4) && w.every('sides', 6)) w.later('sides', 2, () => takeSides(w, a, b, e.id))
@@ -124,7 +124,7 @@ function act(w: World, a: Resident, b: Resident, n: number, length: number, caus
   if (n >= 3 && w.rng.chance(0.25)) w.later('dig', 2, () => discover(w, a, b, e))
   else if (n === 2 && w.rng.chance(0.12) && w.every('feudRumour', 25)) w.later('whisper', 2, () => rumour(w, b, e))
   if (n < length) return w.later('feud', w.rng.int(4, 9), () => act(w, b, a, n + 1, length, e.id))
-  if (length > 2 && w.rng.chance(0.45) && w.every('court', 10)) { w.memo.set('truce:' + k, w.day + REST_AFTER); return goToCourt(w, b, a, e) }
+  if (length > 2 && w.rng.chance(0.6) && goToCourt(w, e)) return
   if (w.rng.chance(0.7)) w.later('peace', w.rng.int(3, 8), () => makePeace(w, a, b))
   else w.memo.set('truce:' + k, w.day + REST_AFTER) // It goes quiet, and is still there underneath.
 }
@@ -140,7 +140,7 @@ function takeSides(w: World, a: Resident, b: Resident, cause: number): void {
 
 export function makePeace(w: World, a: Resident, b: Resident): void {
   const g = w.grudge(a, b) ?? w.grudge(b, a)
-  if (!g) return
+  if (!g || inCourt(w, a, b)) return
   const x = w.pick('peace', PEACE)
   const c = w.someone(r => 1 + Math.max(0, -w.feeling(a, r)) + Math.max(0, -w.feeling(b, r)), [a, b])
   const usesC = /\{c/.test(x.b)

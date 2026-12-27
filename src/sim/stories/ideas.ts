@@ -23,7 +23,7 @@ const FIRST_IDEAS: Idea[] = [
     start: { h: '{a.role} Announces Canal', b: '{a} has announced plans for a canal running from the square to “wherever makes sense”. No water source has been identified. Asked about this, {a} said that critics had also doubted Venice, and that {a.they} had not looked into how that ended.', g: '{a} announced a canal' },
     mid: { h: 'Canal Reaches Eleven Feet', b: 'The canal proposed by {a} is now eleven feet long and contains {b}, who had been walking home. {b} described the canal as “mostly a hole, but with ambition”. Work is expected to continue around {b.them}.', g: '{b} fell into the canal, which was eleven feet long at the time' },
     end: { h: 'Canal Closed to Shipping', b: 'The canal has been filled in after nine days, during which it carried one vessel, a tray. {a} blamed the tray. The soil removed no longer fits back in the hole, and the remainder has been leaned against {b}’s house.', g: 'the canal was filled in, and the leftover soil was leaned against {b}’s house' },
-    law: ['no waterway may be opened without water', 'maintaining a dry waterway'], ad: 'FREE TO COLLECTOR: Soil. Buyer must collect all of it. Apply {b}.',
+    law: ['no waterway may be opened without water', 'maintaining a dry waterway'],
   },
   {
     who: ['schemer', 'rupert', 'vain'], what: 'the subscription bench', place: 'square', section: 'Enterprise',
@@ -239,7 +239,8 @@ export function startIdea(w: World, a?: Resident, cause?: number): void {
     w.later('idea', w.rng.int(2, 6), () => {
       const e3 = w.emit({ kind: 'ideaEnd', section, place: idea.place, who: people, head: idea.end.h, body: idea.end.b, gist: idea.end.g, cause: e2, weight: 7, fame: idea.what })
       w.resent(b, who, e3, 28)
-      if (idea.ad) w.classified(idea.ad, people)
+      // Placed by whoever signs it, at most once a year.
+      if (idea.ad && w.every('idea-ad:' + idea.what, 350)) w.classified(idea.ad.endsWith('{a}.') ? who : b, idea.ad, people, e3)
       if (idea.law && w.rng.chance(0.65)) {
         const by = w.has(b, 'kind') ? w.someone(w.like('pedantic', 'anxious'), [who]) : b
         w.motions.push({ law: idea.law[0], breach: idea.law[1], by: by.id, cause: e3.id })

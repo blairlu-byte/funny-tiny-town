@@ -1,6 +1,5 @@
 import type { Starter, World } from '../world.ts'
 import type { Resident, TownEvent } from '../types.ts'
-import { goToCourt } from './court.ts'
 import { fallFor } from './romance.ts'
 
 /** {j} judges, {a} wins, {b} does not. */
@@ -53,8 +52,7 @@ function hold(w: World, cause?: TownEvent): void {
       const p = w.pick('protest', PROTEST)
       const e3 = w.emit({ ...base, kind: 'protest', who: { b, a, j }, head: p.h, body: p.b, gist: p.g, cause: e2, weight: 5 })
       w.resent(b, j, e3, 34); w.resent(a, b, e3, 28)
-      if (w.has(b, 'litigious', 'stubborn') && w.every('court', 10)) goToCourt(w, b, j, e3)
-      else if (w.rng.chance(0.25)) w.later('champion', 3, () => fallFor(w, j, a, e2))
+      if (w.rng.chance(0.25)) w.later('champion', 3, () => fallFor(w, j, a, e2))
     })
   }, 3, 14)
 }

@@ -1,5 +1,6 @@
 import type { Paper, Resident, Story, TownEvent } from './types.ts'
 import type { World } from './world.ts'
+import { fillSmallPrint } from './stories/smallads.ts'
 import { forecast } from './stories/weather.ts'
 import { fullDate, whenPhrase } from './calendar.ts'
 import { cap, fullName, num, say } from './text.ts'
@@ -45,39 +46,12 @@ const LETTERS = [
   ['So we are to understand that {gist}. I have waited a day before writing, in order to be calm, and I find that it has not worked.', 'after a day'],
   ['I saw that {gist}, and thought that it was a shame about the weather.', 'missing the point, I am told'],
 ] as const
-const CORRECTIONS = [
-  'We reported yesterday that {gist}. {a} has asked us to add “allegedly”, and to say it in a certain voice.', 'In yesterday’s edition we said that {gist}. This was correct. We apologise for any surprise.',
-  'Yesterday’s photograph of {a} was of a gate. We are sorry for the distress caused to the owner of the gate.', 'We gave {a}’s age yesterday. We have been asked not to do so again, and will now do it every time.',
-  '{a} wishes it to be known that {a.they} {a.was} misquoted yesterday. {a.They} did not say “no comment”. {a.They} said nothing, and we should have put that.', 'An item yesterday concerning {a} should have been in the section below.',
-  'Owing to an error, yesterday’s report on {a} contained both sides of the story.', 'We described {a} yesterday as “available for comment”. {a.They} {a.was} merely nearby.', 'Yesterday we spelled {a}’s name correctly. This was an oversight by a new member of staff.',
-  'A caption yesterday read “{a}, left”. {a} had not left.', 'We have been asked by {a} to print a retraction. We have looked at yesterday’s paper and cannot decide which part {a.they} {a.has} in mind.', 'Yesterday’s report that {gist} has been described by {a} as “broadly true, which is the problem”.',
-]
-/** People with a reason. No puns: see HUMOR.md. */
-const ADS = [
-  'FOR SALE: Bath. Used weekly. Some of the water included.', 'FOR SALE: Half a tandem. The front.', 'WANTED: The person who whistles. This is not a job advertisement.',
-  'FREE TO GOOD HOME: Accordion. Free to bad home. Free to anyone.', 'LESSONS: French, or something similar. Evenings.', 'FOUND: Glove. Will swap for the other one.',
-  'TO LET: Room with a view of another room.', 'WANTED: Second-hand ladder, for a man who is already up there.', 'THANK YOU to the stranger who pushed my car on Tuesday. It was parked.',
-  'WANTED: Four chairs, to go with a table I have been promised.', 'FOR SALE: Box of keys. No doors.', 'WANTED: Quiet lodger. The last one was quiet but it turned out he had left.',
-  'LOST: Blue scarf, in Mill Lane. I have since seen it on somebody and it suits them. No action needed.', 'WANTED: Person to come with me to return a casserole dish. I do not want to go on my own.', 'FOUND: Shopping list. You have forgotten eggs.',
-  'FOR SALE: Brass number 7. We are at number 9. It was reduced.', 'TO THE PERSON who returned my trowel: I had not lent it to you. Thank you.', 'WANTED: Fourth for whist. Must not be my brother-in-law. He knows about this advertisement.',
-  'FOR SALE: Child’s bicycle. The child is thirty-one and has been told.', 'FOR SALE: Wallpaper, six rolls. We needed seven.', 'WANTED: Wallpaper, one roll, to go with six.',
-  'NOTICE: Would the winner of the church raffle please collect the prize. It was a trifle.', 'FOR SALE: Clock. Keeps very good time. We have found it tiring.', 'LOST: Black umbrella, on the only dry day this month. I am aware of how that sounds.',
-  'FREE: Piano. It is upstairs. It was upstairs when we came.', 'WANTED: Name of a plumber, other than the plumber.', 'FOR SALE: Garden gate and one hinge. The other hinge is with solicitors.',
-  'TO WHOEVER PRUNED MY ROSES: They have never looked better. Please do not do it again.', 'FOR SALE: Exercise bicycle. Has had a coat on it since January. Coat not included, as I have got used to where it is.', 'BRIDGE: There is a place at our table on Wednesdays, following a remark.',
-  'WANTED: The owner of the grey cat. He is not lost. I should just like to know what he is called.', 'FOR SALE: Suit. Worn to one interview, and then to the same interview again.', 'FOUND: Spectacles, on the wall by the post office. They are better than mine, so please be quick.',
-  'REGARDING THE WARDROBE advertised last week: I said that it did not come apart. It has come apart.', 'FOR SALE: Dinner service for twelve, less one plate. We know who it was and he is very sorry.', 'WANTED: Shed, the same size as the one my neighbour has just put up, or slightly larger.',
-  'TO LET: Garage. Would suit small car, or one person wanting an hour to himself.', 'FOR SALE: Caravan. Has been to Wales and does not need to go again.', 'THANK YOU to all who came to my retirement party. I shall be back at work on Monday.',
-  'WILL SWAP: Two tickets for the Playhouse, for one.', 'WANTED: Lift to Upper Wickling on Thursdays. I would rather not be asked on the way what it is for.', 'WANTED: My own spare key, from whoever I gave it to. I remember that I chose carefully.',
-  'LOST: One earring, of no value. I had said at the time that I would lose it, and would like it back before my sister hears.', 'FREE: Marrows. On the wall outside. You need not knock. Please take two.', 'FOR SALE: Fish tank. Fish available separately, after a short conversation.',
-  'WANTED: Somebody to teach my husband to whistle something else.', 'FOR SALE: Tent. Sleeps four. Two of the four are no longer in touch.', 'NOTICE: The person who has been leaving marrows on my step has been seen.',
-]
-
 const isMinor = (e: TownEvent) => e.weight < 3
 
 export function publish(w: World, today: TownEvent[]): Paper {
   const day = w.day
-  // Letters have a page of their own, and an obituary has a box.
-  const ranked = today.filter(e => e.kind !== 'letter' && e.kind !== 'obituary').sort((a, b) => b.weight - a.weight || a.id - b.id)
+  // Letters and the small print have places of their own, and an obituary has a box.
+  const ranked = today.filter(e => !['letter', 'obituary', 'advert', 'correction'].includes(e.kind)).sort((a, b) => b.weight - a.weight || a.id - b.id)
   const main: TownEvent[] = []
   const faces = new Map<string, number>()
   for (const e of ranked) {
@@ -86,6 +60,11 @@ export function publish(w: World, today: TownEvent[]): Paper {
     if (main.length && e.actors.some(a => (faces.get(a) ?? 0) >= 2) && ranked.length > 5) continue
     main.push(e)
     for (const a of e.actors) faces.set(a, (faces.get(a) ?? 0) + 1)
+  }
+  // A case is told in parts, and makes no sense with one of them missing.
+  for (const e of ranked.filter(e => (e.kind === 'verdict' || e.kind === 'sentence') && !main.includes(e))) {
+    const i = main.findLastIndex(x => x.kind !== 'verdict' && x.kind !== 'sentence')
+    main.splice(main.length < 5 ? main.length : i, main.length < 5 ? 0 : 1, e)
   }
   let backgrounds = 0
   const story = (e: TownEvent, i: number): Story => {
@@ -119,16 +98,9 @@ export function publish(w: World, today: TownEvent[]): Paper {
     letters.push({ from: from.id, text: say(text, { gist: e.gist }, 'short', day), signed: `${fullName(from)}, ${tag}`, event: e.id })
   }
 
+  fillSmallPrint(w)
   const corrections = w.desk.corrections.splice(0, 2)
-  const last = w.events.filter(e => e.day === day - 1 && e.weight >= 4 && e.actors.length)
-  if (!corrections.length && last.length && w.rng.chance(0.55)) {
-    const e = last[w.rng.int(0, last.length - 1)]!
-    const a = w.get(e.actors[0]!)
-    corrections.push(say(w.pick('correction', CORRECTIONS), { a, gist: e.gist }, 'short', day))
-  }
-
   const classifieds = w.desk.classifieds.splice(0, 3)
-  while (classifieds.length < 3) classifieds.push(w.pick('ad', ADS))
 
   return {
     day, date: fullDate(day), ear: w.pick('ear', EARS), lead, stories, ...(obituary && { obituary }), briefs, letters, classifieds, corrections,
@@ -158,9 +130,10 @@ function figures(w: World): Paper['figures'] {
     { label: 'Days waited for the 42', value: (9860 + w.day).toLocaleString('en-GB') },
     { label: 'Population', value: '50' },
     { label: 'Correct forecasts to date', value: num(w.memo.get('rightForecasts') ?? 0) },
+    { label: 'Sentences being served', value: num([...w.memo].filter(([k, day]) => k.startsWith('case:') && day >= w.day).length) },
     { label: 'Secrets now known', value: String(w.residents.filter(r => r.secretOut).length) },
   ]
-  return [pool[0]!, pool[1]!, pool[2 + (w.day % 5)]!]
+  return [pool[0]!, pool[1]!, pool[2 + (w.day % 6)]!]
 }
 
 export function paperToText(p: Paper): string {
@@ -169,6 +142,6 @@ export function paperToText(p: Paper): string {
     `======== THE NETHER WICKLING OBSERVER ======== Day ${p.day}, ${p.date} (${p.ear})`, s(p.lead), ...p.stories.map(s),
     p.obituary ? `OBITUARY: ${p.obituary.headline.toUpperCase()}\n${p.obituary.body}\n` : '',
     p.briefs.length ? 'IN BRIEF\n' + p.briefs.map(b => '- ' + b.text).join('\n') : '', ...p.letters.map(l => `LETTER: ${l.text} — ${l.signed}`),
-    ...p.classifieds.map(c => `AD: ${c}`), ...p.corrections.map(c => `CORRECTION: ${c}`), `WEATHER: ${p.forecast}`, p.figures.map(f => `${f.label}: ${f.value}`).join(' | '), '',
+    ...p.classifieds.map(c => `AD: ${c.text}`), ...p.corrections.map(c => `CORRECTION: ${c.text}`), `WEATHER: ${p.forecast}`, p.figures.map(f => `${f.label}: ${f.value}`).join(' | '), '',
   ].filter(Boolean).join('\n')
 }

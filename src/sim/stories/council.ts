@@ -78,7 +78,7 @@ const REPEAL = [
 ]
 
 function violate(w: World, law: Law): void {
-  if (!w.laws.includes(law)) return
+  if (!w.laws.includes(law) || w.memo.has('sub judice:' + law.event)) return
   const a = w.get(law.by), k = w.get('ivor')
   const b = w.someone(r => (w.grudge(a, r) ? 5 : 1), [a, k])
   const first = law.breaches === 0 && a !== k && OBEYED[law.breach] && w.every('obeyed:' + law.breach, 330) ? OBEYED[law.breach] : undefined
@@ -90,7 +90,7 @@ function violate(w: World, law: Law): void {
   else w.resent(b, a, e, 30)
   if (law.breaches >= law.limit) {
     if (w.rng.chance(0.6)) w.laterOn('repeal', 'Tuesday', () => {
-      if (!w.laws.includes(law)) return
+      if (!w.laws.includes(law) || w.memo.has('sub judice:' + law.event)) return
       w.laws = w.laws.filter(l => l !== law)
       const r = w.pick('repeal', REPEAL)
       const e2 = w.emit({ kind: 'repeal', section: 'Council', place: 'hall', who: { b, a }, vars: { law: law.text, that: `that ${law.text}` }, head: r.h, body: r.b, gist: r.g, cause: [e, w.event(law.event)], weight: 5 })

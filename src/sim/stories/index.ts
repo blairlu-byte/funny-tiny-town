@@ -9,6 +9,7 @@ import { rumours } from './rumours.ts'
 import { animals } from './animals.ts'
 import { clubs } from './clubs.ts'
 import { contests } from './contests.ts'
+import { court } from './court.ts'
 import { election } from './election.ts'
 import { theatre } from './theatre.ts'
 import { jobs } from './jobs.ts'
@@ -21,4 +22,4 @@ import { obituaries } from './obituaries.ts'
 import { weather } from './weather.ts'
 import { smalltalk } from './smalltalk.ts'
 
-export const STARTERS: Starter[] = [...ideas, ...feuds, ...romance, ...secrets, ...lending, ...mysteries, ...rumours, ...animals, ...clubs, ...contests, ...election, ...theatre, ...jobs, ...setpieces, ...wagers, ...shopWar, ...press, ...letters, ...memory, ...obituaries, ...weather, ...business, ...smalltalk]
+export const STARTERS: Starter[] = [...ideas, ...feuds, ...romance, ...secrets, ...lending, ...mysteries, ...rumours, ...animals, ...clubs, ...contests, ...court, ...election, ...theatre, ...jobs, ...setpieces, ...wagers, ...shopWar, ...press, ...letters, ...memory, ...obituaries, ...weather, ...business, ...smalltalk]

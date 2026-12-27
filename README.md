@@ -19,7 +19,7 @@ network cannot reach it. Nothing is sent anywhere, and no accounts or keys are n
 ## What you can do
 
 - **Watch.** Residents go to work, wander about and get into trouble. Speech bubbles show events as they happen; click one for the full account.
-- **Read the paper.** One edition per day, with news, letters, classifieds, the occasional obituary, corrections and an unreliable forecast. Page back through old editions.
+- **Read the paper.** One edition per day, with news, letters, adverts, corrections, the occasional obituary and an unreliable forecast. “Why?” after an advert or a correction shows what it is about. Page back through old editions.
 - **Click anyone**, on the map, in the paper, or in the Residents tab, for their life story: what they want, who they resent and why, and everything they have been involved in.
 - **Follow a chain of events.** Every event shows how it came to this and what it led to.
 - **Change the pace** at the top: pause, speed up, jump to the next paper, or skip a week. "New town" starts again.
@@ -31,6 +31,7 @@ Your town is remembered between visits. To visit a specific one, add `?seed=42&d
 <!-- features -->
 - Bad ideas (canals, bench subscriptions, turnip currency) that go wrong in stages and annoy a neighbour
 - Feuds that begin over something small, escalate, draw in bystanders, and end in court or in peace. Every resident has their own way of getting even
+- A court for small wrongs, whose magistrate rules on what people were like at school. Every sentence fits its case, takes weeks to serve, and is often followed too exactly. About half end in peace; the rest end in a cold truce, a worse grudge, or both people being wrong
 - Romance: crushes, courtships, jealous rivals, quarrels and weddings, to which the worst possible guest is always invited. Feuds sometimes turn into it, and it often turns back
 - Secrets: all fifty residents have one. Somebody finds out, somebody may ask for a favour, and in the end it is printed
 - Borrowed ladders, tubas and fondue sets that are lent on from house to house until the owner asks for them back
@@ -45,6 +46,9 @@ Your town is remembered between visits. To visit a specific one, add `?seed=42&d
 - Long stories that take over the town for weeks, such as the hole in the square and the return of the number 42 bus. Each happens at most once a year
 - Wagers, a price war between brother and sister, and misprints that make the newspaper part of the news
 - Arguments carried on through the letters page over several weeks, about a bench, a penny, or a clothes brush. There is one going all year, and each eventually ends and has consequences
+- Adverts placed by residents because of something that happened to them. Some are answered in later editions, now and then by exactly the wrong person
+- Corrections requested by residents, which often make matters worse. The newspaper never admits more than it has to
+- Things that stay on the map after the story has ended, such as a rescue boat on the duck pond and a road sign that says “SANDWICH”
 - Long memory: a promise, a debt or a borrowed pen, mentioned once in brief, comes back months later, and old quarrels change how it turns out
 - A town council that turns grievances into bylaws, which people then break, resent, repeal, or obey much too carefully. It also has troubles of its own, such as a window, and an agenda item that says only “Derek”
 - Obituaries, about once a month, for objects that the paper has reported on, naming everyone who had a hand in it

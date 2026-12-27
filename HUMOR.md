@@ -39,6 +39,42 @@ Learn from the moves; do not copy the shape. At most one new story in this patte
 
 It works for people obeying a bylaw to the letter (`OBEYED` in council.ts): a hug counted to four seconds, a turn that was indicated on Monday and made on Thursday. The principle must differ each time, not only the object.
 
+## Pattern: the official solution (an owner's favourite)
+The council remaining in the same Tuesday to keep a window shut. An official solves a tiny problem with an absurd procedure, and everyone respects it.
+1. The problem is tiny, and could be settled by two people in a minute.
+2. The procedure is absurd but correct. Somebody looks it up, and it is so.
+3. Nobody objects. People arrange their lives around it: the milk is ordered for days that the council has not had.
+4. It ends when the original problem turns out not to have been the problem. The window was painted shut.
+
+Do not explain that it is absurd, and do not let anybody in the story notice.
+
+## Pattern: the instruction misread from outside (an owner's favourite)
+The rescue boat on the duck pond. Somebody does exactly as they were told, and somebody outside it, who sees only the result, draws a sensible and wrong conclusion.
+1. The instruction is clear, small and fair.
+2. It is followed exactly, in public, without explanation.
+3. An outsider with a duty to act (a lifeboat station, the next town's roads department) sees it, misreads it, and is helpful.
+4. Nobody can decently send the help back. **The result stays in the town** and is drawn on the map.
+
+The outsider must be competent and kind; the mistake is reasonable from where they stand. So far: the rescue boat, the SANDWICH sign. At most one new one per round.
+
+## Adverts and corrections
+- **Each comes from something that really happened, and belongs to one resident.** If it could be printed in another town, cut it.
+- An advert is somebody trying not to say something. What they are really asking for shows through the wording or the price.
+- **The best answer comes from the wrong person**, who is sincere. The advertiser then has to be polite about it.
+- A back-and-forth is two to four short pieces, and the last one changes something.
+- **The paper never admits more than it has to.** It corrects the smallest part, precisely, and lets the rest stand. "We asked whether he was sure. There was a pause."
+- Corrections make it worse: "It was a four." Then: "The four was for the lid."
+- The person who asked for the correction should regret asking.
+
+## Court
+- **Petty only.** Small claims and small wrongs, nothing violent or grim.
+- **The sentence belongs to the case** and would make no sense for another. It is served over days or weeks, and something is different afterwards.
+- **It goes wrong because somebody obeys it exactly.** Told not to be a stranger, one gave her full name and what she had wanted to be as a child.
+- **The magistrate's flaw decides it.** Mrs. Marrable ignores the evidence and rules on what people were like at school (`SCHOOL` in court.ts). When her own mark book proves her wrong she is sorry, and goes on doing it.
+- By the last part the two are usually getting something out of the sentence, and neither will say so: the cushion in the boat, the warm teapot. 
+- **About half should not end in friendship.** The other endings: a *cold truce* with exact terms that both keep to; a *worse grudge*, over something smaller than the first; or *both wrong*, when it turns out that the thing belonged to neither. Never end one in violence or misery.
+- **Obeying a bylaw alone must be about that bylaw** (`armbands.ts`). A general version was cut for being the same joke each time.
+
 ## Obituaries for objects
 - Only for an object that the paper has already reported on, told through the people who had it.
 - About one a month. Leave out anybody who did not fail it, and let someone be kinder at the end than they were in the story.
@@ -52,6 +88,7 @@ The vote is never the joke. Tell what a rule does to one person, or follow a mat
 
 ## What does not
 - A funny thing happening in the room while something unrelated is decided. It was the whole of the council page, and it was dull.
+- A story that only gets bigger. The fourth hour of thanks was the second hour again. Take a turn: once thanked for moving the chair, she stopped moving it.
 - A compliment as an ending (the goldfish invited to two other parties). A bill for 12p is better.
 - One headline formula reused for every subject ("X the Subject of Talk"). Put the joke's own detail in the headline.
 - A clever closing line used twice. Closers wear out faster than anything else; give each story its own.
@@ -60,11 +97,15 @@ The vote is never the joke. Tell what a rule does to one person, or follow a mat
 - An ending that is only an arrangement of the props (a third price on the tea room board). End on something a person did because of who they are: Mrs. Pell finds that the bill against her is 4p too low.
 - Adverts that are puns or stock jokes ("Hardly blown", "Has got us nowhere"). An advert is a very short letter from somebody with a reason.
 - Random objects with no motive behind them. Somebody must have wanted something.
+- Adverts and corrections with no owner. They were filler however good the line was.
 - Restating names and dates so that the background line reads like a database.
 
 ## Owner's feedback
 - Likes: petty and believable detail, long consequences, running jokes that end, a serious newspaper, consistent flaws.
 - Obituaries should feel like an occasion. Council stories were a little dull (since reworked).
 - When a story comes round again, write a new development, not the same story under a reworded headline.
+- Adverts and corrections come from real events and named residents; some get answered, best of all by the wrong person. Corrections may argue or make it worse.
+- Not every court case should end in friendship. Keep it petty.
 - Dislikes: repetition, puns (adverts included), random wackiness.
-- Liked especially: the museum step and the place in the queue (see the patterns above), and the letters-page arguments as a standard for endings.
+- Court should stay petty, with sentences that fit, last, and change something. Some should connect to feuds, bylaws and borrowed things.
+- Liked especially: the council staying in the same Tuesday, the museum step, the place in the queue and the rescue boat (see the patterns above), and the letters-page arguments as a standard for endings.
