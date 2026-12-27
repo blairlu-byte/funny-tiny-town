@@ -99,6 +99,7 @@ blockquote { margin: 0 0 14px; } blockquote footer { text-align: right; font-sty
 
 @media (max-width: 860px) {
   body { height: auto; } main { display: block; } #town { height: auto; overflow-x: auto; } #map { width: 860px; max-width: none; height: auto; } #view { overflow: visible; padding-inline: 16px; }
-  .tabs { position: sticky; top: 0; z-index: 2; }
+  .tabs { position: sticky; top: 0; z-index: 2; } .tabs button { padding-inline: 12px; }
+  .controls { flex-wrap: wrap; } .controls button { white-space: nowrap; padding-block: 8px; } .turn button, .back { padding-block: 10px; } #view { padding-top: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { .rain, .snow { animation: none; } #goose { transition: none; } }

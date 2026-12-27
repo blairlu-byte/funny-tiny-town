@@ -1,5 +1,9 @@
 # Funny Tiny Town
 
+**[Visit the town](https://blairlu-byte.github.io/funny-tiny-town/)**, or [see it on day 213](https://blairlu-byte.github.io/funny-tiny-town/?seed=7&day=213).
+
+This project was written mostly by Claude, Anthropic's AI model.
+
 Nether Wickling is a town of 50 people with jobs, personalities, grudges, relationships and
 bad ideas. It runs by itself in your browser. Things that happen cause other things to happen,
 and every evening *The Nether Wickling Observer* reports on it with a straight face.
@@ -60,8 +64,6 @@ Your town is remembered between visits. To visit a specific one, add `?seed=42&d
 
 - `npm test` runs the tests, including one that fails if headlines start repeating
 - `npm run sim -- 100 1 90` simulates 100 days of town number 1 and prints the papers from day 90
-- `npm run build` makes a static site in `dist/`
+- `npm run build` makes a static site in `dist/`, and `npm run preview` serves it at `/funny-tiny-town/`, as on GitHub Pages
 
-## A note on authorship
-
-This project was written mostly by Claude, Anthropic's AI model.
+Updating `main` runs the tests and publishes the site.

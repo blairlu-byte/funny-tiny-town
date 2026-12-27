@@ -22,3 +22,4 @@ Newest at the bottom. Each entry: what, and why.
 - **An object gets at most one obituary, at least 33 days after the last,** and echoes leave it alone afterwards.
 - **No stock adverts or corrections.** Each is tied to an event and a resident, so some days have none. That is better than filler, and the page can show why each was printed.
 - **Whole-year tests have their own file** (`test/year.test.ts`), because Node runs test files side by side; the suite takes about 8 seconds instead of 13.
+- **The site is published by GitHub Actions with GitHub's own Pages actions,** not from a branch, so built files stay out of the repository. The base path is fixed in `vite.config.ts` for `build` and `preview` only, so that `npm run dev` is unchanged.

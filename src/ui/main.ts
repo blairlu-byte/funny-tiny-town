@@ -14,7 +14,7 @@ const bar = $<HTMLElement>('#bar'), panel = $<HTMLElement>('#panel'), host = $<H
 /** The town is a pure function of its seed, so a save is only a seed and a day. */
 function load(): { seed: number; day: number } {
   const q = new URLSearchParams(location.search)
-  if (q.has('seed')) return { seed: seedFrom(q.get('seed')!), day: Math.min(2000, Number(q.get('day')) || 2) }
+  if (q.has('seed')) return { seed: seedFrom(q.get('seed')!), day: Math.max(2, Math.min(2000, Math.floor(Number(q.get('day')) || 2))) }
   try {
     const s = JSON.parse(localStorage.getItem(SAVE) ?? 'null') as { seed: number; day: number } | null
     if (s && Number.isInteger(s.seed) && s.day >= 2) return { seed: s.seed, day: Math.min(s.day, 2000) }
@@ -67,6 +67,11 @@ function go(v: View): void {
   render()
 }
 
+/** On a phone the panel is below the map, so what was asked for would otherwise open out of sight. */
+function reveal(): void {
+  if (matchMedia('(max-width: 860px)').matches) panel.scrollIntoView()
+}
+
 function tick(): void {
   const done = town.step()
   const w = town.world
@@ -114,6 +119,7 @@ document.addEventListener('click', ev => {
     history.replaceState(null, '', location.pathname)
     skip(1)
   }
+  if (d.r || d.e || d.paper || d.tab || d.back !== undefined) reveal()
 })
 find.addEventListener('input', e => { filter = (e.target as HTMLInputElement).value; render() })
 
