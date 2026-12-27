@@ -4,7 +4,7 @@
 Work in short rounds and check in. Each round:
 1. One feature or improvement, in 1 or 2 commits, on the `build` branch.
 2. Run the tests, simulate 365 days (not just 100) with a few random seeds, and read newspapers from early and late in the year.
-3. Update README.md and this file, commit, push. **No Claude credit or co-author lines** in commits or PRs (README keeps its authorship note).
+3. Update README.md and this file, commit, push. **No Claude credit or co-author lines** in commits or PRs (README keeps its authorship line near the top).
 4. Stop and send a short check-in:
    - what changed, in 1 or 2 sentences
    - the 2 funniest new stories and the weakest one
@@ -26,6 +26,13 @@ Do not start the next round until the owner replies. Replies: "go" = do your pic
 
 ## Commands
 `npm run dev` | `npm test` | `npm run check` (types) | `npm run build` | `npm run sim -- <days> <seed> <fromDay> [--stats]`
+
+## Deployment
+- `.github/workflows/pages.yml` runs `npm ci`, the tests and the build, then deploys `dist/` to https://blairlu-byte.github.io/funny-tiny-town/. It runs when `main` is updated, or by hand from the Actions tab. If a test fails, nothing is deployed. Pushing to `build` deploys nothing; the owner merges.
+- It needs a repository setting that only the owner changes: Settings > Pages > Source: GitHub Actions.
+- `vite.config.ts` sets the base path to `/funny-tiny-town/` for `build` and `preview`; `npm run dev` stays at `/`. If the repository is renamed, change it there and in the README. Never write a path starting with `/` in the source except in `index.html`, which Vite rewrites.
+- To check the built site: `npm run build`, `npm run preview`, then open `/funny-tiny-town/?seed=7&day=213`, also at phone width (the layout changes at 860px).
+- The repository is meant to be public: no secrets, personal details or local file paths in files or commit messages.
 
 ## Layout
 - `src/sim/` is pure and deterministic: no DOM, dates or `Math.random`.
@@ -50,7 +57,7 @@ Do not start the next round until the owner replies. Replies: "go" = do your pic
 - Over a full year older jokes come round again: about 2% of headlines resemble one from the previous 30 days, but about 47% resemble some earlier one. Worst are feud steps, the goat eating laws, and bad ideas returning with "Again,".
 
 ## Next up
-v0.1 is released from `main`; v0.2 is finished on `build` (version bumped, README updated) and the owner merges and tags it. **Do not touch `main`**; work on `build`.
+v0.1 and v0.2 are merged and tagged on `main`; the GitHub Pages setup is on `build` for the owner to merge. **Do not touch `main`**; work on `build`.
 
 Round 5 (adverts and corrections with owners, court endings other than friendship) is finished. Options offered, own pick first:
 1. **The second half of the year.** By December almost half of the headlines resemble an earlier one. The owner wants new developments, not the same story with a reworded headline: what recurs should move on because the town remembers the first time. Start with the feud escalations (moat, map, band, statue), which can now remember what the court did about the last one, then ideas tried "again" and the goat. Add a full-year limit to the repetition test.
@@ -58,4 +65,4 @@ Round 5 (adverts and corrections with owners, court endings other than friendshi
 3. **Upper Wickling answers back.** The rival town has sent a sign. It could have its own newspaper, quoted in ours, which reports the same events differently and is usually right.
 
 Owner's feedback so far: see HUMOR.md. Endings should be as good as the letters; no puns in adverts; test whole years; obituaries stay rare; court stays petty.
-Unfinished ideas: on a phone, clicking a resident should scroll their life story into view; "The matter dates to..." background lines and the "in the general sense" comments are the most formulaic part of the paper; stock closing lines on retried ideas ("would not be told about it", about 20 times a year) are the most repeated sentences; the grudge happens once per town, so year two has only its closing asides; more echoes of old events, which are cheap to add; more things left on the map.
+Unfinished ideas: "The matter dates to..." background lines and the "in the general sense" comments are the most formulaic part of the paper; stock closing lines on retried ideas ("would not be told about it", about 20 times a year) are the most repeated sentences; the grudge happens once per town, so year two has only its closing asides; more echoes of old events, which are cheap to add; more things left on the map.
